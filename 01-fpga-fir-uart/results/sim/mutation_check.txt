@@ -1,0 +1,9 @@
+Mutation check 2026-12-06T22:32Z — GHDL GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]
+id  file                 testbench         result
+M1  adder_acc.vhd        tb_da_processor   KILLED (TB_FAIL tb_da_processor errors=4826)
+M2  adder_acc.vhd        tb_da_processor   KILLED (TB_FAIL tb_da_processor errors=1704)
+M3  filter_pkg.vhd       tb_lut_da         KILLED (TB_FAIL tb_lut_da errors=1)
+M4  datapath.vhd         tb_da_processor   KILLED (TB_FAIL tb_da_processor errors=5220)
+M5  uart_controller.vhd  tb_top_level      KILLED (TB_FAIL tb_top_level)
+M6  uart_tx.vhd          tb_uart           KILLED (TB_FAIL tb_uart errors=322)
+killed 6 / 6

@@ -1,0 +1,4 @@
+../../src/ieee2008/numeric_std-body.vhdl:3036:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+tb/tb_da_processor.vhd:103:5:@893430ns:(report note): SUMMARY samples=5248 sequences=6 latency_cycles(start->done) min=16 max=16
+tb/tb_da_processor.vhd:106:5:@893430ns:(report note): TB_PASS tb_da_processor: 5248 samples bit-exact, primed flag and mid-computation reset verified
+simulation finished @893430ns

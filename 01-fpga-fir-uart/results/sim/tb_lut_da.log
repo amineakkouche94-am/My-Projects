@@ -1,0 +1,2 @@
+tb/tb_lut_da.vhd:38:5:@16ns:(report note): TB_PASS tb_lut_da: 16/16 addresses match build_lut(COEFS) and the Python model
+simulation finished @16ns

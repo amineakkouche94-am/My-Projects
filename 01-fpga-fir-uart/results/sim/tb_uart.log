@@ -1,0 +1,5 @@
+tb/tb_uart.vhd:71:5:@685885ns:(report note): MEASURED bit_period=8680000000 fs frame=86790000000 fs
+tb/tb_uart.vhd:95:7:@687435ns:(report note): CHECK uart_rx frame_err pulse observed for bad stop bit
+tb/tb_uart.vhd:81:5:@687805ns:(report note): framing-error case driven
+tb/tb_uart.vhd:83:5:@687805ns:(report note): TB_PASS tb_uart: 256-byte loopback, frame format, 115200-baud timing
+simulation finished @687805ns

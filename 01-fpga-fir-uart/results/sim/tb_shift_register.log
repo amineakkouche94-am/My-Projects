@@ -1,0 +1,2 @@
+tb/tb_shift_register.vhd:49:5:@5776ns:(report note): TB_PASS tb_shift_register: 64 values x 8 shift steps, sign extension and reset verified
+simulation finished @5776ns

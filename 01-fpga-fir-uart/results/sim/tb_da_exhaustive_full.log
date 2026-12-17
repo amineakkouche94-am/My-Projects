@@ -1,0 +1,4 @@
+../../src/ieee2008/numeric_std-body.vhdl:3036:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+tb/tb_da_exhaustive.vhd:83:5:@2852127240ns:(report note): SUMMARY exhaustive samples=16777216 mismatches=0
+tb/tb_da_exhaustive.vhd:87:7:@2852127240ns:(report note): TB_PASS tb_da_exhaustive: all 16777216 tap combinations bit-exact
+simulation finished @2852127240ns

@@ -1,0 +1,29 @@
+
+3. Printing statistics.
+
+=== top_level ===
+
+   Number of wires:                523
+   Number of wire bits:          10986
+   Number of public wires:         249
+   Number of public wire bits:    9695
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                741
+     BUFG                            1
+     CARRY4                         52
+     FDRE                          275
+     FDSE                            3
+     IBUF                           20
+     INV                            30
+     LUT2                           84
+     LUT3                           36
+     LUT4                           39
+     LUT5                           83
+     LUT6                           51
+     MUXF7                          10
+     MUXF8                           4
+     OBUF                           44
+     RAM64M                          9
+

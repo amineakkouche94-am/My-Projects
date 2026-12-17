@@ -1,0 +1,7 @@
+seq_id,name,length
+0,impulse,12
+1,step,12
+2,dc_neg,8
+3,boundary,16
+4,two_tone,200
+5,random,5000

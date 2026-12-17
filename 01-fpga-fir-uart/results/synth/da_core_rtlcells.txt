@@ -1,0 +1,137 @@
+
+4. Printing statistics.
+
+=== adder_acc ===
+
+   Number of wires:                 18
+   Number of wire bits:            154
+   Number of public wires:           9
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     $add                            1
+     $mux                            3
+     $ne                             1
+     $reduce_and                     1
+     $reduce_bool                    1
+     $reduce_or                      1
+     $sdffe                          2
+     $sub                            1
+
+=== control_unit ===
+
+   Number of wires:                 33
+   Number of wire bits:             41
+   Number of public wires:          14
+   Number of public wire bits:      18
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 28
+     $eq                             6
+     $logic_not                      1
+     $mux                            4
+     $ne                             1
+     $pmux                           8
+     $reduce_or                      7
+     $sdffe                          1
+
+=== da_processor ===
+
+   Number of wires:                 16
+   Number of wire bits:             38
+   Number of public wires:          16
+   Number of public wire bits:      38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     control_unit                    1
+     datapath                        1
+
+=== datapath ===
+
+   Number of wires:                 24
+   Number of wire bits:            118
+   Number of public wires:          18
+   Number of public wire bits:      79
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 12
+     $add                            1
+     $and                            1
+     $eq                             1
+     $lt                             1
+     $mux                            2
+     $or                             1
+     $sdffe                          1
+     adder_acc                       1
+     lut_da                          1
+     output_reg                      1
+     shift_reg_array                 1
+
+=== lut_da ===
+
+   Number of wires:                  3
+   Number of wire bits:             26
+   Number of public wires:           2
+   Number of public wire bits:      22
+   Number of memories:               1
+   Number of memory bits:          288
+   Number of processes:              0
+   Number of cells:                  3
+     $meminit_v2                     1
+     $memrd_v2                       1
+     $sub                            1
+
+=== output_reg ===
+
+   Number of wires:                  9
+   Number of wire bits:             77
+   Number of public wires:           8
+   Number of public wire bits:      59
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     $mux                            1
+     $sdff                           1
+     $sdffe                          1
+
+=== shift_reg_array ===
+
+   Number of wires:                 15
+   Number of wire bits:            104
+   Number of public wires:          10
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     $add                            1
+     $and                            1
+     $eq                             1
+     $lt                             1
+     $mux                            2
+     $sdffe                          1
+     shift_register_6                4
+
+=== shift_register_6 ===
+
+   Number of wires:                 15
+   Number of wire bits:             50
+   Number of public wires:           9
+   Number of public wire bits:      29
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     $mux                            3
+     $ne                             1
+     $reduce_and                     1
+     $reduce_bool                    1
+     $sdffe                          3
+

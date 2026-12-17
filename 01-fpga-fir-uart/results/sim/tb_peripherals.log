@@ -1,0 +1,10 @@
+tb/tb_peripherals.vhd:133:5:@2610ns:(report note): CHECK seven_seg: 16 hex glyphs x 4 anodes, errors=0
+tb/tb_peripherals.vhd:144:7:@32845ns:(report note): CHECK pwm duty=0 high_cycles=0 expected=0
+tb/tb_peripherals.vhd:144:7:@63085ns:(report note): CHECK pwm duty=1 high_cycles=4 expected=4
+tb/tb_peripherals.vhd:144:7:@93325ns:(report note): CHECK pwm duty=54 high_cycles=216 expected=216
+tb/tb_peripherals.vhd:144:7:@123565ns:(report note): CHECK pwm duty=128 high_cycles=512 expected=512
+tb/tb_peripherals.vhd:144:7:@153805ns:(report note): CHECK pwm duty=200 high_cycles=800 expected=800
+tb/tb_peripherals.vhd:144:7:@184045ns:(report note): CHECK pwm duty=255 high_cycles=1020 expected=1020
+tb/tb_peripherals.vhd:92:5:@33600030ns:(report note): VGA frame2: trace pixels=640 on row 220=4 timing/blanking errors=0
+tb/tb_peripherals.vhd:152:5:@33600030ns:(report note): TB_PASS tb_peripherals: seven_seg, PWM duty, VGA 800x525 timing and trace position
+simulation finished @33600030ns

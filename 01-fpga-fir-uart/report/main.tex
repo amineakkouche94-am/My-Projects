@@ -1,0 +1,393 @@
+\documentclass{eng-report}
+\reporttitle{Distributed-Arithmetic FIR Filter with UART Streaming}
+\reportsubtitle{VHDL-2008 design for the Basys~3, exhaustive verification and open-source synthesis}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{Exhaustive GHDL verification \textbullet\ fault injection \textbullet\ Yosys synthesis \textbullet\ Basys~3 pin check}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/01-fpga-fir-uart}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{01-fpga-fir-uart}}}
+\shorttitle{DA FIR filter with UART streaming}
+\input{generated_numbers.tex}
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+A 4-tap distributed-arithmetic (DA) FIR filter system in VHDL-2008 for the Digilent Basys~3 board: multiplier-less
+datapath, 7-state control FSM, UART streaming to a PC, LEDs, seven-segment display, PWM and VGA output. It is
+verified by seven self-checking GHDL testbenches, an exhaustive test over all \num{16777216} tap combinations, fault
+injection, a Yosys multiplier census and a pin-constraint check against the Digilent master file.
+\end{notebox}
+
+\vspace{2mm}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Tool}\\
+\midrule
+Core vs.\ golden model & \num{5248} samples in 6 sequences, 0 mismatches, latency 16 cycles & GHDL\\
+Exhaustive arithmetic & \ExhaustiveResult & GHDL\\
+System (UART + manual) & original Fig.~3 scenario reproduced; 60 UART round trips bit-exact & GHDL\\
+Fault injection & 6 of 6 injected faults detected & GHDL\\
+Multiplier census & 0 \texttt{\$mul}/\texttt{\$div} cells in core and top level & Yosys\\
+xc7 mapping & $\approx$\XcLut{} LUT, \XcFf{} FF, 0 DSP & Yosys\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Context and scope}
+The filter was first designed in 2025--2026 for the module \enquote{Modélisation et Synthèse de Circuits Logiques}
+(École Nationale Polytechnique, Département d'Électronique), under the title \enquote{Design and Implementation of a
+FIR Filter Processor Based on Distributed Arithmetic Architecture}. The project report contains five code listings,
+the host Python script and a Vivado behavioural simulation of the top level.
+
+This 2026 edition has three goals:
+\begin{enumerate}
+  \item a complete, synthesizable design that matches every behaviour documented in the project report;
+  \item bit-exact, exhaustive and fault-injected verification with open-source tools, repeatable in CI;
+  \item a precise answer to every point the report left open (\cref{tab:audit}).
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Points made precise in this edition.}\label{tab:audit}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\headrow \thead{\#} & \thead{Point} & \thead{Resolution}\\
+\midrule
+C1 & Response at 400\,Hz & Computed exactly: $-6.32$\,dB absolute, $-3.28$\,dB relative to 30\,Hz (\cref{sec:freq})\\
+C2 & Gain of the hardware & $\lfloor\sum A_k x_k/32\rfloor = 4\,H(z)$ ($H$ normalised by 1/128) (DD-03)\\
+C3 & Sample format & two's complement inside the FPGA; the host sends offset binary (DD-01)\\
+C4 & FSM sample loading & one delay-line shift per output (DD-04)\\
+C5 & Cycles per sample & measured: 16 (DD-07)\\
+C6 & Sign-bit plane in the Horner form & placed on $S_{B-1}$ (\cref{sec:theory})\\
+C7 & Accumulator width & 18 bits kept; the range used is $[-148, 144]$ (9 bits)\\
+C8 & Throughput & core: one sample per 16 cycles; the UART protocol limits the system to $\le$\,2304 samples/s\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Distributed arithmetic}\label{sec:theory}
+\subsection{Principle}
+The filter computes $y[n] = \sum_{k=0}^{K-1} A_k\,x[n-k]$ with $K=4$ and $A=[33, 85, -11, -19]$.
+Each input is a $B=6$-bit two's-complement number:
+\begin{equation}
+x_k = -x_{k,B-1}\,2^{B-1} + \sum_{b=0}^{B-2} x_{k,b}\,2^{b}, \qquad x_{k,b}\in\{0,1\}.
+\end{equation}
+Exchanging the two sums gives
+\begin{equation}
+\sum_k A_k x_k = \sum_{b=0}^{B-2} 2^b\,S_b \;-\; 2^{B-1} S_{B-1}, \qquad S_b = \sum_k A_k\,x_{k,b} = \mathrm{LUT}[a_b],
+\end{equation}
+where the address $a_b$ concatenates bit $b$ of the four taps (bit $k$ of the address is tap $k$).
+The 16 possible partial sums are precomputed, so no multiplier is needed: one table look-up and one addition per bit plane.
+\Cref{tab:lut} lists the table; all 16 entries are checked against both the Python model and the VHDL function
+\texttt{build\_lut} (\texttt{tb\_lut\_da}).
+
+\begin{table}[H]
+\centering\small
+\caption{DA look-up table, $\mathrm{LUT}[a]=\sum_{k:\,a_k=1} A_k$.}\label{tab:lut}
+\begin{tabular}{@{}*{8}{c}@{}}
+\toprule
+\headrow \thead{a} & \thead{LUT} & \thead{a} & \thead{LUT} & \thead{a} & \thead{LUT} & \thead{a} & \thead{LUT}\\
+\midrule
+0 & 0 & 4 & $-11$ & 8 & $-19$ & 12 & $-30$\\
+1 & 33 & 5 & 22 & 9 & 14 & 13 & 3\\
+2 & 85 & 6 & 74 & 10 & 66 & 14 & 55\\
+3 & 118 & 7 & 107 & 11 & 99 & 15 & 88\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hardware recursion and exactness}
+The datapath processes bit planes LSB first with an arithmetic right shift after each addition:
+\begin{equation}
+R_0 = 0,\qquad R_{b+1} = \left\lfloor \frac{R_b + S_b}{2} \right\rfloor \;(b=0,\dots,B-2),\qquad y = R_{B-1} - S_{B-1}.
+\end{equation}
+\textbf{Claim.} $y = \lfloor \sum_k A_k x_k / 2^{B-1} \rfloor$ exactly, for every input.
+
+\textbf{Proof.} For integers $a, c$ and $m \ge 1$:
+$\lfloor (\lfloor a/2^m\rfloor + c)/2 \rfloor = \lfloor (a + 2^m c)/2^{m+1} \rfloor$, because $\lfloor\lfloor z\rfloor/2\rfloor = \lfloor z/2\rfloor$.
+By induction, $R_{B-1} = \lfloor \sum_{b=0}^{B-2} 2^b S_b / 2^{B-1} \rfloor$. Subtracting the integer $S_{B-1}$
+commutes with the floor, which gives the claim. \hfill\rule{1.1ex}{1.1ex}
+
+The result therefore equals the direct form divided by $2^{B-1}=32$ and rounded towards $-\infty$.
+The original impulse response $[31, 82, -11, -19, 0, \dots]$ for $x=31\,\delta[n]$ is reproduced exactly.
+Because the coefficients are normalised by $1/128$ in $H(z)$, the hardware output is $4\,H(z)$:
+the DC gain is $88/32 = 2.75$ in integer units (C2). For 6-bit inputs the output lies in $[-148, 144]$, so
+9 bits would suffice. The 18-bit accumulator of the original design is kept for fidelity.
+
+\section{Architecture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\sffamily\small}]
+  \node[blk] (rx) {uart\_rx};
+  \node[blkY, right=of rx] (uc) {uart\_controller\\\scriptsize offset$\to$2's compl.};
+  \node[blk, below=of rx] (tx) {uart\_tx};
+  \node[blk, below=of tx] (btn) {button\_cond\\\scriptsize sync + debounce};
+  \node[blkR, right=11mm of uc, minimum width=36mm, minimum height=26mm, align=center] (da)
+     {\textbf{da\_processor}\\[1mm]\scriptsize control\_unit (7-state FSM)\\\scriptsize shift\_reg\_array $\to$ lut\_da\\\scriptsize $\to$ adder\_acc $\to$ output\_reg};
+  \node[blk, right=9mm of da, yshift=10mm] (led) {LEDs, 7-segment};
+  \node[blk, right=9mm of da] (pwm) {pwm\_output};
+  \node[blk, right=9mm of da, yshift=-10mm] (vga) {vga\_controller\\\scriptsize + clock\_div (CE)};
+  \draw[arr] ([xshift=-8mm]rx.west) node[left]{RsRx} -- (rx);
+  \draw[arr] (rx) -- (uc);
+  \draw[arr] (uc.south) |- (tx.east);
+  \draw[arr] (tx.west) -- ++(-8mm,0) node[left]{RsTx};
+  \draw[arr] (uc.east) -- node[above,font=\scriptsize]{start, x} (da.west |- uc.east);
+  \draw[arr] ([xshift=-8mm]btn.west) node[left]{btnU} -- (btn);
+  \draw[arr] (btn.east) -| node[pos=0.25,below,font=\scriptsize]{pulse; x = sw[15:10]} ([xshift=-6mm]da.west) -- ([yshift=-6mm]da.west);
+  \draw[arr] (da.east) -- (pwm.west);
+  \draw[arr] (da.east) -- (led.west);
+  \draw[arr] (da.east) -- (vga.west);
+  \draw[arr, dashed] (da.south) |- node[pos=0.75,below,font=\scriptsize]{y, done} (tx.east |- btn.north);
+\end{tikzpicture}
+\caption{System view. sw(0) selects the start/sample source (manual or UART); btnC drives a 2-FF reset synchroniser.
+Everything runs in one 100\,MHz clock domain.}
+\label{fig:block}
+\end{figure}
+
+\subsection{DA core}
+\begin{itemize}
+  \item \textbf{shift\_reg\_array}: four 6-bit taps. One \texttt{load} shifts the delay line by exactly one sample.
+  Each tap keeps a parallel copy and a serial copy whose LSB drives the LUT address. \texttt{shift} advances all
+  serial copies arithmetically. \texttt{primed} rises after $K$ samples.
+  \item \textbf{lut\_da}: combinational $16\times18$-bit ROM (\cref{tab:lut}).
+  \item \textbf{adder\_acc}: accumulator with priority rst $>$ init\_s $>$ add\_en $>$ sub\_en $>$ shr.
+  \item \textbf{datapath}: bit-plane counter, cleared by \texttt{init\_s} and incremented by \texttt{shr};
+  \texttt{zm} is asserted on the sign plane.
+  \item \textbf{control\_unit}: the seven states of the original design (\cref{fig:fsm}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=4mm and 7mm, st/.style={circle,draw=midBlue,fill=lightBlue,minimum size=12mm,font=\sffamily\scriptsize,align=center}]
+  \node[st] (idle) {Idle\\\tiny ready};
+  \node[st, right=of idle] (fill) {Fill\\\tiny load};
+  \node[st, right=of fill] (cx) {ChrgX\\\tiny init\_s};
+  \node[st, right=of cx] (csp) {ChrgSp};
+  \node[st, right=of csp, fill=paleYellow] (add) {Add\\\tiny add / sub};
+  \node[st, below=10mm of add, fill=paleYellow] (shf) {ShifS\\\tiny shr};
+  \node[st, below=10mm of csp] (stop) {Stop\\\tiny dsp};
+  \draw[arr] (idle) -- node[above,font=\tiny]{start} (fill);
+  \draw[arr] (fill) -- (cx);
+  \draw[arr] (cx) -- (csp);
+  \draw[arr] (csp) -- (add);
+  \draw[arr] (add.south east) to[bend left=25] node[right,font=\tiny]{zm=0: add\_en, shift} (shf.north east);
+  \draw[arr] (shf.north west) to[bend left=25] (add.south west);
+  \draw[arr] (add) -- node[above left,font=\tiny,pos=0.4]{zm=1: sub\_en} (stop);
+  \draw[arr] (stop) -| (idle);
+\end{tikzpicture}
+\caption{Control FSM (state names from the original design). Per sample: Fill, ChrgX and ChrgSp take 1 cycle each,
+5 Add/ShifS pairs take 10, the sign-plane Add 1 and Stop 1. The testbench counts \textbf{16 cycles} from the start request to the result.}
+\label{fig:fsm}
+\end{figure}
+
+\subsection{UART path and peripherals}
+The host sends \texttt{0xAA} followed by the sample in offset binary ($x+32$, as in the original host script).
+The controller inverts bit~5 to recover two's complement, runs the core and replies \texttt{0x55}, $y[15{:}8]$, $y[7{:}0]$.
+At 115\,200\,baud (divisor $100\,\text{MHz}/115\,200 = 868$, rate error $+0.006\,\%$), the five bytes take 434\,µs.
+That limits the complete system to $\le$\,2304 samples/s, whereas the core alone could accept one sample every 16 cycles (6.25\,MS/s).
+
+The peripherals are:
+\begin{itemize}
+  \item the 16 LEDs show $y[15{:}0]$;
+  \item a multiplexed seven-segment display shows $y$ in hexadecimal;
+  \item an 8-bit PWM with duty $y/2+128$ runs at 97.7\,kHz;
+  \item a 640$\times$480\,@\,60\,Hz VGA controller draws the last 160 outputs as a trace. It is advanced by a 25\,MHz \emph{clock enable}, not a derived clock (DD-05).
+\end{itemize}
+
+\section{Design decisions}
+\begin{table}[H]
+\centering\small
+\caption{Main design decisions (full table with alternatives: \texttt{docs/design-decisions.md}).}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\headrow \thead{ID} & \thead{Decision} & \thead{Reason / evidence}\\
+\midrule
+DD-01 & Two's complement inside the FPGA; offset-binary UART byte, bit~5 inverted by the controller & Sign-plane subtraction requires two's complement; host protocol unchanged. Mutant M5 shows the test catches a missing inversion\\
+DD-02 & Original coefficients kept & Faithful to the original design; exact response documented\\
+DD-03 & $y=\lfloor\sum A_k x_k/32\rfloor$ ($4\,H(z)$) & Matches the original impulse response and host script\\
+DD-04 & One delay-line shift per sample, \texttt{primed} flag & Literal FSM reading contradicts the documented results\\
+DD-05 & Clock enable for VGA, single clock domain & No derived clock or CDC\\
+DD-06 & Debounce/one-pulse for btnU, reset synchroniser & One computation per press; metastability\\
+DD-07 & Cycle count measured (16) & Report gives two values\\
+DD-08 & Open-source synthesis with Yosys & Multiplier census repeatable in CI on every push\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The accumulator shows how directly the algorithm maps to VHDL:
+\lstinputlisting[language=VHDL08,firstline=28,lastline=40,firstnumber=28,caption={Accumulator update, lines 28--40 of \texttt{rtl/adder\_acc.vhd} (included verbatim from the source file).}]{../rtl/adder_acc.vhd}
+
+\section{Verification}
+\subsection{Strategy}
+The pure-Python golden model (\texttt{reference\_model/da\_model.py}) mirrors the bit-serial algorithm and is itself
+checked against a direct-form convolution (pytest, 19 tests). It generates the test vectors. Every testbench is
+self-checking: it prints \texttt{TB\_PASS} or stops with \texttt{severity failure}. All run with GHDL~4.1 in VHDL-2008 mode.
+
+\begin{table}[H]
+\centering\small
+\caption{Verification results (logs in \texttt{results/sim/}, hashes in \texttt{results/MANIFEST.md}).}\label{tab:ver}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\headrow \thead{Testbench} & \thead{Stimulus} & \thead{Result}\\
+\midrule
+tb\_lut\_da & 16 addresses & 16/16 match model and \texttt{build\_lut}\\
+tb\_shift\_register & 64 values $\times$ 8 shifts, reset & pass (sign extension verified)\\
+tb\_da\_processor & \num{5248} samples: impulse, step, DC, $\pm$full scale, two-tone, \num{5000} random; primed; reset mid-computation & 0 mismatches; latency min = max = 16 cycles\\
+tb\_da\_exhaustive & de Bruijn sequence B(64,4) generated in VHDL & \ExhaustiveResult\\
+tb\_uart & 256-byte loopback, frame format, real divisor 868, bad stop bit & pass; bit time 8.680\,µs\\
+tb\_peripherals & 16 glyphs $\times$ 4 anodes, 6 PWM duties, 2 VGA frames & pass; 800$\times$525 timing; trace at row 220 for $y=40$\\
+tb\_top\_level & Fig.~3 scenario; 60 UART round trips (two-tone) & pass\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Exhaustive arithmetic test}
+The core's only state is the delay line (last four samples) and the accumulator, which is cleared for every sample.
+Covering every combination of four samples therefore covers every input the arithmetic can see.
+A de Bruijn sequence of order 4 over 64 symbols contains each of the $64^4$ windows exactly once. Fed into the delay
+line after a three-sample cyclic prefix, it exercises all \num{16777216} combinations in a single stream.
+The sequence is generated inside the testbench (iterative Fredricksen--Kessler--Maiorana algorithm). The expected
+value is computed from a shadow delay line, so no vector file is needed.
+
+\subsection{Waveform of one computation}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth]{../docs/figures/fig_wave_first_sample.png}
+\caption{GHDL waveform (VCD rendered by \texttt{scripts/make\_figures.py}) of the first sample $x=+31$ after reset.
+The five add/shift pairs are followed by the sign-plane subtraction (LUT address 0, so $S$ stays at 31 after
+$63 \gg 1$). \texttt{done} then presents $y=31$.}
+\label{fig:wave}
+\end{figure}
+
+\subsection{Reproduction of the original simulation}\label{sec:fig3}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/original_vivado_behavioural_sim.png}
+\caption{Vivado behavioural simulation from the original project report (Fig.~3). With sw = \texttt{0111110000000000} (sample $+31$) and one button press, led becomes
+\texttt{0000000000011111} and the active digit (an = 1110) shows seg = \texttt{0001110} (glyph F).}
+\label{fig:hist}
+\end{figure}
+\texttt{tb\_top\_level} applies the same stimulus to the 2026 top level and checks the same three values:
+\texttt{led = 0x001F}, \texttt{an = 1110}, \texttt{seg = 0001110}. All three match. A second press gives
+\texttt{0x0072} ($\lfloor (33+85)\cdot31/32 \rfloor = 114$). The 2026 design therefore reproduces the behaviour recorded in the original project.
+
+\subsection{Does the testbench catch bugs? Fault injection}
+A testbench that cannot fail proves nothing. \texttt{scripts/mutation\_check.sh} copies the RTL, injects one fault,
+rebuilds and expects the relevant testbench to fail (\cref{tab:mut}).
+\begin{table}[H]
+\centering\small
+\caption{Injected faults, all detected (\texttt{results/sim/mutation\_check.txt}).}\label{tab:mut}
+\begin{tabularx}{\linewidth}{@{}l Y l l@{}}
+\toprule
+\headrow \thead{ID} & \thead{Fault} & \thead{Testbench} & \thead{Errors}\\
+\midrule
+M1 & sign plane added instead of subtracted & tb\_da\_processor & \num{4826}\\
+M2 & logical instead of arithmetic shift & tb\_da\_processor & \num{1704}\\
+M3 & one LUT entry off by one (107$\to$106) & tb\_lut\_da & 1\\
+M4 & \texttt{zm} asserted one plane early & tb\_da\_processor & \num{5220}\\
+M5 & UART bit-5 inversion removed & tb\_top\_level & fail\\
+M6 & baud counter one cycle short & tb\_uart & 322\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Frequency response}\label{sec:freq}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/fig_freq_response.png}
+\caption{Magnitude response of the filter coefficients at $f_s=1$\,kHz (golden model).
+The 400\,Hz component is 3.28\,dB below the 30\,Hz component.}
+\label{fig:freq}
+\end{figure}
+The filter is a gentle, non-monotonic low-pass:
+\begin{itemize}
+  \item the DC gain is $-3.25$\,dB;
+  \item the peak is $-0.58$\,dB near 190\,Hz;
+  \item the gain is $-9.28$\,dB at $f_s/2$;
+  \item the coefficients are not symmetric, so the phase is not linear.
+\end{itemize}
+\Cref{fig:two} shows the corresponding time-domain behaviour with RTL outputs. The 400\,Hz ripple clearly survives filtering.
+A sharper low-pass is a coefficient change only; the DA structure and the test approach stay the same (\cref{sec:next}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/fig_two_tone_rtl.png}
+\caption{Two-tone input (30\,Hz + 400\,Hz) and the RTL output from \texttt{tb\_da\_processor}, overlaid with the golden model.}
+\label{fig:two}
+\end{figure}
+
+\section{Open-source synthesis checks}
+Yosys 0.33 with the GHDL plugin elaborates the same VHDL. The RTL cell census after \texttt{proc; opt; flatten} contains
+\textbf{no multiplier and no divider} (\texttt{\$mul}, \texttt{\$div}, \texttt{\$mod} all zero) in the core or the full
+top level. This confirms the multiplier-less claim structurally. Mapping the top level with \texttt{synth\_xilinx -family xc7}
+gives the estimate in \cref{tab:synth}. The 160-sample VGA buffer maps to distributed RAM (RAM64M), and no DSP48 block is inferred.
+
+\begin{table}[H]
+\centering\small
+\caption{Yosys technology-mapping estimate for the complete top level (\texttt{results/synth/SYNTH\_SUMMARY.md}).}\label{tab:synth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\headrow \thead{Resource} & \thead{Yosys estimate} & \thead{XC7A35T capacity}\\
+\midrule
+LUT (LUT2--LUT6) & \XcLut & \num{20800}\\
+Flip-flops (FDRE/FDSE) & \XcFf & \num{41600}\\
+CARRY4 & \XcCarry & --\\
+RAM64M (distributed RAM) & \XcRam & --\\
+DSP48E1 & 0 & 90\\
+\bottomrule
+\end{tabular}
+\end{table}
+Vivado's own optimisation can give slightly different counts; the figures above are the open-source reference
+that the CI workflow reproduces on every push.
+
+\section{Board bring-up and next steps}\label{sec:next}
+\begin{itemize}
+  \item \textbf{Bring-up procedure in Vivado}:
+  \begin{enumerate}
+    \item synthesis and implementation with \texttt{constraints/basys3.xdc}, timing closure at 100\,MHz;
+    \item manual mode first (Fig.~3 scenario on the LEDs and the display);
+    \item UART mode with the host script;
+    \item PWM and VGA last.
+  \end{enumerate}
+  \item \textbf{Constraints}: the 64 pin assignments match the Digilent master file (\texttt{check\_xdc.py}). Asynchronous inputs are synchronised and declared false paths.
+  \item \textbf{Filter}: a symmetric (linear-phase) coefficient set with real stop-band attenuation is the first design change.
+  \item \textbf{Throughput}: bounded by the UART protocol, not the core; a faster link or burst transfers would lift it.
+\end{itemize}
+
+\section{Reproduce}
+\begin{lstlisting}[language=bash,numbers=none]
+make test        # 19 pytest checks of the golden model
+make sim         # 7 GHDL testbenches (exhaustive test in quick mode)
+make sim-full    # all 16,777,216 tap combinations
+make mutation    # fault injection, 6 mutants
+make synth       # Yosys multiplier census + xc7 estimate
+make xdc figures # pin check and report figures
+\end{lstlisting}
+Tool versions: GHDL 4.1.0 (mcode), Yosys 0.33, Python 3.13 with pytest 9 and matplotlib 3.11, Ubuntu 24.04.
+A GitHub Actions workflow runs the same steps on every push.
+
+\appendix
+\section{File origin}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Files} & \thead{Origin}\\
+\midrule
+filter\_pkg, shift\_register, adder\_acc, control\_unit, uart\_controller & Follow Listings 1--5 of the original project report\\
+button\_cond & Added in the 2026 edition (DD-06)\\
+other 12 RTL files, basys3.xdc, 7 testbenches & Written in 2026 from the report's block diagrams and descriptions\\
+docs/figures/original\_vivado\_behavioural\_sim.png & Fig.~3 of the original project report\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

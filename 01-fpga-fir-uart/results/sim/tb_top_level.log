@@ -1,0 +1,8 @@
+../../src/ieee2008/numeric_std-body.vhdl:3036:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:1320:7:@0ms:(assertion warning): NUMERIC_STD."<": metavalue detected, returning FALSE
+tb/tb_top_level.vhd:93:5:@900ns:(report note): CHECK Fig3 scenario: led=001F (expected 001F)
+tb/tb_top_level.vhd:98:5:@910ns:(report note): CHECK Fig3 seven-segment: an=1110 seg=0001110 (expected 1110 / 0001110)
+tb/tb_top_level.vhd:101:5:@1510ns:(report note): CHECK second press: led=0072 (expected 0072)
+tb/tb_top_level.vhd:131:5:@490905ns:(report note): SUMMARY uart samples=60 errors=0 last led=FFD7
+tb/tb_top_level.vhd:134:5:@490905ns:(report note): TB_PASS tb_top_level: Fig3 scenario (led=001F, seg=0001110) and 60 UART round trips bit-exact
+simulation finished @490905ns

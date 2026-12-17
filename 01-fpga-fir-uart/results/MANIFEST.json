@@ -1,0 +1,139 @@
+{
+  "project": "fpga-fir-uart",
+  "generated_utc": "2026-12-17T17:51:20Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "node": "v22.23.5",
+    "pytest": "pytest 9.1.1"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/freq_response_table.csv",
+      "bytes": 414,
+      "sha256": "e71dfed9f918cae3a3cc16875236321cf42570c898beec1e7174226d8fdb7979"
+    },
+    {
+      "path": "results/pytest.txt",
+      "bytes": 33,
+      "sha256": "c82701b4830f0b55f6ef0ff9286972dc93cf5832a6215d13180a67bb53e9bc41"
+    },
+    {
+      "path": "results/sim/da_rtl_outputs.csv",
+      "bytes": 104139,
+      "sha256": "903123b9b0774fc837f94f7e581c0b4785ec913d1e5971573d6e9308d3e2b1ad"
+    },
+    {
+      "path": "results/sim/full_run_console.txt",
+      "bytes": 33,
+      "sha256": "cb798d80ad54f431ae9c1365bc460bef0933a80fd57c03aa1cea2b009b62d593"
+    },
+    {
+      "path": "results/sim/mutation_check.txt",
+      "bytes": 659,
+      "sha256": "448b3b8830a2438f7e26218b43ca8351a032b9f0e069cb1dbf0d57044195916c"
+    },
+    {
+      "path": "results/sim/tb_da_exhaustive.log",
+      "bytes": 376,
+      "sha256": "3c5ce9f9e747f96378d62966a18f3decdcd860248f2b7824dfe501ed49265685"
+    },
+    {
+      "path": "results/sim/tb_da_exhaustive_full.log",
+      "bytes": 395,
+      "sha256": "eb83980453b59456b65e67785a719b451978174a6e49be5e4369dfa8b108f604"
+    },
+    {
+      "path": "results/sim/tb_da_processor.log",
+      "bytes": 439,
+      "sha256": "c88a8a1a3a619e528671535dad4bbf80995cea28d7a0a3fa5f50e7f50078d5c9"
+    },
+    {
+      "path": "results/sim/tb_lut_da.log",
+      "bytes": 148,
+      "sha256": "99387e1363b568804e43eea316d708d394273bfe9593a06dec2207191b7843db"
+    },
+    {
+      "path": "results/sim/tb_peripherals.log",
+      "bytes": 986,
+      "sha256": "f3dfc463c6093f13133f3ca82da636b6c43f47ab20dd522913315f3849b82a18"
+    },
+    {
+      "path": "results/sim/tb_shift_register.log",
+      "bytes": 169,
+      "sha256": "75c86e7bf742676184c9fc20d4150271a6e768bc6f8666bb4cda1068a797e503"
+    },
+    {
+      "path": "results/sim/tb_top_level.log",
+      "bytes": 836,
+      "sha256": "7c3b08792014be359bc0d49e1796f3cfe26e1ccbe8f7d2e6b0338e1aeac2db27"
+    },
+    {
+      "path": "results/sim/tb_uart.log",
+      "bytes": 416,
+      "sha256": "98ebf976c9820b042c7e93a2007e013fdb3ecb262a0fa98ca7af5821556f9382"
+    },
+    {
+      "path": "results/synth/SYNTH_SUMMARY.md",
+      "bytes": 953,
+      "sha256": "262fd053da3d92793c1b5f6f29ae6d1388c6a7c5ca6ae44bc76fd6c60273983f"
+    },
+    {
+      "path": "results/synth/da_core_generic_gates.txt",
+      "bytes": 829,
+      "sha256": "030ade1a8306b118cf92ea60542b7ea9d1cfed0879ad1712788a5f5de5b1059c"
+    },
+    {
+      "path": "results/synth/da_core_rtl_cells.txt",
+      "bytes": 5311,
+      "sha256": "a3c2ccece7063417779f8e884d65466385560e7fb5f940c64b113087a8abae93"
+    },
+    {
+      "path": "results/synth/da_core_rtlcells.txt",
+      "bytes": 4492,
+      "sha256": "459ac9eb0401931354f1eac8a4e0f8a573426d70e1c01c8fe9f64fd81d31e9ed"
+    },
+    {
+      "path": "results/synth/top_rtl_cells.txt",
+      "bytes": 12271,
+      "sha256": "d847c1f548eb67fd45869f584251b6a6f7a1b5a92cb652ccefe5ee62fa49f4d7"
+    },
+    {
+      "path": "results/synth/top_xc7_estimate.txt",
+      "bytes": 943,
+      "sha256": "7cf79d7efe2976f5003eabd224269e760a57f9b899fd4d373f6306a436d0d255"
+    },
+    {
+      "path": "results/xdc_check.txt",
+      "bytes": 77,
+      "sha256": "8fff32abd6411279ebd57a8a993021fac37200c32b83dd5a3ce6e66ff79bc9cd"
+    },
+    {
+      "path": "docs/figures/fig_freq_response.png",
+      "bytes": 94638,
+      "sha256": "305e24bae9636df6258fee13339e58b84cdbb4266b1538f227f84b982b6bddcb"
+    },
+    {
+      "path": "docs/figures/fig_two_tone_rtl.png",
+      "bytes": 156725,
+      "sha256": "f180d7ac9d81fce3b465cdf16accec46b40d28de96b301cc80eb38b6792169fb"
+    },
+    {
+      "path": "docs/figures/fig_wave_first_sample.png",
+      "bytes": 103399,
+      "sha256": "617601ba9507092efa3b0947b8c6cd8278e68bc3584c399c79b82c4b003f900d"
+    },
+    {
+      "path": "docs/figures/original_vivado_behavioural_sim.png",
+      "bytes": 241546,
+      "sha256": "653a4823d51c31bcadb4ca86b0a18e78e491e90577fcca87282bb5c9eeccb3cb"
+    }
+  ]
+}
