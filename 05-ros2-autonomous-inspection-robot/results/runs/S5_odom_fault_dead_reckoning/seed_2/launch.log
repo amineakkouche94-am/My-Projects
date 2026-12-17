@@ -1,0 +1,312 @@
+[INFO] [launch]: All log files can be found below /tmp/roslog/2026-12-12-19-41-49-186199-26d596ee191a-35
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [43]
+[INFO] [robot_state_publisher-2]: process started with pid [44]
+[INFO] [parameter_bridge-3]: process started with pid [45]
+[INFO] [localizer-4]: process started with pid [46]
+[INFO] [metrics-5]: process started with pid [47]
+[INFO] [navigator-6]: process started with pid [50]
+[robot_state_publisher-2] [INFO] [1797104509.427323475] [robot_state_publisher]: Robot initialized
+[localizer-4] [INFO] [1797104509.982995708] [localizer]: localizer mode=odom heading=imu scale_error=0.05 gyro_bias=0.01
+[parameter_bridge-3] [INFO] [1797104510.524027179] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.526840809] [gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.529928305] [gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.531058628] [gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.533409554] [gz_bridge]: Creating GZ->ROS Bridge: [ground_truth (gz.msgs.Odometry) -> ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.534440688] [gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.535478067] [gz_bridge]: Creating GZ->ROS Bridge: [camera/image (gz.msgs.Image) -> camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.536714042] [gz_bridge]: Creating GZ->ROS Bridge: [overhead/image (gz.msgs.Image) -> overhead/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797104510.538106639] [gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [create-7]: process started with pid [159]
+[create-7] [INFO] [1797104512.449552592] [spawn]: Waiting messages on topic [robot_description].
+[create-7] [INFO] [1797104512.833442503] [spawn]: Entity creation successful.
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="front_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-7]: process has finished cleanly [pid 159]
+[INFO] [mission-8]: process started with pid [197]
+[mission-8] [INFO] [1797104519.679564467] [mission]: sending mission with 8 waypoints
+[navigator-6] [INFO] [1797104519.810595718] [navigator]: waypoint 1 (5.5, 1.0): path 4.00 m
+[parameter_bridge-3] [INFO] [1797104519.811858667] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[navigator-6] [INFO] [1797104532.922897906] [navigator]: waypoint 1 reached; inspection image inspection_wp1.png
+[navigator-6] [INFO] [1797104532.988753503] [navigator]: waypoint 2 (5.5, 5.0): path 3.99 m
+[navigator-6] [INFO] [1797104547.608323136] [navigator]: waypoint 2 reached; inspection image inspection_wp2.png
+[navigator-6] [INFO] [1797104547.699996783] [navigator]: waypoint 3 (8.5, 8.9): path 6.92 m
+[navigator-6] [INFO] [1797104549.972211116] [navigator]: replan 1: new obstacles, path 6.72 m
+[navigator-6] [INFO] [1797104551.541389870] [navigator]: replan 2: new obstacles, path 13.23 m
+[navigator-6] [INFO] [1797104562.545499342] [navigator]: replan 3: new obstacles, path 10.38 m
+[navigator-6] [INFO] [1797104563.623763220] [navigator]: replan 4: new obstacles, path 9.90 m
+[navigator-6] [INFO] [1797104579.823847630] [navigator]: replan 5: new obstacles, path 5.42 m
+[navigator-6] [INFO] [1797104580.991304174] [navigator]: replan 6: new obstacles, path 5.19 m
+[navigator-6] [INFO] [1797104581.294602180] [navigator]: replan 7: new obstacles, path 5.08 m
+[navigator-6] [INFO] [1797104581.658411655] [navigator]: replan 8: new obstacles, path 4.99 m
+[navigator-6] [INFO] [1797104582.178202528] [navigator]: replan 9: new obstacles, path 20.03 m
+[navigator-6] [WARN] [1797104582.184848003] [navigator]: control loop overrun: 0.47 s wall since last cycle
+[navigator-6] [INFO] [1797104593.946727708] [navigator]: replan 10: new obstacles, path 6.86 m
+[navigator-6] [WARN] [1797104593.948147977] [navigator]: control loop overrun: 2.07 s wall since last cycle
+[navigator-6] [INFO] [1797104599.735786385] [navigator]: replan 11: new obstacles, path 5.83 m
+[navigator-6] [INFO] [1797104600.559591273] [navigator]: replan 12: new obstacles, path 6.07 m
+[navigator-6] [INFO] [1797104603.813796339] [navigator]: replan 13: new obstacles, path 13.90 m
+[navigator-6] [WARN] [1797104603.855585500] [navigator]: control loop overrun: 0.50 s wall since last cycle
+[navigator-6] [INFO] [1797104618.751328431] [navigator]: replan 14: new obstacles, path 10.91 m
+[navigator-6] [INFO] [1797104621.723587135] [navigator]: replan 15: new obstacles, path 10.37 m
+[navigator-6] [INFO] [1797104623.206687790] [navigator]: replan 16: new obstacles, path 10.03 m
+[navigator-6] [INFO] [1797104623.678873128] [navigator]: replan 17: new obstacles, path 9.89 m
+[navigator-6] [INFO] [1797104625.854835593] [navigator]: replan 18: new obstacles, path 9.71 m
+[navigator-6] [WARN] [1797104625.923163711] [navigator]: control loop overrun: 2.12 s wall since last cycle
+[navigator-6] [INFO] [1797104660.063751690] [navigator]: waypoint 3 reached; inspection image inspection_wp3.png
+[navigator-6] [INFO] [1797104660.112885880] [navigator]: waypoint 4 (8.5, 5.0): path 3.76 m
+[navigator-6] [INFO] [1797104674.959836931] [navigator]: waypoint 4 reached; inspection image inspection_wp4.png
+[navigator-6] [INFO] [1797104677.170921894] [navigator]: waypoint 5 (12.6, 1.6): path 7.21 m
+[navigator-6] [INFO] [1797104683.225818482] [navigator]: replan 19: new obstacles, path 5.62 m
+[navigator-6] [INFO] [1797104684.065113548] [navigator]: replan 20: new obstacles, path 5.71 m
+[navigator-6] [INFO] [1797104684.807370315] [navigator]: replan 21: new obstacles, path 5.44 m
+[navigator-6] [INFO] [1797104685.586268623] [navigator]: replan 22: new obstacles, path 15.70 m
+[navigator-6] [WARN] [1797104685.653315054] [navigator]: control loop overrun: 0.39 s wall since last cycle
+[navigator-6] [INFO] [1797104694.162865805] [navigator]: replan 23: new obstacles, path 14.21 m
+[navigator-6] [WARN] [1797104694.177050080] [navigator]: control loop overrun: 0.39 s wall since last cycle
+[navigator-6] [INFO] [1797104697.927743789] [navigator]: replan 24: new obstacles, path 13.47 m
+[navigator-6] [WARN] [1797104697.958579167] [navigator]: control loop overrun: 0.45 s wall since last cycle
+[navigator-6] [INFO] [1797104700.241228511] [navigator]: replan 25: new obstacles, path 13.40 m
+[navigator-6] [WARN] [1797104700.297778665] [navigator]: control loop overrun: 0.37 s wall since last cycle
+[navigator-6] [INFO] [1797104701.926057865] [navigator]: replan 26: new obstacles, path 13.69 m
+[navigator-6] [WARN] [1797104702.073953126] [navigator]: control loop overrun: 0.48 s wall since last cycle
+[navigator-6] [INFO] [1797104705.392445775] [navigator]: replan 27: new obstacles, path 9.36 m
+[navigator-6] [WARN] [1797104705.395978068] [navigator]: control loop overrun: 2.27 s wall since last cycle
+[navigator-6] [INFO] [1797104714.076738855] [navigator]: replan 28: new obstacles, path 7.95 m
+[navigator-6] [INFO] [1797104714.966020951] [navigator]: replan 29: new obstacles, path 7.25 m
+[navigator-6] [INFO] [1797104717.935984160] [navigator]: replan 30: new obstacles, path 6.46 m
+[navigator-6] [INFO] [1797104718.133699631] [navigator]: replan 31: new obstacles, path 6.46 m
+[navigator-6] [INFO] [1797104718.999117327] [navigator]: replan 32: new obstacles, path 20.17 m
+[navigator-6] [WARN] [1797104719.018272497] [navigator]: control loop overrun: 0.43 s wall since last cycle
+[navigator-6] [INFO] [1797104726.335840438] [navigator]: replan 33: new obstacles, path 19.01 m
+[navigator-6] [WARN] [1797104726.354950447] [navigator]: control loop overrun: 0.45 s wall since last cycle
+[navigator-6] [INFO] [1797104728.148477388] [navigator]: replan 34: new obstacles, path 18.17 m
+[navigator-6] [WARN] [1797104728.183274171] [navigator]: control loop overrun: 0.47 s wall since last cycle
+[navigator-6] [INFO] [1797104729.649028679] [navigator]: replan 35: new obstacles, path 17.53 m
+[navigator-6] [WARN] [1797104729.655276367] [navigator]: control loop overrun: 0.38 s wall since last cycle
+[navigator-6] [INFO] [1797104734.922596843] [navigator]: replan 36: new obstacles, path 9.87 m
+[navigator-6] [WARN] [1797104734.924692992] [navigator]: control loop overrun: 2.14 s wall since last cycle
+[navigator-6] [INFO] [1797104745.780766550] [navigator]: replan 37: new obstacles, path 7.42 m
+[navigator-6] [INFO] [1797104747.395657218] [navigator]: replan 38: new obstacles, path 7.37 m
+[navigator-6] [INFO] [1797104749.199528804] [navigator]: replan 39: new obstacles, path 7.63 m
+[navigator-6] [INFO] [1797104750.228166768] [navigator]: replan 40: new obstacles, path 8.00 m
+[navigator-6] [INFO] [1797104751.607734826] [navigator]: replan 41: new obstacles, path 8.65 m
+[navigator-6] [INFO] [1797104752.832624693] [navigator]: replan 42: new obstacles, path 8.89 m
+[navigator-6] [INFO] [1797104753.694309295] [navigator]: replan 43: new obstacles, path 8.87 m
+[navigator-6] [INFO] [1797104757.058587319] [navigator]: replan 44: new obstacles, path 15.53 m
+[navigator-6] [WARN] [1797104757.113755467] [navigator]: control loop overrun: 2.80 s wall since last cycle
+[navigator-6] [INFO] [1797104764.383113851] [navigator]: replan 45: new obstacles, path 14.58 m
+[navigator-6] [WARN] [1797104764.423720784] [navigator]: control loop overrun: 0.92 s wall since last cycle
+[navigator-6] [INFO] [1797104765.783933613] [navigator]: replan 46: new obstacles, path 14.55 m
+[navigator-6] [WARN] [1797104765.809382334] [navigator]: control loop overrun: 0.67 s wall since last cycle
+[navigator-6] [INFO] [1797104766.962502376] [navigator]: replan 47: new obstacles, path 14.85 m
+[navigator-6] [WARN] [1797104766.989342989] [navigator]: control loop overrun: 0.59 s wall since last cycle
+[navigator-6] [INFO] [1797104768.005933066] [navigator]: replan 48: new obstacles, path 14.76 m
+[navigator-6] [WARN] [1797104768.009473171] [navigator]: control loop overrun: 0.59 s wall since last cycle
+[navigator-6] [INFO] [1797104769.478743416] [navigator]: replan 49: new obstacles, path 26.40 m
+[navigator-6] [WARN] [1797104769.484746075] [navigator]: control loop overrun: 1.42 s wall since last cycle
+[navigator-6] [INFO] [1797104782.196848143] [navigator]: replan 50: new obstacles, path 24.49 m
+[navigator-6] [WARN] [1797104782.248359898] [navigator]: control loop overrun: 1.25 s wall since last cycle
+[navigator-6] [INFO] [1797104784.470196352] [navigator]: replan 51: new obstacles, path 24.31 m
+[navigator-6] [WARN] [1797104784.632749211] [navigator]: control loop overrun: 1.22 s wall since last cycle
+[navigator-6] [INFO] [1797104785.503146219] [navigator]: replan 52: new obstacles, path 24.49 m
+[navigator-6] [WARN] [1797104785.541592330] [navigator]: control loop overrun: 1.03 s wall since last cycle
+[navigator-6] [INFO] [1797104787.034091244] [navigator]: replan 53: new obstacles, path 24.26 m
+[navigator-6] [WARN] [1797104787.062090555] [navigator]: control loop overrun: 0.76 s wall since last cycle
+[navigator-6] [INFO] [1797104789.523450796] [navigator]: replan 54: new obstacles, path 16.99 m
+[navigator-6] [WARN] [1797104789.556539165] [navigator]: control loop overrun: 2.50 s wall since last cycle
+[navigator-6] [WARN] [1797104797.449788680] [navigator]: waypoint 5: timeout
+[navigator-6] [INFO] [1797104797.583043665] [navigator]: waypoint 6 (12.4, 6.5): path 10.32 m
+[navigator-6] [INFO] [1797104801.417648046] [navigator]: replan 55: new obstacles, path 9.36 m
+[navigator-6] [INFO] [1797104801.891141233] [navigator]: replan 56: new obstacles, path 9.45 m
+[navigator-6] [INFO] [1797104802.236376240] [navigator]: replan 57: new obstacles, path 9.46 m
+[navigator-6] [INFO] [1797104802.867558345] [navigator]: replan 58: new obstacles, path 9.40 m
+[navigator-6] [INFO] [1797104805.354042774] [navigator]: replan 59: new obstacles, path 10.70 m
+[navigator-6] [WARN] [1797104805.370527364] [navigator]: control loop overrun: 2.33 s wall since last cycle
+[navigator-6] [INFO] [1797104810.257117035] [navigator]: replan 60: new obstacles, path 10.69 m
+[navigator-6] [INFO] [1797104811.137397982] [navigator]: replan 61: new obstacles, path 10.70 m
+[navigator-6] [INFO] [1797104812.250535592] [navigator]: replan 62: new obstacles, path 18.56 m
+[navigator-6] [WARN] [1797104812.252120881] [navigator]: control loop overrun: 0.39 s wall since last cycle
+[navigator-6] [INFO] [1797104813.255808416] [navigator]: replan 63: new obstacles, path 18.70 m
+[navigator-6] [WARN] [1797104813.350801337] [navigator]: control loop overrun: 0.43 s wall since last cycle
+[navigator-6] [INFO] [1797104814.073461618] [navigator]: replan 64: new obstacles, path 18.63 m
+[navigator-6] [WARN] [1797104814.193955609] [navigator]: control loop overrun: 0.42 s wall since last cycle
+[navigator-6] [INFO] [1797104816.628022478] [navigator]: replan 65: new obstacles, path 10.75 m
+[navigator-6] [WARN] [1797104816.655659060] [navigator]: control loop overrun: 2.20 s wall since last cycle
+[navigator-6] [INFO] [1797104823.844439016] [navigator]: replan 66: new obstacles, path 9.55 m
+[navigator-6] [INFO] [1797104824.680921865] [navigator]: replan 67: new obstacles, path 9.56 m
+[navigator-6] [INFO] [1797104824.903244627] [navigator]: replan 68: new obstacles, path 9.56 m
+[navigator-6] [INFO] [1797104827.193155479] [navigator]: replan 69: new obstacles, path 10.50 m
+[navigator-6] [WARN] [1797104827.203745720] [navigator]: control loop overrun: 2.29 s wall since last cycle
+[navigator-6] [INFO] [1797104832.398722489] [navigator]: replan 70: new obstacles, path 10.20 m
+[navigator-6] [INFO] [1797104833.193727990] [navigator]: replan 71: new obstacles, path 10.03 m
+[navigator-6] [INFO] [1797104836.453006085] [navigator]: replan 72: new obstacles, path 10.55 m
+[navigator-6] [WARN] [1797104836.455345782] [navigator]: control loop overrun: 2.20 s wall since last cycle
+[navigator-6] [INFO] [1797104843.676813576] [navigator]: replan 73: new obstacles, path 9.01 m
+[navigator-6] [INFO] [1797104843.925030349] [navigator]: replan 74: new obstacles, path 8.98 m
+[navigator-6] [INFO] [1797104846.232499927] [navigator]: replan 75: new obstacles, path 9.98 m
+[navigator-6] [WARN] [1797104846.259287662] [navigator]: control loop overrun: 2.30 s wall since last cycle
+[navigator-6] [INFO] [1797104851.935120555] [navigator]: replan 76: new obstacles, path 9.66 m
+[navigator-6] [INFO] [1797104852.516089776] [navigator]: replan 77: new obstacles, path 9.88 m
+[navigator-6] [INFO] [1797104852.732075646] [navigator]: replan 78: new obstacles, path 9.80 m
+[navigator-6] [INFO] [1797104855.633577812] [navigator]: replan 79: new obstacles, path 10.61 m
+[navigator-6] [WARN] [1797104855.638848225] [navigator]: control loop overrun: 2.25 s wall since last cycle
+[navigator-6] [INFO] [1797104863.067057215] [navigator]: replan 80: new obstacles, path 9.27 m
+[navigator-6] [INFO] [1797104863.589756161] [navigator]: replan 81: new obstacles, path 9.11 m
+[navigator-6] [INFO] [1797104866.228724239] [navigator]: replan 82: new obstacles, path 9.85 m
+[navigator-6] [WARN] [1797104866.238223068] [navigator]: control loop overrun: 2.28 s wall since last cycle
+[navigator-6] [INFO] [1797104872.942373358] [navigator]: replan 83: new obstacles, path 9.21 m
+[navigator-6] [INFO] [1797104873.427499626] [navigator]: replan 84: new obstacles, path 9.90 m
+[navigator-6] [INFO] [1797104874.876701768] [navigator]: replan 85: new obstacles, path 9.69 m
+[navigator-6] [INFO] [1797104877.249440049] [navigator]: replan 86: new obstacles, path 10.92 m
+[navigator-6] [WARN] [1797104877.258553257] [navigator]: control loop overrun: 2.20 s wall since last cycle
+[navigator-6] [INFO] [1797104886.496307393] [navigator]: replan 87: new obstacles, path 9.10 m
+[navigator-6] [INFO] [1797104888.572985947] [navigator]: replan 88: new obstacles, path 8.47 m
+[navigator-6] [INFO] [1797104890.166399157] [navigator]: replan 89: new obstacles, path 8.20 m
+[navigator-6] [INFO] [1797104890.677723681] [navigator]: replan 90: new obstacles, path 8.06 m
+[navigator-6] [INFO] [1797104892.993246402] [navigator]: replan 91: new obstacles, path 10.97 m
+[navigator-6] [WARN] [1797104892.996560735] [navigator]: control loop overrun: 2.32 s wall since last cycle
+[navigator-6] [INFO] [1797104906.547841689] [navigator]: replan 92: new obstacles, path 9.73 m
+[navigator-6] [INFO] [1797104908.614375165] [navigator]: replan 93: new obstacles, path 9.91 m
+[navigator-6] [INFO] [1797104909.663753523] [navigator]: replan 94: new obstacles, path 10.27 m
+[navigator-6] [INFO] [1797104911.032014137] [navigator]: replan 95: new obstacles, path 10.38 m
+[navigator-6] [INFO] [1797104911.660607189] [navigator]: replan 96: new obstacles, path 10.38 m
+[navigator-6] [INFO] [1797104914.494347295] [navigator]: replan 97: new obstacles, path 12.47 m
+[navigator-6] [WARN] [1797104914.496899588] [navigator]: control loop overrun: 2.32 s wall since last cycle
+[navigator-6] [WARN] [1797104917.915263494] [navigator]: waypoint 6: timeout
+[navigator-6] [INFO] [1797104918.148854891] [navigator]: waypoint 7 (2.5, 9.0): path 13.51 m
+[navigator-6] [INFO] [1797104920.329476487] [navigator]: replan 98: new obstacles, path 13.11 m
+[navigator-6] [INFO] [1797104922.828003815] [navigator]: replan 99: new obstacles, path 12.37 m
+[navigator-6] [INFO] [1797104925.408998463] [navigator]: replan 100: new obstacles, path 11.66 m
+[navigator-6] [INFO] [1797104927.765227206] [navigator]: replan 101: new obstacles, path 10.81 m
+[navigator-6] [INFO] [1797104929.713485765] [navigator]: replan 102: new obstacles, path 10.19 m
+[navigator-6] [INFO] [1797104934.535674149] [navigator]: replan 103: new obstacles, path 8.96 m
+[navigator-6] [INFO] [1797104936.418044749] [navigator]: replan 104: new obstacles, path 8.53 m
+[navigator-6] [INFO] [1797104937.740844337] [navigator]: replan 105: new obstacles, path 8.66 m
+[navigator-6] [INFO] [1797104938.758568479] [navigator]: replan 106: new obstacles, path 9.07 m
+[navigator-6] [INFO] [1797104940.717992060] [navigator]: replan 107: new obstacles, path 8.99 m
+[navigator-6] [INFO] [1797104943.569277236] [navigator]: replan 108: new obstacles, path 16.90 m
+[navigator-6] [WARN] [1797104943.632747810] [navigator]: control loop overrun: 2.79 s wall since last cycle
+[navigator-6] [INFO] [1797104953.884812757] [navigator]: replan 109: new obstacles, path 14.85 m
+[navigator-6] [INFO] [1797104954.541407275] [navigator]: replan 110: new obstacles, path 15.30 m
+[navigator-6] [WARN] [1797104954.591509081] [navigator]: control loop overrun: 0.58 s wall since last cycle
+[navigator-6] [INFO] [1797104955.386109788] [navigator]: replan 111: new obstacles, path 15.76 m
+[navigator-6] [WARN] [1797104955.390581567] [navigator]: control loop overrun: 0.44 s wall since last cycle
+[navigator-6] [INFO] [1797104956.322497652] [navigator]: replan 112: new obstacles, path 16.43 m
+[navigator-6] [WARN] [1797104956.362164489] [navigator]: control loop overrun: 0.54 s wall since last cycle
+[navigator-6] [INFO] [1797104957.732811600] [navigator]: replan 113: new obstacles, path 17.04 m
+[navigator-6] [WARN] [1797104957.737909522] [navigator]: control loop overrun: 0.56 s wall since last cycle
+[navigator-6] [INFO] [1797104958.978887736] [navigator]: replan 114: new obstacles, path 29.18 m
+[navigator-6] [WARN] [1797104959.008329445] [navigator]: control loop overrun: 0.81 s wall since last cycle
+[navigator-6] [INFO] [1797104972.334652796] [navigator]: replan 115: new obstacles, path 8.40 m
+[navigator-6] [WARN] [1797104972.352501005] [navigator]: control loop overrun: 2.15 s wall since last cycle
+[navigator-6] [INFO] [1797104975.863272911] [navigator]: replan 116: new obstacles, path 7.71 m
+[navigator-6] [INFO] [1797104977.288439451] [navigator]: replan 117: new obstacles, path 7.51 m
+[navigator-6] [INFO] [1797104977.468156991] [navigator]: replan 118: new obstacles, path 7.63 m
+[navigator-6] [INFO] [1797104978.755363523] [navigator]: replan 119: new obstacles, path 17.10 m
+[navigator-6] [WARN] [1797104978.894228793] [navigator]: control loop overrun: 0.54 s wall since last cycle
+[navigator-6] [INFO] [1797104993.542599772] [navigator]: replan 120: new obstacles, path 14.36 m
+[navigator-6] [INFO] [1797104994.554807374] [navigator]: replan 121: new obstacles, path 14.25 m
+[navigator-6] [WARN] [1797104994.557423471] [navigator]: control loop overrun: 0.31 s wall since last cycle
+[navigator-6] [INFO] [1797104995.554475489] [navigator]: replan 122: new obstacles, path 13.99 m
+[navigator-6] [WARN] [1797104995.588253095] [navigator]: control loop overrun: 0.34 s wall since last cycle
+[navigator-6] [INFO] [1797104997.831762230] [navigator]: replan 123: new obstacles, path 11.29 m
+[navigator-6] [WARN] [1797104997.847520691] [navigator]: control loop overrun: 2.29 s wall since last cycle
+[navigator-6] [INFO] [1797105008.196858227] [navigator]: replan 124: new obstacles, path 9.48 m
+[navigator-6] [INFO] [1797105008.862678953] [navigator]: replan 125: new obstacles, path 10.02 m
+[navigator-6] [INFO] [1797105009.751312222] [navigator]: replan 126: new obstacles, path 10.04 m
+[navigator-6] [INFO] [1797105010.278854441] [navigator]: replan 127: new obstacles, path 10.12 m
+[navigator-6] [INFO] [1797105011.412848180] [navigator]: replan 128: new obstacles, path 22.77 m
+[navigator-6] [WARN] [1797105011.516870714] [navigator]: control loop overrun: 0.58 s wall since last cycle
+[navigator-6] [INFO] [1797105030.757001348] [navigator]: replan 129: new obstacles, path 19.30 m
+[navigator-6] [WARN] [1797105030.811690884] [navigator]: control loop overrun: 0.40 s wall since last cycle
+[navigator-6] [INFO] [1797105031.402764710] [navigator]: replan 130: new obstacles, path 17.36 m
+[navigator-6] [WARN] [1797105031.409983111] [navigator]: control loop overrun: 0.37 s wall since last cycle
+[navigator-6] [INFO] [1797105033.516995884] [navigator]: replan 131: new obstacles, path 17.74 m
+[navigator-6] [WARN] [1797105033.530868463] [navigator]: control loop overrun: 0.37 s wall since last cycle
+[navigator-6] [INFO] [1797105037.081101027] [navigator]: replan 132: new obstacles, path 13.43 m
+[navigator-6] [WARN] [1797105037.088530890] [navigator]: control loop overrun: 2.31 s wall since last cycle
+[navigator-6] [WARN] [1797105038.354993100] [navigator]: waypoint 7: timeout
+[navigator-6] [INFO] [1797105038.755026623] [navigator]: waypoint 8 (1.5, 1.2): path 20.30 m
+[navigator-6] [INFO] [1797105041.560500098] [navigator]: replan 133: new obstacles, path 20.08 m
+[navigator-6] [WARN] [1797105041.663226485] [navigator]: control loop overrun: 0.47 s wall since last cycle
+[navigator-6] [INFO] [1797105046.020982262] [navigator]: replan 134: new obstacles, path 18.95 m
+[navigator-6] [WARN] [1797105046.106502214] [navigator]: control loop overrun: 0.65 s wall since last cycle
+[navigator-6] [INFO] [1797105047.190656754] [navigator]: replan 135: new obstacles, path 18.88 m
+[navigator-6] [WARN] [1797105047.231570992] [navigator]: control loop overrun: 0.48 s wall since last cycle
+[navigator-6] [INFO] [1797105049.370383030] [navigator]: replan 136: new obstacles, path 18.41 m
+[navigator-6] [WARN] [1797105049.394370282] [navigator]: control loop overrun: 0.45 s wall since last cycle
+[navigator-6] [INFO] [1797105051.152480273] [navigator]: replan 137: new obstacles, path 18.14 m
+[navigator-6] [WARN] [1797105051.298398728] [navigator]: control loop overrun: 0.53 s wall since last cycle
+[navigator-6] [INFO] [1797105053.483599461] [navigator]: replan 138: new obstacles, path 9.57 m
+[navigator-6] [WARN] [1797105053.487420407] [navigator]: control loop overrun: 2.31 s wall since last cycle
+[navigator-6] [INFO] [1797105055.895194954] [navigator]: replan 139: new obstacles, path 9.98 m
+[navigator-6] [INFO] [1797105056.679800492] [navigator]: replan 140: new obstacles, path 9.97 m
+[navigator-6] [INFO] [1797105059.594225066] [navigator]: replan 141: new obstacles, path 18.23 m
+[navigator-6] [WARN] [1797105059.597888358] [navigator]: control loop overrun: 2.64 s wall since last cycle
+[navigator-6] [INFO] [1797105063.488929929] [navigator]: replan 142: new obstacles, path 17.95 m
+[navigator-6] [WARN] [1797105063.560023915] [navigator]: control loop overrun: 0.34 s wall since last cycle
+[navigator-6] [INFO] [1797105063.956689112] [navigator]: replan 143: new obstacles, path 17.83 m
+[navigator-6] [WARN] [1797105064.065360728] [navigator]: control loop overrun: 0.35 s wall since last cycle
+[navigator-6] [INFO] [1797105066.329486969] [navigator]: replan 144: new obstacles, path 26.80 m
+[navigator-6] [WARN] [1797105066.425172034] [navigator]: control loop overrun: 1.58 s wall since last cycle
+[navigator-6] [INFO] [1797105084.757628856] [navigator]: replan 145: new obstacles, path 8.56 m
+[navigator-6] [WARN] [1797105084.760840824] [navigator]: control loop overrun: 2.24 s wall since last cycle
+[navigator-6] [INFO] [1797105087.870981639] [navigator]: replan 146: new obstacles, path 20.45 m
+[navigator-6] [WARN] [1797105087.951103593] [navigator]: control loop overrun: 0.49 s wall since last cycle
+[navigator-6] [INFO] [1797105095.819687027] [navigator]: replan 147: new obstacles, path 18.12 m
+[navigator-6] [WARN] [1797105095.900705418] [navigator]: control loop overrun: 0.48 s wall since last cycle
+[navigator-6] [INFO] [1797105099.091054262] [navigator]: replan 148: new obstacles, path 17.54 m
+[navigator-6] [WARN] [1797105099.136955726] [navigator]: control loop overrun: 0.72 s wall since last cycle
+[navigator-6] [INFO] [1797105101.077688264] [navigator]: replan 149: new obstacles, path 17.02 m
+[navigator-6] [WARN] [1797105101.119582045] [navigator]: control loop overrun: 0.49 s wall since last cycle
+[navigator-6] [INFO] [1797105102.709698315] [navigator]: replan 150: new obstacles, path 16.68 m
+[navigator-6] [WARN] [1797105102.793171839] [navigator]: control loop overrun: 0.54 s wall since last cycle
+[navigator-6] [INFO] [1797105103.598612783] [navigator]: replan 151: new obstacles, path 16.63 m
+[navigator-6] [WARN] [1797105103.678324053] [navigator]: control loop overrun: 0.45 s wall since last cycle
+[navigator-6] [INFO] [1797105104.734885703] [navigator]: replan 152: new obstacles, path 16.59 m
+[navigator-6] [WARN] [1797105104.811054806] [navigator]: control loop overrun: 0.37 s wall since last cycle
+[navigator-6] [INFO] [1797105106.079307559] [navigator]: replan 153: new obstacles, path 16.80 m
+[navigator-6] [WARN] [1797105106.150235319] [navigator]: control loop overrun: 0.58 s wall since last cycle
+[navigator-6] [INFO] [1797105108.521900737] [navigator]: replan 154: new obstacles, path 16.82 m
+[navigator-6] [WARN] [1797105108.666042922] [navigator]: control loop overrun: 0.53 s wall since last cycle
+[navigator-6] [INFO] [1797105109.907985399] [navigator]: replan 155: new obstacles, path 16.52 m
+[navigator-6] [INFO] [1797105110.905849810] [navigator]: replan 156: new obstacles, path 16.28 m
+[navigator-6] [WARN] [1797105110.928683405] [navigator]: control loop overrun: 0.35 s wall since last cycle
+[navigator-6] [INFO] [1797105113.706573440] [navigator]: replan 157: new obstacles, path 12.87 m
+[navigator-6] [WARN] [1797105113.711775985] [navigator]: control loop overrun: 2.31 s wall since last cycle
+[navigator-6] [INFO] [1797105129.056103651] [navigator]: replan 158: new obstacles, path 10.73 m
+[navigator-6] [INFO] [1797105129.982745750] [navigator]: replan 159: new obstacles, path 11.09 m
+[navigator-6] [INFO] [1797105130.650718813] [navigator]: replan 160: new obstacles, path 11.26 m
+[navigator-6] [INFO] [1797105131.465512492] [navigator]: replan 161: new obstacles, path 11.98 m
+[navigator-6] [INFO] [1797105132.522661685] [navigator]: replan 162: new obstacles, path 12.47 m
+[navigator-6] [INFO] [1797105133.547213137] [navigator]: replan 163: new obstacles, path 12.88 m
+[navigator-6] [WARN] [1797105133.557120270] [navigator]: control loop overrun: 0.31 s wall since last cycle
+[navigator-6] [INFO] [1797105134.831499476] [navigator]: replan 164: new obstacles, path 13.59 m
+[navigator-6] [INFO] [1797105136.279345715] [navigator]: replan 165: new obstacles, path 14.08 m
+[navigator-6] [INFO] [1797105139.569081112] [navigator]: replan 166: new obstacles, path 14.58 m
+[navigator-6] [INFO] [1797105142.045352517] [navigator]: replan 167: new obstacles, path 15.38 m
+[navigator-6] [INFO] [1797105144.895058754] [navigator]: replan 168: new obstacles, path 14.72 m
+[navigator-6] [WARN] [1797105144.904928927] [navigator]: control loop overrun: 0.31 s wall since last cycle
+[navigator-6] [INFO] [1797105147.062132397] [navigator]: replan 169: new obstacles, path 10.31 m
+[navigator-6] [WARN] [1797105147.064876742] [navigator]: control loop overrun: 2.16 s wall since last cycle
+[navigator-6] [WARN] [1797105159.106694095] [navigator]: waypoint 8: timeout
+[navigator-6] [INFO] [1797105159.109692270] [navigator]: mission done: 26 obstacle-layer recoveries
+[mission-8] [INFO] [1797105159.193653173] [mission]: mission result: {'success': False, 'reached': 4, 'waypoints': 8, 'unreachable_waypoints': [5, 6, 7, 8], 'duration_s': 638.12, 'path_length_m': 148.798, 'replans': 169, 'emergency_stops': 0, 'message': 'unreachable: [5, 6, 7, 8]', 'feedback_messages': 9509}
+[INFO] [mission-8]: process has finished cleanly [pid 197]
+[INFO] [navigator-6]: sending signal 'SIGINT' to process[navigator-6]
+[INFO] [metrics-5]: sending signal 'SIGINT' to process[metrics-5]
+[INFO] [localizer-4]: sending signal 'SIGINT' to process[localizer-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[parameter_bridge-3] [INFO] [1797105159.379982817] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1797105159.384159087] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 45]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 44]
+[INFO] [gz_sim-1]: process has finished cleanly [pid 43]
+[INFO] [navigator-6]: process has finished cleanly [pid 50]
+[INFO] [localizer-4]: process has finished cleanly [pid 46]
+[INFO] [metrics-5]: process has finished cleanly [pid 47]
+launch exit code 0

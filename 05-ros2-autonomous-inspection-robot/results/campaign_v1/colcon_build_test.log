@@ -1,0 +1,21 @@
+Starting >>> inspection_interfaces
+Starting >>> inspection_description
+Finished <<< inspection_description [0.13s]
+Finished <<< inspection_interfaces [0.59s]
+Starting >>> inspection_navigation
+Finished <<< inspection_navigation [1.77s]
+Starting >>> inspection_sim
+Finished <<< inspection_sim [0.10s]
+
+Summary: 4 packages finished [2.66s]
+Starting >>> inspection_interfaces
+Starting >>> inspection_description
+Finished <<< inspection_interfaces [0.03s]
+Starting >>> inspection_navigation
+Finished <<< inspection_description [0.24s]
+Finished <<< inspection_navigation [3.06s]
+Starting >>> inspection_sim
+Finished <<< inspection_sim [2.57s]
+
+Summary: 4 packages finished [5.91s]
+Summary: 17 tests, 0 errors, 0 failures, 0 skipped

@@ -1,0 +1,10 @@
+Summary: 17 tests, 0 errors, 0 failures, 0 skipped
+S1_open_inspection seed 1: 190 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":177.99,"path_length_m":48.541,"replans
+S1_open_inspection seed 2: 189 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":177.64,"path_length_m":48.498,"replans
+S1_open_inspection seed 3: 194 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":181.32,"path_length_m":49.394,"replans
+S2_blocked_aisle seed 1: 228 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":214.5,"path_length_m":58.255,"replans"
+S2_blocked_aisle seed 2: 229 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":215.71,"path_length_m":58.434,"replans
+S2_blocked_aisle seed 3: 225 s wall, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":213.94,"path_length_m":58.182,"replans
+S3_closed_bay seed 1: 206 s wall, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":194.15,"path_length_m":50.42,"replan
+S3_closed_bay seed 2: 212 s wall, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":200.02,"path_length_m":50.687,"repla
+S3_closed_bay seed 3: 229 s wall, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":218.16,"path_length_m":51.502,"repla

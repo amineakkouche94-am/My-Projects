@@ -1,0 +1,9 @@
+/metrics:
+  ros__parameters:
+    output_dir: /tmp/cap
+    rate: 10.0
+    start_type_description_service: true
+    use_sim_time: true
+    variant: open
+    world_yaml: /repo/install/inspection_sim/share/inspection_sim/worlds_src/warehouse.yaml
+

@@ -1,0 +1,22 @@
+# Single source of truth for the warehouse world: tools/gen_worlds.py writes the Gazebo SDF world
+# (worlds/<variant>.sdf, every box) and the occupancy map (maps/warehouse.pgm/.yaml, "known" boxes only).
+# Units: metres, world frame = map frame, origin at the lower-left inner corner of the boundary wall.
+name: warehouse
+size: [14.0, 10.0]          # inner extent x, y
+wall_thickness: 0.15
+wall_height: 1.0
+map_resolution: 0.05
+known:                      # in the map AND in every world variant
+  - {name: shelf_a, center: [4.0, 5.0], size: [0.6, 6.0], height: 1.8}
+  - {name: shelf_b, center: [7.0, 5.0], size: [0.6, 6.0], height: 1.8}
+  - {name: shelf_c, center: [10.0, 5.0], size: [0.6, 6.0], height: 1.8}
+  - {name: bay_wall_n, center: [12.6, 3.3], size: [2.8, 0.15], height: 1.0}   # inspection bay (lower right)
+  - {name: pillar_1, center: [2.0, 7.5], size: [0.4, 0.4], height: 2.5}
+  - {name: pillar_2, center: [12.0, 8.5], size: [0.4, 0.4], height: 2.5}
+variants:                   # extra boxes that exist only in Gazebo (unknown to the robot's map)
+  open: []
+  blocked_aisle:
+    - {name: pallet_aisle1, center: [5.5, 3.6], size: [2.4, 0.9], height: 0.6}
+  closed_bay:
+    - {name: crate_bay, center: [11.6, 2.6], size: [0.7, 1.4], height: 0.8}
+    - {name: crate_bay_2, center: [11.6, 1.0], size: [0.7, 1.9], height: 0.8}

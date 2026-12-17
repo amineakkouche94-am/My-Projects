@@ -1,0 +1,52 @@
+[INFO] [1797080861.862036687] [tf2_echo]: Waiting for transform map ->  base_footprint: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+At time 133.900000000
+- Translation: [9.620, 8.910, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.995, 0.102]
+- Rotation: in RPY (radian) [0.000, -0.000, 2.937]
+- Rotation: in RPY (degree) [0.000, -0.000, 168.275]
+- Matrix:
+ -0.979 -0.203  0.000  9.620
+  0.203 -0.979  0.000  8.910
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 134.900000000
+- Translation: [9.358, 8.943, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.027]
+- Rotation: in RPY (radian) [0.000, -0.000, 3.088]
+- Rotation: in RPY (degree) [0.000, -0.000, 176.901]
+- Matrix:
+ -0.999 -0.054  0.000  9.358
+  0.054 -0.999  0.000  8.943
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 135.900000000
+- Translation: [9.043, 8.948, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, -0.005]
+- Rotation: in RPY (radian) [0.000, -0.000, -3.131]
+- Rotation: in RPY (degree) [0.000, -0.000, -179.417]
+- Matrix:
+ -1.000  0.010  0.000  9.043
+ -0.010 -1.000  0.000  8.948
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 136.900000000
+- Translation: [8.698, 8.945, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, -0.006]
+- Rotation: in RPY (radian) [0.000, -0.000, -3.129]
+- Rotation: in RPY (degree) [0.000, -0.000, -179.302]
+- Matrix:
+ -1.000  0.012  0.000  8.698
+ -0.012 -1.000  0.000  8.945
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 137.900000000
+- Translation: [8.351, 8.943, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, -0.002]
+- Rotation: in RPY (radian) [0.000, -0.000, -3.138]
+- Rotation: in RPY (degree) [0.000, -0.000, -179.778]
+- Matrix:
+ -1.000  0.004  0.000  8.351
+ -0.004 -1.000  0.000  8.943
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[INFO] [1797080867.568728634] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731", "B905"]  # zip(a[:-1], a[1:]) pairs are equal length by construction
+
+[lint.isort]
+known-first-party = ["inspection_navigation", "inspection_interfaces", "gen_worlds"]

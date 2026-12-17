@@ -1,0 +1,42 @@
+[INFO] [launch]: All log files can be found below /tmp/roslog/2026-12-12-19-58-37-241135-3bc33a3a1dc8-35
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [43]
+[INFO] [robot_state_publisher-2]: process started with pid [44]
+[INFO] [parameter_bridge-3]: process started with pid [45]
+[INFO] [localizer-4]: process started with pid [46]
+[INFO] [metrics-5]: process started with pid [47]
+[robot_state_publisher-2] [INFO] [1797105517.473458564] [robot_state_publisher]: Robot initialized
+[localizer-4] [INFO] [1797105517.964862599] [localizer]: localizer mode=odom heading=imu scale_error=0.0 gyro_bias=0.0
+[parameter_bridge-3] [INFO] [1797105518.518204655] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.520295689] [gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.522705251] [gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.523514520] [gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.525555994] [gz_bridge]: Creating GZ->ROS Bridge: [ground_truth (gz.msgs.Odometry) -> ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.526229562] [gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.526862508] [gz_bridge]: Creating GZ->ROS Bridge: [camera/image (gz.msgs.Image) -> camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.527511307] [gz_bridge]: Creating GZ->ROS Bridge: [overhead/image (gz.msgs.Image) -> overhead/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797105518.528029974] [gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [create-6]: process started with pid [145]
+[create-6] [INFO] [1797105520.464014665] [spawn]: Waiting messages on topic [robot_description].
+[create-6] [INFO] [1797105520.847491779] [spawn]: Entity creation successful.
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="front_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-6]: process has finished cleanly [pid 145]
+[INFO] [teleop_baseline-7]: process started with pid [180]
+[parameter_bridge-3] [INFO] [1797105530.205788432] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[teleop_baseline-7] [INFO] [1797105608.309495451] [teleop_baseline]: teleop baseline result: {'mode': 'scripted_teleop_open_loop', 'segments': 32, 'duration_s': 77.96, 'start_ground_truth': [1.5, 1.2, -0.0], 'end_ground_truth': [2.4965, 0.8112, 0.9569], 'nominal_end': [1.5, 1.2, -0.0], 'end_position_error_m': 1.0697, 'end_heading_error_rad': 0.9569}
+[INFO] [teleop_baseline-7]: process has finished cleanly [pid 180]
+[INFO] [metrics-5]: sending signal 'SIGINT' to process[metrics-5]
+[INFO] [localizer-4]: sending signal 'SIGINT' to process[localizer-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[robot_state_publisher-2] [INFO] [1797105608.473606745] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1797105608.476030469] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [gz_sim-1]: process has finished cleanly [pid 43]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 45]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 44]
+[INFO] [localizer-4]: process has finished cleanly [pid 46]
+[INFO] [metrics-5]: process has finished cleanly [pid 47]
+launch exit code 0

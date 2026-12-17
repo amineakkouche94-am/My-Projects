@@ -1,0 +1,14 @@
+Finding F-11: true geometric clearance of planned paths with and without the clearance-preserving shortcut.
+
+Footprint half-diagonal (robot centre to footprint corner): 0.290 m; planner inflation 0.32 m on a 0.05 m grid.
+
+line-of-sight shortcut (before F-11):
+  plans 1189, mean length 7.76 m, planning time mean 34 ms, max 291 ms
+  closest approach of the robot centre to a wall or box: min 0.268 m, 5th percentile 0.292 m, median 0.324 m
+  plans closer than the footprint half-diagonal (0.29 m): 4.1%; closer than 0.30 m: 10.2%
+
+clearance-preserving shortcut (after F-11):
+  plans 1189, mean length 7.92 m, planning time mean 37 ms, max 225 ms
+  closest approach of the robot centre to a wall or box: min 0.305 m, 5th percentile 0.390 m, median 0.672 m
+  plans closer than the footprint half-diagonal (0.29 m): 0.0%; closer than 0.30 m: 0.0%
+

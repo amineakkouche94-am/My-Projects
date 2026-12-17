@@ -1,0 +1,55 @@
+name: "05 · ROS 2 inspection robot"
+on:
+  push:
+    paths: ["05-ros2-autonomous-inspection-robot/**", ".github/workflows/05-ros2-autonomous-inspection-robot.yml"]
+  pull_request:
+    paths: ["05-ros2-autonomous-inspection-robot/**", ".github/workflows/05-ros2-autonomous-inspection-robot.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: 05-ros2-autonomous-inspection-robot
+jobs:
+  lint-unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy pyyaml pytest ruff
+      - name: Lint
+        run: ruff check src tools
+      - name: Unit tests (navigation algorithms) and world/scenario consistency
+        run: |
+          python -m pytest -q src/inspection_navigation/test
+          python -m pytest -q src/inspection_sim/test
+  colcon:
+    runs-on: ubuntu-24.04
+    container: osrf/ros:jazzy-desktop-full
+    steps:
+      - uses: actions/checkout@v4
+      - name: colcon build and test
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths src
+          source install/setup.bash
+          colcon test --base-paths src
+          colcon test-result --verbose
+  scenario-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    needs: colcon
+    runs-on: ubuntu-24.04
+    container: osrf/ros:jazzy-desktop-full
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run S1 (seed 1) headless
+        shell: bash
+        run: |
+          ln -s "$GITHUB_WORKSPACE/05-ros2-autonomous-inspection-robot" /repo
+          source /opt/ros/jazzy/setup.bash && cd /repo && colcon build --base-paths src
+          docker/run_in_container.sh scenario S1_open_inspection 1 900
+          cat results/runs/S1_open_inspection/seed_1/mission_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: s1-run, path: 05-ros2-autonomous-inspection-robot/results/runs/}

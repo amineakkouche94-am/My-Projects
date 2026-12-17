@@ -1,0 +1,10 @@
+name: S4_odom_fault_mcl
+description: "Open world with injected odometry faults (wheel scale error +5 %, gyro bias 0.01 rad/s); Monte Carlo localisation corrects the drift against the map."
+world: open
+start: [1.5, 1.2, 0.0]
+controller: navigation
+waypoints: [[5.5, 1.0], [5.5, 5.0], [8.5, 8.9], [8.5, 5.0], [12.6, 1.6], [12.4, 6.5], [2.5, 9.0], [1.5, 1.2]]
+waypoint_timeout_s: 120.0
+mission_timeout_s: 1200.0
+localizer: {mode: mcl, odom_scale_error: 0.05, gyro_bias: 0.01}
+expected: "all waypoints reached, localisation error comparable to S1"

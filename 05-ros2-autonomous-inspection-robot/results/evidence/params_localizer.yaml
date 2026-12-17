@@ -1,0 +1,16 @@
+/localizer:
+  ros__parameters:
+    gyro_bias: 0.0
+    heading_source: imu
+    initial_x: 1.5
+    initial_y: 1.2
+    initial_yaw: 0.0
+    map_yaml: /repo/install/inspection_sim/share/inspection_sim/maps/warehouse.yaml
+    mode: mcl
+    odom_scale_error: 0.0
+    particles: 400
+    seed: 7
+    sensor_x: 0.08
+    start_type_description_service: true
+    use_sim_time: true
+

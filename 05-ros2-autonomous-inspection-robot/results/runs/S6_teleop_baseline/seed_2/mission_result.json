@@ -1,0 +1,22 @@
+{
+  "mode": "scripted_teleop_open_loop",
+  "segments": 32,
+  "duration_s": 77.96,
+  "start_ground_truth": [
+    1.5,
+    1.2,
+    -0.0
+  ],
+  "end_ground_truth": [
+    2.4965,
+    0.8112,
+    0.9569
+  ],
+  "nominal_end": [
+    1.5,
+    1.2,
+    -0.0
+  ],
+  "end_position_error_m": 1.0697,
+  "end_heading_error_rad": 0.9569
+}

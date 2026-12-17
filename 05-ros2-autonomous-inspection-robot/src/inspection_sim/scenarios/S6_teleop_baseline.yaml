@@ -1,0 +1,9 @@
+name: S6_teleop_baseline
+description: "Scripted open-loop teleoperation (two laps of a 1.8 m square at 0.3 m/s, turns at 0.6 rad/s); no localisation or obstacle handling."
+world: open
+start: [1.5, 1.2, 0.0]
+controller: teleop
+teleop: {side: 1.8, v: 0.3, w: 0.6, laps: 2}
+mission_timeout_s: 300.0
+localizer: {mode: odom, odom_scale_error: 0.0, gyro_bias: 0.0}
+expected: "end-point error versus the nominal square measured against ground truth"

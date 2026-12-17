@@ -1,0 +1,3 @@
+# ruff check src tools (ruff 0.16.9, 2026-12-12)
+All checks passed!
+exit 0

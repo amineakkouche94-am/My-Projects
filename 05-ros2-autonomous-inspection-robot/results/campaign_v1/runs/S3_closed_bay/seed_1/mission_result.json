@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "reached": 7,
+  "waypoints": 8,
+  "unreachable_waypoints": [
+    5
+  ],
+  "duration_s": 194.15,
+  "path_length_m": 50.42,
+  "replans": 41,
+  "emergency_stops": 13,
+  "message": "unreachable: [5]",
+  "feedback_messages": 3066
+}

@@ -1,0 +1,18 @@
+# Design limits and next steps
+
+| ID | Design limit | Next step |
+|---|---|---|
+| L-1 | The robot, its sensors and the warehouse are Gazebo Sim 8 models; ground truth comes from the simulator and is read only by the metrics node. | Move the same nodes to a physical differential-drive base: they use standard ROS 2 interfaces (`LaserScan`, `Imu`, `Odometry`, `Twist`, TF), so only the description package and the bridge change. |
+| L-2 | Sensor models: Gaussian range noise (σ 0.01 m) on a 2D LiDAR, Gaussian gyro noise, Gazebo contact physics for the wheels. No reflections, glass, dust, wheel slip on dirty floors, bumps or LiDAR motion distortion. | Re-tune the MCL noise parameters and the obstacle-layer evidence thresholds on recorded real scans (rosbag). |
+| L-3 | Own navigation stack instead of Nav2 (D-3): one recovery behaviour, no ray-tracing clearing, no global/local planner split, no velocity smoothing, no collision monitor. | Every algorithm is visible and unit-tested; a production robot would compare it against Nav2 on the same scenarios. |
+| L-4 | The LiDAR obstacle layer only adds obstacles during a mission (no ray-tracing clearing); it is cleared by the recovery step or at the next mission. Returns within 0.25 m of a mapped obstacle are ignored (F-8), so a small object against a shelf is seen by the emergency stop, which watches the front ±40°. | Add ray-tracing clearing and moving-obstacle tracking (people, forklifts). |
+| L-5 | Known map: the map is generated from the same description as the world (no SLAM). | Build the map with slam_toolbox and test localisation on an imperfect map. |
+| L-6 | The emergency stop is a software reaction in the navigator. | A product adds a safety-rated laser scanner and a certified stop function (ISO 3691-4, ISO 13849). |
+| L-7 | Compute: one 4-vCPU machine without a GPU, software rendering, real-time factor about 0.75–0.9 during runs; Python nodes. | Profile on the target computer; move the planner to C++ if the cycle budget requires it. |
+| L-8 | Three seeds per scenario (18 runs). | More seeds give statistics on rare events. |
+| L-9 | The inspection stores one camera image per waypoint. | Add image analysis (gauge reading, defect detection). |
+| L-10 | The teleop baseline is a scripted open-loop command replay. | It isolates open-loop drift; interactive driving uses `teleop_twist_keyboard` with a display. |
+| L-11 | The CI workflow runs lint, the host unit tests and the colcon build and test in the ROS container; the 70-minute scenario campaign runs locally with `tools/run_campaign.sh`. | Run the campaign on a self-hosted runner. |
+| L-12 | The fixes F-7, F-8, F-9 and F-11 were found on S3 runs that are also part of the final campaign (same scenarios and seeds). | Add a held-out scenario set (new layouts and seeds) for the next validation round. |
+| L-13 | The planner keeps 0.32 m (robot radius 0.27 m + 0.05 m) between the robot centre and the **rasterised** map (5 cm cells); the true distance can be about half a cell smaller. Since F-11 the shortcut no longer hugs that border: in 1189 test plans the closest approach was 0.305 m, against a footprint half-diagonal of 0.29 m. A circular robot radius is used for a rectangular footprint. | Check plans and on-the-spot turns against the rectangular footprint. |
+| L-14 | Planning runs in the navigator's control thread. Measured (`results/summary.md`, overrun diagnostic): no stall in S3, S4, S6; single stalls of 0.38–0.53 s in two S1 and two S2 runs; 23 to 80 stalls of up to 2.8 s per S5 run. | Plan in a separate thread and stop the robot when no fresh command arrives within a timeout. |

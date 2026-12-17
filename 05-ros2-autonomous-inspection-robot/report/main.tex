@@ -1,0 +1,472 @@
+\documentclass{eng-report}
+\reporttitle{Autonomous Inspection Robot in ROS 2 and Gazebo}
+\reportsubtitle{A differential-drive robot with my own localisation, planning and path following, given inspection missions through a ROS 2 action and evaluated against ground truth in six scenarios with three seeds each}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{63/63 acceptance checks \textbullet\ 0 contacts in 18 runs \textbullet\ ROS 2 Jazzy, Gazebo Sim 8}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/05-ros2-autonomous-inspection-robot}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{05-ros2-autonomous-inspection-robot}}}
+\shorttitle{Autonomous inspection robot (simulation)}
+\input{generated_numbers.tex}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\usetikzlibrary{arrows.meta,positioning,fit}
+\urlstyle{tt}
+\newcommand{\file}{\path}
+\let\oldtexttt\texttt\renewcommand{\texttt}[1]{\oldtexttt{\hyphenchar\font=-1 #1}}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+ROS 2 Jazzy nodes written for this project (localiser, navigator, mission client, metrics, teleop baseline) control
+a differential-drive robot with a LiDAR, IMU and camera in Gazebo Sim 8, in a Docker container
+(\texttt{osrf/ros:jazzy-desktop-full}) on a 4-vCPU machine without a GPU. One fresh container per run;
+\NRunsTotal{} runs in total. Ground truth is read from the simulator, and only by the evaluation node.
+\end{notebox}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Source}\\
+\midrule
+Build and tests & colcon build of 4 packages; \NColconTests{} tests, \NColconErrors{} errors, \NColconFailures{}
+  failures in the container; \NHostTests{} unit tests on the host & colcon, pytest\\
+Open warehouse (S1) & \ScOneSuccess{} runs reach all 8 waypoints; localisation RMS \ScOneLocRms\,m,
+  tracking RMS \ScOneTrk\,m, mean time \ScOneTime\,s & 3 runs\\
+Unmapped obstacles (S2, S3) & S2: \ScTwoSuccess{} complete the mission around the blocked aisle; S3: waypoint 5
+  reported unreachable \ScThreeUnreachable{} in every run & 6 runs\\
+Odometry faults (S4, S5) & S4 with map-based localisation: \ScFourSuccess{} succeed, RMS \ScFourLocRms\,m;
+  S5 dead reckoning: error up to \ScFiveLocMax\,m, only \ScFiveVisitedMin--3 of 8 waypoints truly
+  visited & 6 runs\\
+Acceptance bounds & \NAccPassed{} of \NAccChecks{} per-run checks pass (B-1 to B-7, fixed before the campaign);
+  \NContactsTotal{} contacts in \NRunsTotal{} runs. The first campaign \textbf{failed} B-3 in S3; these
+  results come from the repeated campaign after fixes F-7 to F-11 & 18 runs\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{4mm}
+\tableofcontents
+
+\section{Purpose and scope}
+A small robot patrols a warehouse and stops at a list of inspection points, where it takes a picture. To do this
+it must know where it is on a known map, plan a path that avoids the shelves, follow it, notice obstacles that are
+not on the map and either drive around them or report that a point cannot be reached.
+
+The project builds that software in ROS 2 and measures how well it works in Gazebo. Because the simulator knows
+the true pose of the robot, every claim is measured against ground truth: where the robot really went, how far its
+own estimate was from the truth, and whether it touched anything.
+
+\paragraph{Scope.} In scope: the robot model, the worlds and map, the five nodes, the mission interface, six
+scenarios with three seeds each, and the evaluation. Out of scope: SLAM, image analysis, moving obstacles, a
+physical robot and any safety claim.
+
+\section{Requirements and acceptance bounds}
+Thirteen requirements (REQ-01 to REQ-13, \file{docs/requirements.md}) cover the model, the TF tree, localisation,
+planning, obstacle handling, the mission interface, the camera record, faults and reproducibility. The numerical
+bounds below were written on 12 December 2026 \textbf{before} the campaign; only one tuning run of S1 had been
+seen. They were not changed afterwards.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Acceptance bounds, checked on every run of S1--S4.}
+\begin{tabularx}{\linewidth}{@{}l Y l l@{}}
+\toprule
+\headrow \thead{ID} & \thead{Quantity} & \thead{Bound} & \thead{Scenarios}\\
+\midrule
+B-1 & Localisation error, RMS over the run (estimate vs ground truth) & $\le$ 0.10\,m & S1--S4\\
+B-2 & Waypoints really visited (closest ground-truth approach $\le$ 0.30\,m) & all reachable & S1--S4\\
+B-3 & Contact events (footprint closer than 0.01\,m to a box) & 0 & S1--S4\\
+B-4 & Replans in S2, and waypoint 2 still visited & $\ge$ 1 & S2\\
+B-5 & Waypoints reported unreachable in S3 & exactly [5] & S3\\
+B-6 & Path-tracking error, RMS while moving & $\le$ 0.10\,m & S1--S4\\
+B-7 & Mission time (simulated) & $\le$ 400\,s & S1, S2, S4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+S5 (dead reckoning with faults) and S6 (scripted teleoperation) are comparisons and have no pass bound.
+
+\section{System architecture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  blk/.style={draw=lineGrey,fill=lightBlue!60,rounded corners=2pt,align=center,minimum height=11mm,text width=30mm},
+  sim/.style={blk,fill=paleYellow},
+  ev/.style={blk,fill=lightGrey},
+  lnk/.style={-{Stealth[length=2mm]},draw=ink,thick}]
+\node[sim,text width=44mm] (gz) {\textbf{Gazebo Sim 8} (headless)\\robot model: DiffDrive, LiDAR, IMU,\\camera, ground-truth publisher};
+\node[sim,below=8mm of gz,text width=44mm] (br) {\texttt{ros\_gz\_bridge}\\\texttt{/scan /imu /odom /clock /camera}};
+\node[blk,below left=10mm and -8mm of br] (loc) {\textbf{localizer}\\wheel + gyro odometry\\(+ injected faults)\\Monte Carlo localisation};
+\node[blk,below right=10mm and -8mm of br] (nav) {\textbf{navigator}\\action server\\A*, pure pursuit,\\obstacle layer, e-stop};
+\node[blk,below=8mm of nav] (mis) {\textbf{mission}\\action client\\writes the result};
+\node[ev,right=8mm of gz,text width=30mm] (met) {\textbf{metrics}\\reads ground truth\\(evaluation only)};
+\draw[lnk] (gz) -- (br);
+\draw[lnk] (br) -- node[left,align=right]{odom, imu, scan} (loc);
+\draw[lnk] (br) -- node[right,align=left]{scan, camera} (nav);
+\draw[lnk] (loc) -- node[below,align=center,font=\sffamily\scriptsize]{TF\\map$\to$odom$\to$base} (nav);
+\draw[lnk,<->] (mis) -- node[right]{\texttt{/run\_mission}} (nav);
+\draw[lnk] (nav.east) -- ++(6mm,0) |- node[pos=0.25,right]{\texttt{/cmd\_vel}}
+  ([xshift=-6mm,yshift=-4mm]gz.south east) -- ([xshift=-6mm]gz.south east);
+\draw[lnk,dashed] (gz.north east) ++(-2mm,0) -- ++(0,3mm) -| node[pos=0.25,above]{\texttt{/ground\_truth}} (met.north);
+\end{tikzpicture}
+\caption{Nodes and main links. Yellow: simulator. Blue: robot software (what would run on a real robot). Grey:
+evaluation, the only node that reads ground truth. The captured graph is in
+\protect\file{results/evidence/ros_graph.txt}.}
+\end{figure}
+
+\begin{sloppypar}
+The four packages are \texttt{inspection\_interfaces} (the \texttt{RunMission} action),
+\texttt{inspection\_description} (URDF/Xacro), \texttt{inspection\_navigation} (Python nodes and the algorithms,
+which are plain Python and NumPy modules with their own unit tests) and \texttt{inspection\_sim} (worlds, map, bridge
+configuration, scenarios and the launch file). The TF tree is \texttt{map}\,$\to$\allowbreak\,\texttt{odom}\,$\to$%
+\allowbreak\,\texttt{base\_footprint}\,$\to$\allowbreak\,\texttt{base\_link}\,$\to$\allowbreak\,sensors and wheels; the
+localiser publishes the first two transforms and \texttt{robot\_state\_publisher} the rest. Gazebo's own odometry
+transform is not used, so that injected faults reach everything downstream (\file{results/evidence/tf_tree.pdf}).
+\end{sloppypar}
+
+The mission is a ROS 2 action because it runs for minutes and needs feedback (current waypoint, remaining distance,
+replans) and a result (reached, unreachable list, duration, distance, replans, emergency stops).
+\begin{table}[H]
+\centering\footnotesize
+\caption{Measured topic rates during a run (wall clock, \protect\file{results/evidence/topic_rates.txt}). The real-time
+factor during the capture was 0.74, so simulated-time rates are about 1.35 times higher.}
+\begin{tabularx}{\linewidth}{@{}l Y r@{}}
+\toprule
+\headrow \thead{Topic} & \thead{Publisher} & \thead{Rate (Hz)}\\
+\midrule
+\texttt{/scan} & Gazebo LiDAR, 360 samples & \HzScan\\
+\texttt{/imu} & Gazebo IMU & \HzImu\\
+\texttt{/odom} & Gazebo DiffDrive & \HzOdom\\
+\texttt{/localization/pose} & localizer (after each MCL update) & \HzPose\\
+\texttt{/cmd\_vel} & navigator control loop & \HzCmd\\
+\texttt{/clock} & Gazebo, every 4\,ms physics step & \HzClock\\
+\texttt{/camera/image} & Gazebo camera & \HzCam\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Robot and world}
+The robot is a 0.42\,$\times$\,0.32\,m differential-drive base (0.42\,$\times$\,0.40\,m with the wheels, the
+footprint used for collision checks) of about 6\,kg with two driven wheels
+($r=0.06$\,m, track 0.36\,m) and two casters. Its sensors are a 360-sample 2D LiDAR at 10\,Hz (0.12--8\,m, noise
+$\sigma=0.01$\,m), an IMU at 50\,Hz and a 320$\times$240 front camera at 2\,Hz. The dimensions are assumptions for
+a plausible indoor inspection base (\file{docs/robot.md}).
+
+The warehouse is a 14\,$\times$\,10\,m hall with three 6\,m shelf rows, a loading bay and two pillars. One YAML
+file describes it; \file{tools/gen_worlds.py} generates both the Gazebo worlds and the occupancy map from it, so
+the map and the world agree by construction and the map frame is the world frame. The variants add boxes that exist
+\textbf{only in Gazebo}: a 2.4\,m pallet across aisle 1 (S2) and two crates closing the bay entrance (S3).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{../results/runs/S2_blocked_aisle/seed_1/overhead_end.png}
+\caption{Top camera view rendered by Gazebo at the end of S2, seed 1 (\protect\file{overhead_end.png}). The pallet across
+the left aisle is not in the robot's map.}
+\end{figure}
+
+\section{Algorithms}
+\subsection{Odometry and injected faults}
+The localiser integrates the wheel translation from Gazebo's DiffDrive odometry and takes the heading from the
+IMU gyro. Faults are parameters: a wheel scale error $k$ multiplies each translation increment by $(1+k)$ and a
+gyro bias $b$ adds $b\,\Delta t$ to each heading increment. S4 and S5 use $k=0.05$ and $b=0.01$\,rad/s
+(0.57\,$^\circ$/s), which gives several metres of drift over a 180\,s mission.
+
+\subsection{Monte Carlo localisation}
+400 particles $(x,y,\theta)$ are moved with the odometry increment plus noise proportional to the motion. Each
+particle is weighted with a likelihood field: for 40 of the 360 beams, the beam end point is projected into the map
+and scored with
+\begin{equation}
+p(z\mid x) = \prod_{k} \left( z_\text{hit}\, e^{-d_k^2/2\sigma^2} + z_\text{rand} \right),
+\end{equation}
+where $d_k$ is the distance from the end point to the nearest mapped obstacle (precomputed distance field). The
+filter resamples (low variance) when the effective sample size drops below half the particle count, and updates
+only after 3\,cm or 0.03\,rad of motion, which avoids particle depletion while the robot stands still at an
+inspection point. The pose estimate is the weighted mean; the estimate's spread is logged as \texttt{est\_std}.
+
+\subsection{Planning}
+A* runs on the 0.05\,m occupancy grid, 8-connected with an octile heuristic. Cells closer than 0.32\,m (robot
+radius 0.27\,m plus 0.05\,m) to an obstacle are forbidden; up to 0.7\,m a soft cost keeps the path away from the
+shelves without forbidding narrow passages. A line-of-sight pass then removes unnecessary corners, but a straight
+line may replace a stretch of the path only if it stays at least as far from every obstacle as that stretch
+(finding F-11). The planner
+works on the map \textbf{plus} the obstacles marked so far.
+
+\subsection{Path following}
+Pure pursuit follows the path with a look-ahead $L_d=0.45$\,m. With $\alpha$ the angle between the robot heading
+and the look-ahead point, the commanded curvature and angular rate are
+\begin{equation}
+\kappa = \frac{2\sin\alpha}{L_d}, \qquad \omega = v\,\kappa,
+\end{equation}
+with $v\le 0.35$\,m/s, reduced near the goal and when the heading error is large. Above 1.0\,rad of heading error
+the robot turns in place, and it keeps turning until the error is below 0.3\,rad; every new path starts with this
+check (hysteresis added after finding F-9).
+
+\subsection{Obstacle layer, recovery and emergency stop}
+Each LiDAR return is projected into the map with the pose \textbf{at the scan time} (TF lookup at the scan
+stamp). A return that lands in a cell more than 0.25\,m from any mapped obstacle (0.15\,m before finding F-8) adds one unit of evidence to the
+cell; evidence decays by a factor 0.7 per scan, and a cell is marked when its evidence reaches 2.5, i.e. after it
+has been seen in several consecutive scans. Marks are not added while the robot turns faster than 0.6\,rad/s.
+Marked cells enter the planner incrementally (only the clearance values around the new cells are recomputed). The
+navigator replans when a mark comes within the inflation radius of the next 30 path points.
+
+If no path exists, the navigator clears the obstacle layer, stands still for 2\,s to observe again and plans once
+more; only then is the waypoint reported unreachable and the mission continues with the next one. An emergency
+stop forces the forward speed to zero while any return in the front $\pm40^\circ$ is closer than 0.30\,m. It is a
+software reaction, not a safety function.
+
+\subsection{Evaluation}
+The metrics node records at 10\,Hz the ground-truth pose, the estimate, the commands, the clearance between the
+robot footprint (0.42\,$\times$\,0.40\,m rectangle) and every box of the world, and the distance to the active
+plan. \file{tools/analyse_runs.py} turns each run into metrics and checks the bounds. A waypoint counts as visited
+only if the \textbf{true} position came within 0.30\,m of it, whatever the robot believed, counting only after the
+robot has driven its first metre (finding F-13).
+
+\section{Test method}
+Each run starts a fresh container from the same image, builds nothing (the workspace is built once at the start of
+the campaign) and runs one scenario with one seed: Gazebo starts headless, the robot is spawned after 3\,s, the
+localiser and the metrics node start, and the navigator and the mission client start after 8\,s. The launch ends
+when the mission client exits. The seed sets Gazebo's sensor noise and the particle filter.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Scenarios. All navigation scenarios use the same eight waypoints and start pose.}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Scenario} & \thead{What it tests}\\
+\midrule
+S1 open warehouse & Full loop, nothing unmapped: baseline localisation, planning and tracking\\
+S2 blocked aisle & Unmapped pallet across aisle 1 between waypoints 1 and 2: detection and replanning\\
+S3 closed bay & Unmapped crates close the loading bay: waypoint 5 must be reported unreachable, the rest completed\\
+S4 odometry fault, MCL & Wheel scale +5\,\% and gyro bias 0.01\,rad/s, with map-based localisation\\
+S5 odometry fault, no MCL & Same faults, dead reckoning only: shows what the localiser contributes\\
+S6 scripted teleop & Open-loop square (1.8\,m side, two laps) from recorded commands, no feedback\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\file{tools/run_campaign.sh} builds the workspace, runs the colcon tests, runs every scenario with seeds 1, 2 and 3,
+then the analysis and the figures. The log is \file{results/campaign.log}. A run in which Gazebo crashes while
+starting, before the mission is sent, is started again (at most twice, every attempt logged; finding F-10); a crash
+after the mission started would count as a failed run.
+
+\section{Results}\label{sec:results}
+\subsection{Summary}
+\NRunsTotal{} runs were recorded (\file{results/campaign.log}); the analysis is in \file{results/summary.md} and
+every run's metrics in \file{results/runs/<scenario>/seed_<n>/metrics.json}. \NAccPassed{} of the \NAccChecks{}
+per-run acceptance checks pass (\cref{app:checks}).
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{Scenario results: mean over three seeds, range in brackets. \enquote{Visited} counts waypoints the robot
+truly came within 0.30\,m of (ground truth). Contacts are summed over the three runs.}
+\begin{tabularx}{\linewidth}{@{}Y c c c c c c c@{}}
+\toprule
+\headrow \thead{Scenario} & \thead{Success} & \thead{Visited} & \thead{Contacts} & \thead{Time (s)} &
+  \thead{Route (m)} & \thead{Loc. RMS (m)} & \thead{Track. RMS (m)}\\
+\midrule
+\inputrows{scenario_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/trajectories.png}
+\caption{Seed 1 of each scenario: ground-truth path, waypoints, unmapped boxes (hatched) and the obstacle cells the
+navigator marked from its LiDAR (\protect\file{tools/make_figures.py}).}
+\end{figure}
+
+\subsection{Open warehouse (S1)}
+All \ScOneRuns{} runs visited the eight waypoints (ground truth) without contact; the closest approach to any
+box was \ScOneClear\,m. The localisation RMS was \ScOneLocRms\,m (worst run \ScOneLocRmsMax\,m) and the tracking
+RMS \ScOneTrk\,m, both well inside the 0.10\,m bounds. Two of the three runs took a detour of about 10\,m to
+waypoint~6 (218\,s instead of 177\,s), and so did every run of S2 and S4. Between shelf\_c and the west end of the
+bay wall there is a 0.9\,m gap, which leaves a band only 0.26\,m wide for the robot centre once the 0.32\,m
+inflation is applied on both sides. Two or three LiDAR marks 0.22--0.38\,m from the wall end (the wall end itself
+seen with a small pose error, just outside the 0.25\,m margin as measured on the 5\,cm raster) narrow that band to
+a few centimetres, and the grid closes it. The robot then plans
+round the shelf instead. This is a cost of the 0.25\,m margin of F-8 meeting a narrow passage, not a failure: the
+detour is safe and mission time stays far below the 400\,s bound.
+
+\subsection{Unmapped obstacles (S2, S3)}
+In S2 the pallet was detected in every run (\ScTwoTrueMarks{} cells marked on it, the one unmapped box found)
+and the robot went round shelf\_a to reach waypoint~2; B-4 passed in all runs. The pallet, however, is already
+visible from waypoint~1, 2.2\,m away, so the \emph{first} plan to waypoint~2 avoids it, and the two replans that
+B-4 counts happen later, at waypoint~6 (finding F-12). Detecting an obstacle that appears on the path while
+driving is shown by S3 instead. There the crates closing the bay are seen only on the way in: the robot replanned
+\ScThreeReplansMin{} times, declared waypoint~5 unreachable after the recovery step in every run
+(\ScThreeUnreachable), completed the other seven and kept at least \ScThreeClear\,m from every box. The first
+campaign had touched shelf\_c in all three S3 runs. Phantom marks stayed between 4 and 17 per run in S1--S4
+(\cref{tab:marks}).
+\begin{table}[H]
+\centering\footnotesize
+\caption{LiDAR obstacle layer at the end of each mission (mean over three seeds, range in brackets). True mark:
+cell within 0.30\,m of an unmapped box; phantom: anywhere else. A diagnostic added after the first runs, not an
+acceptance bound.}\label{tab:marks}
+\begin{tabularx}{\linewidth}{@{}Y c c c@{}}
+\toprule
+\headrow \thead{Scenario} & \thead{True marks} & \thead{Phantom marks} & \thead{Unmapped boxes detected}\\
+\midrule
+\inputrows{marks_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Odometry faults (S4, S5)}
+With the same odometry faults (wheel scale +5\,\%, gyro bias 0.01\,rad/s), map-based localisation kept the error
+at \ScFourLocRms\,m RMS (maximum \ScFourLocMax\,m) and every bound passed. Without it (S5) the estimate drifted
+by up to \ScFiveLocMax\,m. The robot then saw the mapped shelves in the wrong place and marked them as new
+obstacles (\ScFivePhantomMarks{} phantom cells per run on average), replanned \ScFiveReplansMin{} to
+\ScFiveReplansMax{} times and declared several waypoints unreachable (\ScFiveUnreachable). Worse, it
+\emph{reported} waypoints as reached that it never reached: 3 or 4 reported against 2 or 3 truly visited.
+Waypoint~2 was reported reached in all three runs while the robot was 0.45--0.67\,m from it, waypoint~3 in two
+runs at 2.4 and 3.4\,m and waypoint~4 in one run at 0.40\,m. The reverse also happened: waypoint~5 was declared
+unreachable in every run, although in two runs the robot passed within 0.19 and 0.29\,m of it. Only the
+comparison with ground truth exposes this.
+
+S5 also exposed a weakness of the navigator. Replanning runs in the control thread, and with hundreds of new marks
+the control loop stalled 23 to 80 times per run, for up to 2.8\,s. Single stalls of 0.4--0.5\,s also occurred in
+two S1 and two S2 runs, during long replans (\file{results/summary.md}). The robot then keeps its last command for
+that time (L-14).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../docs/figures/localisation_error.png}
+\caption{Position error of the robot's own estimate against ground truth, seed 1, on a logarithmic scale: S1 (no
+fault), S4 (faults, with map-based localisation) and S5 (same faults, dead reckoning only).}
+\end{figure}
+
+\subsection{Scripted teleoperation (S6)}
+Replaying the recorded commands without feedback ended \ScSixEndErr\,m from the start after two laps of a
+1.8\,m square, with a heading error of \ScSixEndHead\,$^\circ$. The three seeds end within 0.2\,cm of each other:
+the replay is deterministic, and the noise that the seed changes acts on the sensors, which an open-loop replay does
+not use. Under the navigator the same robot returned to the start within 0.16--0.19\,m (ground truth) in every
+S1--S4 run.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{../docs/figures/teleop_baseline.png}
+\caption{S6: ground-truth path of the open-loop command replay against the nominal square.}
+\end{figure}
+
+\subsection{Inspection images}
+At each reached waypoint the robot stops for 1\,s and stores a front-camera image; every navigation run holds one
+image per reached waypoint (\file{inspection_wp<k>.png}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.24\linewidth]{../results/runs/S2_blocked_aisle/seed_1/inspection_wp1.png}\hfill
+\includegraphics[width=0.24\linewidth]{../results/runs/S2_blocked_aisle/seed_1/inspection_wp2.png}\hfill
+\includegraphics[width=0.24\linewidth]{../results/runs/S2_blocked_aisle/seed_1/inspection_wp3.png}\hfill
+\includegraphics[width=0.24\linewidth]{../results/runs/S2_blocked_aisle/seed_1/inspection_wp5.png}
+\caption{Inspection images of S2, seed 1, at waypoints 1, 2, 3 and 5 (320\,$\times$\,240, rendered by Gazebo). At
+waypoint 2 the robot faces the unmapped pallet it drove around. No image analysis is done (out of scope).}
+\end{figure}
+
+
+\section{Findings during development}\label{sec:findings}
+The first tuning runs failed, and so did the first campaign in one scenario. The causes, found with measurements rather than by tuning, changed the design.
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[F-1: a 1\,kHz clock saturated the Python nodes] With Gazebo's default 1\,ms physics step, \texttt{/clock}
+arrives at 1\,kHz and every node with simulated time processes each message. \texttt{top} in the running container
+showed the navigator at 100\,\% of one core, the metrics node at 50\,\% and the localiser at 40\,\%. A 4\,ms step
+(\HzClock\,Hz measured) is ample for a robot at 0.35\,m/s.
+\item[F-2: the control loop stalled for 3 to 9\,s] Stale velocity commands drove the robot off its path and into a
+wall (first tuning runs: 0/8 and 1/8 waypoints, clearance 0\,m). A stack dump of all threads at each stall
+(Python \texttt{faulthandler}) showed the control thread inside a full distance-field recomputation while three
+LiDAR callbacks waited for the same lock: every new obstacle cell invalidated the clearance map. The clearance map is
+now updated only around new cells (a unit test checks that the result equals the full recomputation) and A* runs on
+plain lists (a long plan went from 0.84\,s to 0.15\,s).
+\item[F-3: phantom obstacles] Obstacle cells appeared in free space. The scan was projected with the latest pose
+instead of the pose at the scan time; turning at 1.2\,rad/s, a 0.1\,s mismatch moves a return at 3\,m by about
+0.36\,m. The fixes are the scan-stamp TF lookup, the turning guard, decaying evidence and the recovery step. A few
+phantom cells remain in every run (\cref{tab:marks}).
+\item[F-4: the installed package had no modules] \texttt{inspection\_navigation/\_\_init\_\_.py} was missing, so the
+container build installed an empty package while the host unit tests still passed. Only the scenario runs
+exercise the installed package.
+\item[F-5 and F-6: tooling] \texttt{ros2 node list} through a fresh daemon saw 3 of 6 nodes, so the graph capture
+uses \texttt{--no-daemon}; the control loop slept a fixed 50\,ms after its work (14.4\,Hz), and now sleeps for the
+rest of the period (\HzCmd\,Hz wall clock at a real-time factor of 0.74).
+\item[F-7: contacts with a mapped shelf in the first campaign] The first campaign was stopped after S3: in all
+three S3 runs the robot touched the south-west corner of shelf\_c (1, 2 and 1 contact events) while turning back
+from the closed bay. Its tracking error was only 0.02--0.05\,m; the \emph{plan} passed about 0.19\,m from the corner.
+When the robot stands inside the inflation band, the planner opened a $\pm$0.35\,m escape window in which every
+unoccupied cell was passable, and the line-of-sight shortcut cut straight through it. The escape now admits only
+cells at least as far from every obstacle as the start, and at least the robot radius from every mapped obstacle
+(a unit test reproduces the case: the old rule gave a path 0.158\,m from the shelf). The bounds were not changed;
+all \NRunsTotal{} runs reported in \cref{sec:results} use the code with the fixes F-7 to F-11. The first campaign is kept in
+\file{results/campaign_v1/}.
+\item[F-8: phantom marks next to mapped shelves] In that first S3, 39 to 168 marks per run lay 0.1--0.2\,m from
+mapped shelves: the shelf itself, seen with pose error, just outside the 0.15\,m margin. They made the shelves
+thicker and pushed the robot inside the band (F-7). The margin is now 0.25\,m; an object that sticks out less than
+that from a shelf is left to the emergency stop.
+\item[F-9: a turn that ended too early] A check run of S3 seed 1 with these two fixes still had 2 contact events
+with the same corner, although the plan now kept 0.29\,m from it and replans, emergency stops and phantom marks
+had dropped (12, 2 and 12 instead of 41--87, 13--31 and 39--168). Pure pursuit turned in place only while the
+heading error exceeded 1\,rad and then drove an arc of about 0.3\,m radius: starting beside the shelf and facing
+away from the new path, the robot left the turn at 57\,$^\circ$ of error and the arc took it 0.14\,m off the path,
+towards the shelf. The emergency stop held it until the corner left its $\pm$40\,$^\circ$ cone, then the robot
+drove diagonally past the corner and touched it. The turn now continues down to 0.3\,rad (a unit test replays the
+case: 0.157\,m off the path before, under 0.05\,m after). The check run is kept in \file{results/check_runs/};
+the fixes were found on S3 runs that are also part of the final campaign, so that campaign has no held-out case.
+\item[F-10: Gazebo crash at start-up] One attempt of the second check run hung: \texttt{gz sim} segfaulted in
+gz-transport's discovery thread one second after starting, before loading the world, and the robot was never
+spawned. The runner now restarts such a run, only for a crash before the mission is sent, and logs each attempt.
+\item[F-11: plans that hugged corners] The second check run, with F-9, passed every bound, but came within
+0.038\,m of the same corner with a tracking error of only 0.02--0.05\,m: the margin was in the plan. The
+line-of-sight shortcut accepted any line that avoided the inflated cells, ignored the clearance cost, and so pulled
+paths onto the inflation border at every corner, which the 5\,cm raster makes up to about half a cell thinner. In
+1189 test plans on the warehouse map (\file{tools/path_clearance_study.py}, true box geometry), the closest approach
+of the robot centre was 0.268\,m, below the 0.29\,m footprint half-diagonal in 4.1\,\% of plans. A line may now
+replace a stretch of the A* path only if it keeps that stretch's clearance: closest approach 0.305\,m, mean path
+length +2\,\%, planning time unchanged (worst case 225\,ms). Two unit tests cover it. The campaign below uses the
+code with F-7 to F-11.
+\item[F-12: a bound that tests less than its requirement] B-4 asks for a replan in S2, but the pallet is visible
+from waypoint~1 and the first plan to waypoint~2 already avoids it; the replans counted are later ones. The bound
+was left as it is and the gap is reported (\cref{sec:results}); a better S2 would hide the pallet until the robot
+turns into the aisle.
+\item[F-13: waypoint~8 was always \enquote{visited}] Waypoint~8 is the start pose, and the closest approach was
+taken over the whole run, so it was 0.000\,m in every run. Approaches now count only after the robot has driven
+1\,m. This made the check stricter; every S1--S4 run still reaches waypoint~8 (0.16--0.19\,m), and the S5 runs
+drop from 3.3 to 2.3 true visits on average.
+\end{description}
+
+\section{Design limits and next steps}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Sensor models.} Gaussian LiDAR and gyro noise, no reflections, wheel slip or motion distortion. On a
+physical base, the MCL noise parameters and the obstacle-layer thresholds are re-tuned on recorded scans.
+\item \textbf{Own stack.} Simpler than Nav2: no costmap clearing by ray tracing, one recovery behaviour, no velocity
+smoothing, no collision monitor. Every algorithm is visible and unit-tested.
+\item \textbf{Known map.} The map is generated from the world description; mapping with \texttt{slam\_toolbox} is the next step.
+\item \textbf{Static obstacles.} The obstacle layer only adds cells during a mission; moving obstacles come next.
+\item \textbf{Stop function.} The emergency stop is a software reaction; a product adds a safety-rated laser scanner
+and a safety-rated stop function (ISO 3691-4).
+\item \textbf{Sample and compute.} Three seeds per scenario on one 4-vCPU machine without a GPU, Python nodes,
+real-time factor about 0.75--0.9.
+\item \textbf{Planning in the control thread.} Under heavy false marking (S5) the loop stalled for up to 2.8\,s, and
+single 0.4--0.5\,s stalls occurred in S1 and S2. The fix is to plan in a separate thread and stop the robot when no
+fresh command arrives (L-14).
+\item \textbf{Held-out scenarios.} The fixes F-7, F-8, F-9 and F-11 were found on S3 runs that are also part of the
+final campaign; a held-out scenario set is the next validation round (L-12).
+\end{itemize}
+
+\section{Reproduce}
+You need Docker and about 8\,GB of disk. The script \file{tools/run_campaign.sh} needs only the image
+\texttt{osrf/ros:jazzy-desktop-full}. It builds the workspace in a container, runs the tests, the
+\NRunsTotal{} scenario runs (about one hour on 4 vCPU), the analysis and the figures. \texttt{./reproduce.sh} also
+runs the host unit tests and lint, writes the manifest and compiles this report. A single run, inside the image
+with the repository mounted at \texttt{/repo}:
+\begin{center}\footnotesize\texttt{/repo/docker/run\_in\_container.sh scenario S2\_blocked\_aisle 1}\end{center}
+\begin{sloppypar}\noindent\file{results/MANIFEST.json} lists the SHA-256 of every result file; software versions are
+in \file{results/evidence/environment_versions.txt}.\end{sloppypar}
+
+\appendix
+\section{Acceptance checks per scenario}\label{app:checks}
+Observed values are copied from each run's \file{metrics.json} (seed 1 / seed 2 / seed 3).
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{26mm} >{\raggedright\arraybackslash}p{40mm} >{\raggedright\arraybackslash}p{70mm} l@{}}
+\toprule
+\headrow \thead{Scenario} & \thead{Bound} & \thead{Observed} & \thead{Result}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inputrows{acceptance_rows.tex}
+\end{longtable}}
+\end{document}

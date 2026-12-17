@@ -1,0 +1,27 @@
+## ros2 topic hz /scan (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 9.960
+	min: 0.010s max: 0.206s std dev: 0.02877s window: 62
+## ros2 topic hz /imu (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 49.943
+	min: 0.013s max: 0.030s std dev: 0.00121s window: 306
+## ros2 topic hz /odom (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 27.694
+	min: 0.029s max: 0.047s std dev: 0.00181s window: 141
+## ros2 topic hz /ground_truth (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 19.165
+	min: 0.048s max: 0.063s std dev: 0.00186s window: 81
+## ros2 topic hz /odometry/wheel (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 27.755
+	min: 0.027s max: 0.054s std dev: 0.00202s window: 141
+## ros2 topic hz /localization/pose (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 10.006
+	min: 0.025s max: 0.177s std dev: 0.02267s window: 42
+## ros2 topic hz /cmd_vel (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 16.802
+	min: 0.002s max: 0.138s std dev: 0.01673s window: 105
+## ros2 topic hz /clock (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 249.068
+	min: 0.000s max: 0.017s std dev: 0.00100s window: 1748
+## ros2 topic hz /camera/image (8 s window, use_sim_time=false so wall-clock rates)
+average rate: 2.020
+	min: 0.427s max: 0.572s std dev: 0.05109s window: 13

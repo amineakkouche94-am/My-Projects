@@ -1,0 +1,58 @@
+{
+  "run": "seed_2",
+  "scenario": "S5_odom_fault_dead_reckoning",
+  "samples": 6447,
+  "mission": {
+    "success": false,
+    "reached": 4,
+    "waypoints": 8,
+    "unreachable_waypoints": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "duration_s": 638.12,
+    "path_length_m": 148.798,
+    "replans": 169,
+    "emergency_stops": 0,
+    "message": "unreachable: [5, 6, 7, 8]",
+    "feedback_messages": 9509
+  },
+  "route_length_gt_m": 142.1,
+  "collision_events": 0,
+  "contact_time_s": 0.0,
+  "min_clearance_m": 0.124,
+  "loc_err_mean_m": 2.508,
+  "loc_err_rms_m": 3.173,
+  "loc_err_max_m": 8.53,
+  "loc_err_final_m": 0.641,
+  "yaw_err_rms_deg": 102.71,
+  "tracking_err_rms_m": 1.612,
+  "tracking_err_p95_m": 4.139,
+  "waypoint_closest_gt_m": [
+    0.048,
+    0.669,
+    2.401,
+    0.139,
+    0.191,
+    3.984,
+    5.498,
+    1.0
+  ],
+  "waypoints_visited_gt": 3,
+  "completion_time_s": 638.12,
+  "loop_overruns": 80,
+  "loop_overrun_max_s": 2.8,
+  "start_attempts": 1,
+  "obstacle_layer": {
+    "marked_cells": 278,
+    "true_marks": 0,
+    "phantom_marks": 278,
+    "unmapped_boxes": 0,
+    "unmapped_boxes_detected": []
+  },
+  "phantom_marks": 278,
+  "true_marks": 0,
+  "acceptance": []
+}

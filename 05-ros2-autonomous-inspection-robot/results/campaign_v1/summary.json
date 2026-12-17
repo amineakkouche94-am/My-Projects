@@ -1,0 +1,1080 @@
+{
+  "contact_threshold_m": 0.01,
+  "reach_threshold_m": 0.3,
+  "scenarios": {
+    "S1_open_inspection": {
+      "description": "Eight-waypoint inspection loop in the mapped warehouse (no unmapped obstacles, no injected faults).",
+      "expected": "all waypoints reached, no collision",
+      "runs": 3,
+      "mission_success": 3,
+      "reached_reported": {
+        "mean": 8.0,
+        "min": 8,
+        "max": 8,
+        "n": 3
+      },
+      "replans": {
+        "mean": 4.0,
+        "min": 3,
+        "max": 6,
+        "n": 3
+      },
+      "emergency_stops": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "unreachable": [
+        [],
+        [],
+        []
+      ],
+      "route_length_gt_m": {
+        "mean": 48.507,
+        "min": 48.22,
+        "max": 49.06,
+        "n": 3
+      },
+      "completion_time_s": {
+        "mean": 178.983,
+        "min": 177.64,
+        "max": 181.32,
+        "n": 3
+      },
+      "collision_events": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "min_clearance_m": {
+        "mean": 0.082,
+        "min": 0.073,
+        "max": 0.09,
+        "n": 3
+      },
+      "loc_err_rms_m": {
+        "mean": 0.035,
+        "min": 0.034,
+        "max": 0.035,
+        "n": 3
+      },
+      "loc_err_max_m": {
+        "mean": 0.094,
+        "min": 0.089,
+        "max": 0.101,
+        "n": 3
+      },
+      "yaw_err_rms_deg": {
+        "mean": 1.09,
+        "min": 1.08,
+        "max": 1.11,
+        "n": 3
+      },
+      "tracking_err_rms_m": {
+        "mean": 0.035,
+        "min": 0.034,
+        "max": 0.035,
+        "n": 3
+      },
+      "waypoints_visited_gt": {
+        "mean": 8.0,
+        "min": 8,
+        "max": 8,
+        "n": 3
+      },
+      "true_marks": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "phantom_marks": {
+        "mean": 14.0,
+        "min": 12,
+        "max": 15,
+        "n": 3
+      },
+      "loc_err_final_m": {
+        "mean": 0.034,
+        "min": 0.033,
+        "max": 0.036,
+        "n": 3
+      },
+      "runs_without_result": [],
+      "start_retries": 0,
+      "acceptance_checks": 15,
+      "acceptance_passed": 15,
+      "per_run": [
+        {
+          "run": "seed_1",
+          "scenario": "S1_open_inspection",
+          "samples": 1819,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 177.99,
+            "path_length_m": 48.541,
+            "replans": 3,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 2838
+          },
+          "route_length_gt_m": 48.24,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.073,
+          "loc_err_mean_m": 0.032,
+          "loc_err_rms_m": 0.035,
+          "loc_err_max_m": 0.089,
+          "loc_err_final_m": 0.036,
+          "yaw_err_rms_deg": 1.08,
+          "tracking_err_rms_m": 0.035,
+          "tracking_err_p95_m": 0.093,
+          "waypoint_closest_gt_m": [
+            0.121,
+            0.019,
+            0.023,
+            0.015,
+            0.142,
+            0.083,
+            0.124,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 177.99,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 12,
+            "true_marks": 0,
+            "phantom_marks": 12,
+            "unmapped_boxes": 0,
+            "unmapped_boxes_detected": []
+          },
+          "phantom_marks": 12,
+          "true_marks": 0,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.035 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.073 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.035 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "178.0 s",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_2",
+          "scenario": "S1_open_inspection",
+          "samples": 1816,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 177.64,
+            "path_length_m": 48.498,
+            "replans": 3,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 2842
+          },
+          "route_length_gt_m": 48.22,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.082,
+          "loc_err_mean_m": 0.032,
+          "loc_err_rms_m": 0.035,
+          "loc_err_max_m": 0.091,
+          "loc_err_final_m": 0.033,
+          "yaw_err_rms_deg": 1.08,
+          "tracking_err_rms_m": 0.034,
+          "tracking_err_p95_m": 0.089,
+          "waypoint_closest_gt_m": [
+            0.123,
+            0.017,
+            0.024,
+            0.014,
+            0.148,
+            0.079,
+            0.124,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 177.64,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 15,
+            "true_marks": 0,
+            "phantom_marks": 15,
+            "unmapped_boxes": 0,
+            "unmapped_boxes_detected": []
+          },
+          "phantom_marks": 15,
+          "true_marks": 0,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.035 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.082 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.034 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "177.6 s",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_3",
+          "scenario": "S1_open_inspection",
+          "samples": 1870,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 181.32,
+            "path_length_m": 49.394,
+            "replans": 6,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 2874
+          },
+          "route_length_gt_m": 49.06,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.09,
+          "loc_err_mean_m": 0.031,
+          "loc_err_rms_m": 0.034,
+          "loc_err_max_m": 0.101,
+          "loc_err_final_m": 0.033,
+          "yaw_err_rms_deg": 1.11,
+          "tracking_err_rms_m": 0.035,
+          "tracking_err_p95_m": 0.095,
+          "waypoint_closest_gt_m": [
+            0.116,
+            0.011,
+            0.022,
+            0.011,
+            0.14,
+            0.097,
+            0.115,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 181.32,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 15,
+            "true_marks": 0,
+            "phantom_marks": 15,
+            "unmapped_boxes": 0,
+            "unmapped_boxes_detected": []
+          },
+          "phantom_marks": 15,
+          "true_marks": 0,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.034 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.090 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.035 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "181.3 s",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    "S2_blocked_aisle": {
+      "description": "Same loop; an unmapped pallet blocks aisle 1 between waypoints 1 and 2, so the LiDAR obstacle layer must trigger a replan around the shelf.",
+      "expected": "all waypoints reached, at least one replan, no collision",
+      "runs": 3,
+      "mission_success": 3,
+      "reached_reported": {
+        "mean": 8.0,
+        "min": 8,
+        "max": 8,
+        "n": 3
+      },
+      "replans": {
+        "mean": 2.333,
+        "min": 2,
+        "max": 3,
+        "n": 3
+      },
+      "emergency_stops": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "unreachable": [
+        [],
+        [],
+        []
+      ],
+      "route_length_gt_m": {
+        "mean": 58.057,
+        "min": 57.97,
+        "max": 58.21,
+        "n": 3
+      },
+      "completion_time_s": {
+        "mean": 214.717,
+        "min": 213.94,
+        "max": 215.71,
+        "n": 3
+      },
+      "collision_events": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "min_clearance_m": {
+        "mean": 0.085,
+        "min": 0.08,
+        "max": 0.091,
+        "n": 3
+      },
+      "loc_err_rms_m": {
+        "mean": 0.037,
+        "min": 0.037,
+        "max": 0.037,
+        "n": 3
+      },
+      "loc_err_max_m": {
+        "mean": 0.106,
+        "min": 0.092,
+        "max": 0.115,
+        "n": 3
+      },
+      "yaw_err_rms_deg": {
+        "mean": 1.12,
+        "min": 1.08,
+        "max": 1.18,
+        "n": 3
+      },
+      "tracking_err_rms_m": {
+        "mean": 0.035,
+        "min": 0.034,
+        "max": 0.037,
+        "n": 3
+      },
+      "waypoints_visited_gt": {
+        "mean": 8.0,
+        "min": 8,
+        "max": 8,
+        "n": 3
+      },
+      "true_marks": {
+        "mean": 134.0,
+        "min": 133,
+        "max": 135,
+        "n": 3
+      },
+      "phantom_marks": {
+        "mean": 17.333,
+        "min": 15,
+        "max": 20,
+        "n": 3
+      },
+      "loc_err_final_m": {
+        "mean": 0.033,
+        "min": 0.031,
+        "max": 0.035,
+        "n": 3
+      },
+      "runs_without_result": [],
+      "start_retries": 0,
+      "acceptance_checks": 18,
+      "acceptance_passed": 18,
+      "per_run": [
+        {
+          "run": "seed_1",
+          "scenario": "S2_blocked_aisle",
+          "samples": 2207,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 214.5,
+            "path_length_m": 58.255,
+            "replans": 2,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 3374
+          },
+          "route_length_gt_m": 57.99,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.083,
+          "loc_err_mean_m": 0.034,
+          "loc_err_rms_m": 0.037,
+          "loc_err_max_m": 0.092,
+          "loc_err_final_m": 0.034,
+          "yaw_err_rms_deg": 1.1,
+          "tracking_err_rms_m": 0.034,
+          "tracking_err_p95_m": 0.088,
+          "waypoint_closest_gt_m": [
+            0.041,
+            0.087,
+            0.022,
+            0.009,
+            0.159,
+            0.088,
+            0.124,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 214.5,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 152,
+            "true_marks": 135,
+            "phantom_marks": 17,
+            "unmapped_boxes": 1,
+            "unmapped_boxes_detected": [
+              "pallet_aisle1"
+            ]
+          },
+          "phantom_marks": 17,
+          "true_marks": 135,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.037 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.083 m",
+              "pass": true
+            },
+            {
+              "bound": "B-4",
+              "observed": "2 replans, wp2 closest 0.087 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.034 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "214.5 s",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_2",
+          "scenario": "S2_blocked_aisle",
+          "samples": 2218,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 215.71,
+            "path_length_m": 58.434,
+            "replans": 3,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 3469
+          },
+          "route_length_gt_m": 58.21,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.091,
+          "loc_err_mean_m": 0.034,
+          "loc_err_rms_m": 0.037,
+          "loc_err_max_m": 0.115,
+          "loc_err_final_m": 0.035,
+          "yaw_err_rms_deg": 1.08,
+          "tracking_err_rms_m": 0.037,
+          "tracking_err_p95_m": 0.094,
+          "waypoint_closest_gt_m": [
+            0.037,
+            0.085,
+            0.022,
+            0.009,
+            0.152,
+            0.09,
+            0.114,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 215.71,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 154,
+            "true_marks": 134,
+            "phantom_marks": 20,
+            "unmapped_boxes": 1,
+            "unmapped_boxes_detected": [
+              "pallet_aisle1"
+            ]
+          },
+          "phantom_marks": 20,
+          "true_marks": 134,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.037 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.091 m",
+              "pass": true
+            },
+            {
+              "bound": "B-4",
+              "observed": "3 replans, wp2 closest 0.085 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.037 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "215.7 s",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_3",
+          "scenario": "S2_blocked_aisle",
+          "samples": 2186,
+          "mission": {
+            "success": true,
+            "reached": 8,
+            "waypoints": 8,
+            "unreachable_waypoints": [],
+            "duration_s": 213.94,
+            "path_length_m": 58.182,
+            "replans": 2,
+            "emergency_stops": 0,
+            "message": "all waypoints reached",
+            "feedback_messages": 3456
+          },
+          "route_length_gt_m": 57.97,
+          "collision_events": 0,
+          "contact_time_s": 0.0,
+          "min_clearance_m": 0.08,
+          "loc_err_mean_m": 0.034,
+          "loc_err_rms_m": 0.037,
+          "loc_err_max_m": 0.11,
+          "loc_err_final_m": 0.031,
+          "yaw_err_rms_deg": 1.18,
+          "tracking_err_rms_m": 0.035,
+          "tracking_err_p95_m": 0.086,
+          "waypoint_closest_gt_m": [
+            0.037,
+            0.089,
+            0.02,
+            0.01,
+            0.153,
+            0.098,
+            0.127,
+            0.0
+          ],
+          "waypoints_visited_gt": 8,
+          "completion_time_s": 213.94,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 148,
+            "true_marks": 133,
+            "phantom_marks": 15,
+            "unmapped_boxes": 1,
+            "unmapped_boxes_detected": [
+              "pallet_aisle1"
+            ]
+          },
+          "phantom_marks": 15,
+          "true_marks": 133,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.037 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 5, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "0 contacts, min clearance 0.080 m",
+              "pass": true
+            },
+            {
+              "bound": "B-4",
+              "observed": "2 replans, wp2 closest 0.089 m",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.035 m",
+              "pass": true
+            },
+            {
+              "bound": "B-7",
+              "observed": "213.9 s",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    },
+    "S3_closed_bay": {
+      "description": "Same loop; unmapped crates close the entrance of the loading bay, so waypoint 5 cannot be reached. The robot must detect this, skip it and finish the rest of the mission.",
+      "expected": "waypoint 5 reported unreachable, the other 7 reached, no collision (mission success=false by design)",
+      "runs": 3,
+      "mission_success": 0,
+      "reached_reported": {
+        "mean": 7.0,
+        "min": 7,
+        "max": 7,
+        "n": 3
+      },
+      "replans": {
+        "mean": 64.667,
+        "min": 41,
+        "max": 87,
+        "n": 3
+      },
+      "emergency_stops": {
+        "mean": 19.333,
+        "min": 13,
+        "max": 31,
+        "n": 3
+      },
+      "unreachable": [
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ]
+      ],
+      "route_length_gt_m": {
+        "mean": 50.42,
+        "min": 50.12,
+        "max": 50.88,
+        "n": 3
+      },
+      "completion_time_s": {
+        "mean": 204.11,
+        "min": 194.15,
+        "max": 218.16,
+        "n": 3
+      },
+      "collision_events": {
+        "mean": 1.333,
+        "min": 1,
+        "max": 2,
+        "n": 3
+      },
+      "min_clearance_m": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "loc_err_rms_m": {
+        "mean": 0.05,
+        "min": 0.037,
+        "max": 0.068,
+        "n": 3
+      },
+      "loc_err_max_m": {
+        "mean": 0.166,
+        "min": 0.106,
+        "max": 0.217,
+        "n": 3
+      },
+      "yaw_err_rms_deg": {
+        "mean": 1.207,
+        "min": 1.15,
+        "max": 1.26,
+        "n": 3
+      },
+      "tracking_err_rms_m": {
+        "mean": 0.04,
+        "min": 0.033,
+        "max": 0.051,
+        "n": 3
+      },
+      "waypoints_visited_gt": {
+        "mean": 7.0,
+        "min": 7,
+        "max": 7,
+        "n": 3
+      },
+      "true_marks": {
+        "mean": 128.333,
+        "min": 115,
+        "max": 147,
+        "n": 3
+      },
+      "phantom_marks": {
+        "mean": 101.333,
+        "min": 39,
+        "max": 168,
+        "n": 3
+      },
+      "loc_err_final_m": {
+        "mean": 0.035,
+        "min": 0.034,
+        "max": 0.036,
+        "n": 3
+      },
+      "runs_without_result": [],
+      "start_retries": 0,
+      "acceptance_checks": 15,
+      "acceptance_passed": 12,
+      "per_run": [
+        {
+          "run": "seed_1",
+          "scenario": "S3_closed_bay",
+          "samples": 1988,
+          "mission": {
+            "success": false,
+            "reached": 7,
+            "waypoints": 8,
+            "unreachable_waypoints": [
+              5
+            ],
+            "duration_s": 194.15,
+            "path_length_m": 50.42,
+            "replans": 41,
+            "emergency_stops": 13,
+            "message": "unreachable: [5]",
+            "feedback_messages": 3066
+          },
+          "route_length_gt_m": 50.12,
+          "collision_events": 1,
+          "contact_time_s": 10.1,
+          "min_clearance_m": 0.0,
+          "loc_err_mean_m": 0.033,
+          "loc_err_rms_m": 0.037,
+          "loc_err_max_m": 0.106,
+          "loc_err_final_m": 0.036,
+          "yaw_err_rms_deg": 1.15,
+          "tracking_err_rms_m": 0.033,
+          "tracking_err_p95_m": 0.081,
+          "waypoint_closest_gt_m": [
+            0.118,
+            0.013,
+            0.062,
+            0.015,
+            2.832,
+            0.142,
+            0.123,
+            0.0
+          ],
+          "waypoints_visited_gt": 7,
+          "completion_time_s": 194.15,
+          "loop_overruns": 2,
+          "loop_overrun_max_s": 0.33,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 162,
+            "true_marks": 123,
+            "phantom_marks": 39,
+            "unmapped_boxes": 2,
+            "unmapped_boxes_detected": [
+              "crate_bay",
+              "crate_bay_2"
+            ]
+          },
+          "phantom_marks": 39,
+          "true_marks": 123,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.037 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "1 contacts, min clearance 0.000 m",
+              "pass": false
+            },
+            {
+              "bound": "B-5",
+              "observed": "unreachable [5]",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.033 m",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_2",
+          "scenario": "S3_closed_bay",
+          "samples": 2046,
+          "mission": {
+            "success": false,
+            "reached": 7,
+            "waypoints": 8,
+            "unreachable_waypoints": [
+              5
+            ],
+            "duration_s": 200.02,
+            "path_length_m": 50.687,
+            "replans": 66,
+            "emergency_stops": 14,
+            "message": "unreachable: [5]",
+            "feedback_messages": 3074
+          },
+          "route_length_gt_m": 50.26,
+          "collision_events": 2,
+          "contact_time_s": 15.0,
+          "min_clearance_m": 0.0,
+          "loc_err_mean_m": 0.037,
+          "loc_err_rms_m": 0.045,
+          "loc_err_max_m": 0.176,
+          "loc_err_final_m": 0.035,
+          "yaw_err_rms_deg": 1.21,
+          "tracking_err_rms_m": 0.035,
+          "tracking_err_p95_m": 0.08,
+          "waypoint_closest_gt_m": [
+            0.122,
+            0.011,
+            0.104,
+            0.015,
+            2.802,
+            0.141,
+            0.129,
+            0.0
+          ],
+          "waypoints_visited_gt": 7,
+          "completion_time_s": 200.02,
+          "loop_overruns": 0,
+          "loop_overrun_max_s": 0.0,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 244,
+            "true_marks": 147,
+            "phantom_marks": 97,
+            "unmapped_boxes": 2,
+            "unmapped_boxes_detected": [
+              "crate_bay",
+              "crate_bay_2"
+            ]
+          },
+          "phantom_marks": 97,
+          "true_marks": 147,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.045 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "2 contacts, min clearance 0.000 m",
+              "pass": false
+            },
+            {
+              "bound": "B-5",
+              "observed": "unreachable [5]",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.035 m",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "run": "seed_3",
+          "scenario": "S3_closed_bay",
+          "samples": 2223,
+          "mission": {
+            "success": false,
+            "reached": 7,
+            "waypoints": 8,
+            "unreachable_waypoints": [
+              5
+            ],
+            "duration_s": 218.16,
+            "path_length_m": 51.502,
+            "replans": 87,
+            "emergency_stops": 31,
+            "message": "unreachable: [5]",
+            "feedback_messages": 3332
+          },
+          "route_length_gt_m": 50.88,
+          "collision_events": 1,
+          "contact_time_s": 33.7,
+          "min_clearance_m": 0.0,
+          "loc_err_mean_m": 0.048,
+          "loc_err_rms_m": 0.068,
+          "loc_err_max_m": 0.217,
+          "loc_err_final_m": 0.034,
+          "yaw_err_rms_deg": 1.26,
+          "tracking_err_rms_m": 0.051,
+          "tracking_err_p95_m": 0.121,
+          "waypoint_closest_gt_m": [
+            0.114,
+            0.021,
+            0.019,
+            0.017,
+            2.855,
+            0.147,
+            0.118,
+            0.0
+          ],
+          "waypoints_visited_gt": 7,
+          "completion_time_s": 218.16,
+          "loop_overruns": 4,
+          "loop_overrun_max_s": 0.41,
+          "start_attempts": 1,
+          "obstacle_layer": {
+            "marked_cells": 283,
+            "true_marks": 115,
+            "phantom_marks": 168,
+            "unmapped_boxes": 2,
+            "unmapped_boxes_detected": [
+              "crate_bay",
+              "crate_bay_2"
+            ]
+          },
+          "phantom_marks": 168,
+          "true_marks": 115,
+          "acceptance": [
+            {
+              "bound": "B-1",
+              "observed": "0.068 m",
+              "pass": true
+            },
+            {
+              "bound": "B-2",
+              "observed": "visited [1, 2, 3, 4, 6, 7, 8]",
+              "pass": true
+            },
+            {
+              "bound": "B-3",
+              "observed": "1 contacts, min clearance 0.000 m",
+              "pass": false
+            },
+            {
+              "bound": "B-5",
+              "observed": "unreachable [5]",
+              "pass": true
+            },
+            {
+              "bound": "B-6",
+              "observed": "0.051 m",
+              "pass": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+Summary: 22 tests, 0 errors, 0 failures, 0 skipped
+S1_open_inspection seed 1: 231 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":217.99,"path_length_m":59.516,"replans
+S1_open_inspection seed 2: 231 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":218.62,"path_length_m":59.735,"replans
+S1_open_inspection seed 3: 188 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":177.19,"path_length_m":49.304,"replans
+S2_blocked_aisle seed 1: 273 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":258.7,"path_length_m":70.3,"replans":2
+S2_blocked_aisle seed 2: 270 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":258.24,"path_length_m":70.271,"replans
+S2_blocked_aisle seed 3: 273 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":258.78,"path_length_m":70.309,"replans
+S3_closed_bay seed 1: 200 s wall, start attempts 1, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":188.82,"path_length_m":51.669,"repla
+S3_closed_bay seed 2: 201 s wall, start attempts 1, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":188.42,"path_length_m":51.484,"repla
+S3_closed_bay seed 3: 201 s wall, start attempts 1, {"success":false,"reached":7,"waypoints":8,"unreachable_waypoints":[5],"duration_s":188.22,"path_length_m":51.471,"repla
+S4_odom_fault_mcl seed 1: 228 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":217.67,"path_length_m":59.588,"replans
+S4_odom_fault_mcl seed 2: 230 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":218.29,"path_length_m":59.681,"replans
+S4_odom_fault_mcl seed 3: 229 s wall, start attempts 1, {"success":true,"reached":8,"waypoints":8,"unreachable_waypoints":[],"duration_s":218.32,"path_length_m":59.793,"replans
+S5_odom_fault_dead_reckoning seed 1: 483 s wall, start attempts 1, {"success":false,"reached":3,"waypoints":8,"unreachable_waypoints":[3,5,6,7,8],"duration_s":461.63,"path_length_m":102.9
+S5_odom_fault_dead_reckoning seed 2: 651 s wall, start attempts 1, {"success":false,"reached":4,"waypoints":8,"unreachable_waypoints":[5,6,7,8],"duration_s":638.12,"path_length_m":148.798
+S5_odom_fault_dead_reckoning seed 3: 263 s wall, start attempts 1, {"success":false,"reached":4,"waypoints":8,"unreachable_waypoints":[5,6,7,8],"duration_s":252.0,"path_length_m":60.411,"
+S6_teleop_baseline seed 1: 94 s wall, start attempts 1, {"mode":"scripted_teleop_open_loop","segments":32,"duration_s":77.96,"start_ground_truth":[1.5,1.2,-0.0],"end_ground_tru
+S6_teleop_baseline seed 2: 93 s wall, start attempts 1, {"mode":"scripted_teleop_open_loop","segments":32,"duration_s":77.96,"start_ground_truth":[1.5,1.2,-0.0],"end_ground_tru
+S6_teleop_baseline seed 3: 93 s wall, start attempts 1, {"mode":"scripted_teleop_open_loop","segments":32,"duration_s":77.96,"start_ground_truth":[1.5,1.2,-0.0],"end_ground_tru
+figures written to docs/figures

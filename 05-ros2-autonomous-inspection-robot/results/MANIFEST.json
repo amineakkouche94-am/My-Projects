@@ -1,0 +1,2310 @@
+{
+  "project": "ros2-autonomous-inspection-robot",
+  "generated_utc": "2026-12-17T17:51:22Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "pytest": "pytest 9.1.1",
+    "ruff": "ruff 0.16.9",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "docker": "Docker version 29.9.3, build 5457199"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/build/colcon_build_test.log",
+      "bytes": 727,
+      "sha256": "b8250f937efd4faca584b9af2c6a2ece5e28c2f9b996b780162351323ee8d591"
+    },
+    {
+      "path": "results/campaign.log",
+      "bytes": 3290,
+      "sha256": "c6dac08d37aa98a7f5be4bd63d6654de251fe4d70c3fe81a1775e31277a7c6e5"
+    },
+    {
+      "path": "results/campaign_v1/campaign.log",
+      "bytes": 1470,
+      "sha256": "ce6eadeec33fd1a0462e8dfd2161ab0750cfe83e8c889584047dd68511c17cbf"
+    },
+    {
+      "path": "results/campaign_v1/colcon_build_test.log",
+      "bytes": 727,
+      "sha256": "8ae7a52616cc32b3f95e9c285ddb5fed2d7a9ca3c5e774b39d5927b48d9a7ad4"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp1.png",
+      "bytes": 3956,
+      "sha256": "bb6fc1e34f8a7ca71dc5c1af2ac2f7dd415f7e4921e8b52fc7c2b15315ff11df"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp2.png",
+      "bytes": 3460,
+      "sha256": "6c6366caf1345a8a2fa2fa7f525fd63050ec3537ee9d5c537e9331609b06c779"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp3.png",
+      "bytes": 4197,
+      "sha256": "75090f2e323afb83bc8072af60cc576fb01c098b467977288b0983794a29350f"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp4.png",
+      "bytes": 3461,
+      "sha256": "c2853081f96e1ca1c7a67e772d47c93958bbf563ecd07f04dda67278df575ac5"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp5.png",
+      "bytes": 2115,
+      "sha256": "267b922cf83fbaf1b113eef2bbdf8da3787b2834277f14272ae64a2f5d7b2918"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp6.png",
+      "bytes": 3628,
+      "sha256": "d3ac2294fc08932534997b7db631ca752a4228f623c57ee8b2ac801748321862"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp7.png",
+      "bytes": 2930,
+      "sha256": "ae6771a192ec35222a44f26721e4fe174da117ccb620bed0a453c489a1db3ddd"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/inspection_wp8.png",
+      "bytes": 2078,
+      "sha256": "5e8e309e08ab08084099fe5abd739823a6027c1a6935040e2384265ee70a08de"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/launch.log",
+      "bytes": 7117,
+      "sha256": "0313db8cd4a537a26badff3bc5ff22bf06197e34c1e09ff5a5b0c0f60b5a4662"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/metrics.json",
+      "bytes": 1600,
+      "sha256": "401e7c1bc3dff6d7b736fe25eb901a6018263605f13763962d32a90831c035cd"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/mission_result.json",
+      "bytes": 244,
+      "sha256": "0971e85c6e9f3fd213dcd1fd9882a69abbdf0a9f458ed5dd53cc719a53e678eb"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/obstacles_seen.csv",
+      "bytes": 154,
+      "sha256": "445295fcf225b59bc7d72cd15f6cadccb85de70cbfcb53514b9e9c22a5459626"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/overhead_end.png",
+      "bytes": 12948,
+      "sha256": "6fadc56654c52e277fa2ea63348349a78f1c4ca115451b397fe3968181c922ca"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/overhead_start.png",
+      "bytes": 12704,
+      "sha256": "22ef02e0b1f05d738e904fa3fbebb705b031f5ab2b44c8d37a4049b011327d4a"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/plans.csv",
+      "bytes": 483,
+      "sha256": "14640cadb0958306a36708245bda1806b44cab14932c5f9c9c2889147f751f30"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_1/timeseries.csv",
+      "bytes": 179277,
+      "sha256": "cd9e07fdfd7dce2092d8042804cda7865f8c1ce84d38da1fcbefccbebdfd499d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp1.png",
+      "bytes": 3943,
+      "sha256": "9a465edf41d39896d7b64acd538f402ec6c5f7812cc68193aca746c28ef26f2e"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp2.png",
+      "bytes": 3151,
+      "sha256": "cfa755cfbba3fd08e17112efd6ac424f44a86d40b66d5d88973ccda0aa0a6931"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp3.png",
+      "bytes": 4101,
+      "sha256": "b6dbfcbde90e05dc4d0c3663b49d79e38ca83b54b95753bf3df113b59b65eb42"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp4.png",
+      "bytes": 3454,
+      "sha256": "5d39cbf9cc2370cf9cfd03f060a50e3fe10f09d0ed0d3e0b47a7bb0ce16362a0"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp5.png",
+      "bytes": 2118,
+      "sha256": "7550f7cf25e95f83d75143117407bec799ff97436416944738eadf504e0c0f88"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp6.png",
+      "bytes": 3621,
+      "sha256": "ea75cf9e001800671195fd507f08c481ae23e2973d9a6ee0f1ffd3e535326ab9"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp7.png",
+      "bytes": 2879,
+      "sha256": "983aab6a05b8aacb13c243399eb47ad45306cf0873d6a83c7ff271ecef5bf726"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/inspection_wp8.png",
+      "bytes": 2144,
+      "sha256": "46bf275bf49a74458a20da8bf11e590c448d8d899d09ec1cbc38bfb6f19ecdf9"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/launch.log",
+      "bytes": 7117,
+      "sha256": "8a2223febdebc47374ad032f1375e7a823a7b903f83119025cab194b1b729a47"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/metrics.json",
+      "bytes": 1600,
+      "sha256": "a75a2729bda10c87068164ac3d470699629420c0ae628e0f6de66332ce734b08"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/mission_result.json",
+      "bytes": 244,
+      "sha256": "4711a5a2214b3caf9429642daec56cdd79ac24a259a7d13b2a42828e9c25f25e"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/obstacles_seen.csv",
+      "bytes": 192,
+      "sha256": "3924f1d965a25064124722b5d6df4b3295ec88a1fc8b760ceb013cff636bf43a"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/overhead_end.png",
+      "bytes": 12946,
+      "sha256": "5f36de23878e119182af092a15e3794267c955867f1caf1c9a6c1f2853c717bb"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/overhead_start.png",
+      "bytes": 12705,
+      "sha256": "5c9d1692f86587fb04039ff23719ff2ee2d319ddb93efe887baa68a97a91335c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/plans.csv",
+      "bytes": 483,
+      "sha256": "c9ac2b8a7c85c1d6c335337ba9c5a4d92f3a07f86f3c9c148489208126d06ab5"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_2/timeseries.csv",
+      "bytes": 179004,
+      "sha256": "1ab1c272375ca07d38e97c3dfc5739488b290476a0ce032b86be7fd0feb2fe91"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp1.png",
+      "bytes": 3923,
+      "sha256": "f5246359eb1729af671e8b59c1bd6916c69b4841b515dec0d37b701cddd54e3b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp2.png",
+      "bytes": 3250,
+      "sha256": "fa32ec32832bea9a065df07c2cfcacb10acc9581e4217208e11540aa630da11c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp3.png",
+      "bytes": 4147,
+      "sha256": "b445b3b1a4415191628ea544130983c241dc04ffeeb0835b96a66e8c847fc036"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp4.png",
+      "bytes": 3436,
+      "sha256": "946dc9543878ba0a88d925be3b04cec8ceb1b2ebec58e7d70ae502a21dca0617"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp5.png",
+      "bytes": 2642,
+      "sha256": "32835b00618d0fe2f5a471fddc252b858b6e8716158d57f7bf6fbefdf9987ab8"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp6.png",
+      "bytes": 3123,
+      "sha256": "06ecef6e4770cb4719512d64b5fcc06d88eee266fdd75ca9c50aab6ac44dad52"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp7.png",
+      "bytes": 2883,
+      "sha256": "70dcb82a3f9624e800122111d308e4ad07b1e8916627df49138c1986dbaf4008"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/inspection_wp8.png",
+      "bytes": 2115,
+      "sha256": "20f24995aac0adfd94de2ffced6afbcd6101627dbd9b4277dd37e6df8c53eb18"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/launch.log",
+      "bytes": 7399,
+      "sha256": "ae38d6b3e30ce8f858ca068a24c48672748f380e16dd2a3b684d2c11b4a0fc4d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/metrics.json",
+      "bytes": 1598,
+      "sha256": "a0b1a3d3d75304b6e996b0d9f1ad488cf65cd05d7d84e54804cf5871740d6743"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/mission_result.json",
+      "bytes": 244,
+      "sha256": "0bc10f101bf82fe212f3f812957edcf0650f51da7c6fd191dbf8087c06f40f9c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/obstacles_seen.csv",
+      "bytes": 192,
+      "sha256": "1d373a29f82d86dbd68a22b6e91cd76244962376095df677abc8c80f716ac900"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/overhead_end.png",
+      "bytes": 12952,
+      "sha256": "ad9a1a683235782d6bb31829af7a6a9413878fc7438a1b01e98e305fb2fa0e9a"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/plans.csv",
+      "bytes": 685,
+      "sha256": "e22228f4c035de36ab89ca20683ef5d655b57f52cbd595b29af53933ae83f0b1"
+    },
+    {
+      "path": "results/campaign_v1/runs/S1_open_inspection/seed_3/timeseries.csv",
+      "bytes": 184519,
+      "sha256": "9183cccef3f2e01389cb2a945a19d5dab3d5c3fd7e33a7859a8b752d68ac4370"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp1.png",
+      "bytes": 4000,
+      "sha256": "e88a3762cb9f176667ffe83dff25151f4fb28fb621bdab090d6dae3fa06036da"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp2.png",
+      "bytes": 2201,
+      "sha256": "39cb4ed0bad7d6ad72a323bc6afe7aeafec83e8612e3b1451a2b3507e6b3abd3"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp3.png",
+      "bytes": 4074,
+      "sha256": "a03562099ccb3584104cc958b8120cdf0f15cca47fd54981ebc765fccfdadd07"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp4.png",
+      "bytes": 3451,
+      "sha256": "278355fd0db315529c2d47db0c9bc2711ddb417be150a5ccf8fabeadbee1ca71"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp5.png",
+      "bytes": 2127,
+      "sha256": "ffe02a768a7b573f107bc72be6d39876e3f9f9d703633020caa1ffd41c312c87"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp6.png",
+      "bytes": 3585,
+      "sha256": "e3c29059c2e0e256fe710e8935c9baf67bf9056a9c0b89b955fc9951a115bf7e"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp7.png",
+      "bytes": 2917,
+      "sha256": "386ccb60f4e49fca6034a311bc0e87a603b5a30e337a9be391c7a46706b5fd77"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/inspection_wp8.png",
+      "bytes": 2108,
+      "sha256": "6543fd4f8572f4b273c60706f56d273cbdb203a95ddb9782018d48c2632cc919"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/launch.log",
+      "bytes": 7024,
+      "sha256": "4163c8be4b02efbb0554f82ad1f1957d4c8cfb159b6f8b77825c41894a290afd"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/metrics.json",
+      "bytes": 1733,
+      "sha256": "1c74fe1beeb43ba51babf163c15e7c23440b00a9ec995281d394c7c006934d31"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/mission_result.json",
+      "bytes": 243,
+      "sha256": "b27bee745f5b567dfeda8ec8793fdf54665ecb3bc815d937b9d198b6635ab6d9"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/obstacles_seen.csv",
+      "bytes": 1835,
+      "sha256": "d721d519e1696c374301c5a8f9cc2465edf6a30714c62c47e84dbb13d42855a6"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/overhead_end.png",
+      "bytes": 13484,
+      "sha256": "bf16f94ba5ea1166a2df4e9d54203313241b9773f5c1a31ceb0c4aeb9a034998"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/overhead_start.png",
+      "bytes": 13234,
+      "sha256": "ce5e93180bb0ebb5fbf43be4866c830f7dcb37e878aacea90407c8e489568979"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/plans.csv",
+      "bytes": 477,
+      "sha256": "5dfe5e4fe01c9b1acbbd2e425b3456c8f995bf48a0a5bf0caaad326f928c2f6d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_1/timeseries.csv",
+      "bytes": 217079,
+      "sha256": "47f1d730d7f41f9947718d0c416e54f46319b2d5ef4e7c76f23f2a01b8100814"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp1.png",
+      "bytes": 3987,
+      "sha256": "29a10b1555ce030a49be1a1cd70afcfde4b6febb56da758a7d17d298bf519e2b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp2.png",
+      "bytes": 2177,
+      "sha256": "2f046d0eedf7659dcc854a3882edcf9558fb1b5b4d44ded590918ac958563a8d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp3.png",
+      "bytes": 4124,
+      "sha256": "e9a31b44c06ca9f8993d5de51b1480d0f3c1e7b05778e5f677588d0d6d45131e"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp4.png",
+      "bytes": 3447,
+      "sha256": "960713db5e3e26d77f0d401de3ce856f5ddd0a3ec8ba47e86b414e3e80891898"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp5.png",
+      "bytes": 2091,
+      "sha256": "137cb5e5afdd217ac3c65dd1f60b663b9836afc29327f8f8eb69133e6c1911d9"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp6.png",
+      "bytes": 3066,
+      "sha256": "f22fa1ecab2748fe04fa9ad50260d09c489fc9567a195562418ca2d8df7da835"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp7.png",
+      "bytes": 2938,
+      "sha256": "d61efd165bf1d94b1bdca9b723091822dde48f3d976089c8e2abaf9f55f20d19"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/inspection_wp8.png",
+      "bytes": 2121,
+      "sha256": "59427ecae06235176a8d0930aca3c9674f8e604e1e7fd3de3bef64284c3b0de7"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/launch.log",
+      "bytes": 7021,
+      "sha256": "e1ac625467cb4fe44ebbf3596d0ca555e5e838792d3b46abe5e80275151bf01a"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/metrics.json",
+      "bytes": 1735,
+      "sha256": "14ff9811df74cb991e62920bfbc6c117ecf53c3454e7085c067240b49d58c09c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/mission_result.json",
+      "bytes": 244,
+      "sha256": "b13bddd3a9221f3bf7222a7b3a0bf44b5b3d3ebba84816054d2cdc5c3b9dc5cf"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/obstacles_seen.csv",
+      "bytes": 1860,
+      "sha256": "086ae638261c58283d165d037104a0c100da34e005bfb6aa2df855690e77c11c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/overhead_end.png",
+      "bytes": 13486,
+      "sha256": "045c9f5f9ac2c7b4de2be57a0d10e5b6c0839b95fbdaee507ea2c9d800cc6539"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/overhead_start.png",
+      "bytes": 13234,
+      "sha256": "ce5e93180bb0ebb5fbf43be4866c830f7dcb37e878aacea90407c8e489568979"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/plans.csv",
+      "bytes": 560,
+      "sha256": "032322efea0f63934fb25aa40c22bde31df51fc0f4d3ebd0c05cc3665cc5d992"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_2/timeseries.csv",
+      "bytes": 218591,
+      "sha256": "2cf2456b32f868fc94f0dd7f0824c6602bcf0a66fc9e70553f3698ad024774bb"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp1.png",
+      "bytes": 4021,
+      "sha256": "d61272c854b7a1730b258e74b30ca782823c47ff9e5b07f4cd77375dc14e267b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp2.png",
+      "bytes": 2189,
+      "sha256": "cdb48eed98b436fd7c011b276c28cbf5f35df885b9330ef4ece7e7e86bd8fac8"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp3.png",
+      "bytes": 4098,
+      "sha256": "291388d06842645643e5003be7023dc010d47e516a28e51b015c5d58c4f94c04"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp4.png",
+      "bytes": 3214,
+      "sha256": "50051254751a2d13b462b4af9bc6774f4e4bc20f108fc8d72414fb611b1c4e36"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp5.png",
+      "bytes": 2166,
+      "sha256": "f3df822681737ccdd7b54606f83477287f7711fcdc63871157e8c5c8bdb7b50c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp6.png",
+      "bytes": 3614,
+      "sha256": "d5c0db7ab2532ba3bad0356b722bcf39050b9a7d4e1902ccc55e0a805299039d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp7.png",
+      "bytes": 2882,
+      "sha256": "e325edbc8c5677b32bb71a667a78b591fcf5c03fb5f66ce0ed281d483554f7f6"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/inspection_wp8.png",
+      "bytes": 2167,
+      "sha256": "7bd76d7ab3b04cf4dc8a13e7c0446619a67b7957ee4d80ef263e4ba62a227470"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/launch.log",
+      "bytes": 6927,
+      "sha256": "8179bae91cbfddcc7cbcc428b4492b6d664982536bd62ab26acbeba30d3a10c1"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/metrics.json",
+      "bytes": 1732,
+      "sha256": "e84d1a1400b5a67dde5696a0c48e22a6915d65092b2024e2c55490f4a1e577bb"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/mission_result.json",
+      "bytes": 244,
+      "sha256": "121f4d854a761175541e6ff1b8a134bedefef9a3bfb39b2f773c1634d12689ff"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/obstacles_seen.csv",
+      "bytes": 1785,
+      "sha256": "21db734e19c0748d1db24617a71d442388af6b675158d08b686b8fec631623bd"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/overhead_end.png",
+      "bytes": 13449,
+      "sha256": "921dabe5f5e8df611e56b917866494716f9c9679216dbe3a38381e1cda283692"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/overhead_start.png",
+      "bytes": 13326,
+      "sha256": "18ec4f0dec78cbaed0d02acd849baa93f7b80365915668ef771fe9ed2bcfbbb1"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/plans.csv",
+      "bytes": 477,
+      "sha256": "6fbf173d2bf329f3a1cf9c5cb9e7e3372b5d0f028788f3cb311dcbe923b3736b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S2_blocked_aisle/seed_3/timeseries.csv",
+      "bytes": 215072,
+      "sha256": "bfb7fbe1a730c703673b72d8ab93a7cdff772a051c394cbc526efe06c394a41c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp1.png",
+      "bytes": 4016,
+      "sha256": "3f2a5b496178a916135ffd6a0a4cdaa2f71159f3ac0d4efddca480ab88334fe1"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp2.png",
+      "bytes": 3374,
+      "sha256": "b3aa4df78c178970c02e51006cbed2e50b6b01e584d015500a7b6f7742179b52"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp3.png",
+      "bytes": 4127,
+      "sha256": "81d6d69736f8ec3f1286295d106b4832d9ce6d380f7a01f6816ce92786a477ab"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp4.png",
+      "bytes": 3467,
+      "sha256": "bc99e40b6209ef05d3016f9b6186f8b5b398a1f6b524740ce0b5640541627bc7"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp6.png",
+      "bytes": 2853,
+      "sha256": "c2bcc3a34a2a978a5e6c5eb9ee348fbe9ff8e0a153f0873a93e45df56d955058"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp7.png",
+      "bytes": 2932,
+      "sha256": "bb6ddd41f12f17641b9b9bfbe0dc0b54c29d46d7015e0fde529ba66340ed1c2a"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/inspection_wp8.png",
+      "bytes": 2098,
+      "sha256": "93e6cd6c7a71f7fe8efda223e034b9dc85839d98d4701fc4be0caba94a33aeba"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/launch.log",
+      "bytes": 11990,
+      "sha256": "82e043b44e33fa9f0b303a068fcdcb97bd11ac03469b801f4bf08ca9b0d30fd1"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/metrics.json",
+      "bytes": 1660,
+      "sha256": "008613ef338d7718e3538f3a1191ac844470a6180cb9764cdf9100fc70329933"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/mission_result.json",
+      "bytes": 250,
+      "sha256": "40c62db64d11a63df064b1fd5b683cef6fd625d804e2da897aef66d48c841390"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/obstacles_seen.csv",
+      "bytes": 2092,
+      "sha256": "6809b58c14a7916e0c60db65659ab5ee60ca61cdd9423c6fe85d93d1d159ec0d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/overhead_end.png",
+      "bytes": 13079,
+      "sha256": "35920b047a44a1cb2dd80eff64adba01ec70f18db973cba8853db758abe18dd2"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/overhead_start.png",
+      "bytes": 12828,
+      "sha256": "3f8183eb130abe811680eda082a95c6e4aa1216e43ae61d8901afd1065c5c457"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/plans.csv",
+      "bytes": 3607,
+      "sha256": "883f09db0a6e1c7f6ddc8db9baac5d28e7571cdba2e96e609e27a1a9e0c746c9"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_1/timeseries.csv",
+      "bytes": 196170,
+      "sha256": "3af588a60da403a803589cb4b10ead55d1200033834de22d0153a65ab7b11c86"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp1.png",
+      "bytes": 3995,
+      "sha256": "cae87ff1677dde1c394d2937ceca409f28b625e914fe3bc4640282ce917a0f4b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp2.png",
+      "bytes": 3408,
+      "sha256": "95f44bdbc47683ef55bd7ba8e03acec2cc9bf2bbb377880399c2841dd8007550"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp3.png",
+      "bytes": 4189,
+      "sha256": "8efc8385234a54f07b6d54c53524862ab3467096ad78d6142172ad39fd9f02c4"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp4.png",
+      "bytes": 3434,
+      "sha256": "8e01f6a0b3b2589a8c92cee9ed1d758d6546875dad6d34afeca4b12bcf24a4b7"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp6.png",
+      "bytes": 2841,
+      "sha256": "43395a5d2e5a0d8c95d33e01e234573cc02e473bd94531df6765faec360ff334"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp7.png",
+      "bytes": 2983,
+      "sha256": "19445b9a7d43169ef29ecc0ac4cd4ee0fd416a289d0f361141928cc28c02953e"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/inspection_wp8.png",
+      "bytes": 2166,
+      "sha256": "d00707344617429b9f78c2d5e194bb0049aa89173f62f41a4ad6205b692bf010"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/launch.log",
+      "bytes": 14268,
+      "sha256": "4ceb8626cd37ede76558c89f440928f73955216e26e68e93f96dde6919283700"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/metrics.json",
+      "bytes": 1659,
+      "sha256": "623ad0e218b91df51256405952172dcca1c72ef907503d2d0b4669c6dc16fa25"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/mission_result.json",
+      "bytes": 251,
+      "sha256": "439573003d266b8a1176128d2d7da3ebb3018adfcd10ad9cd12336b7947f5807"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/obstacles_seen.csv",
+      "bytes": 3121,
+      "sha256": "1983ec3fc82faad3b0668d8243c5f6066af4b17aa17e1f5fb7badfe51747bb1f"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/overhead_end.png",
+      "bytes": 13040,
+      "sha256": "7f09f197da7be682fe3306a55ce9a95ed28fb4522a01e129f7eac7e221a2bb2b"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/overhead_start.png",
+      "bytes": 12830,
+      "sha256": "dcf6b1df1be6e1552ef40322ae9acf53effd68ff41571a3f8b5fb17d71883b05"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/plans.csv",
+      "bytes": 5627,
+      "sha256": "420ffdfa51bed2727ad6bc1ccc0982012c0abb1830490cb632e34621851fb38d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_2/timeseries.csv",
+      "bytes": 201824,
+      "sha256": "11d842fc2e96c425352b9b0df47ba725cedccfc35e2681aa077d7eb2bb492720"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp1.png",
+      "bytes": 4001,
+      "sha256": "c0ff00266bb78cd8418d6c0faa9282ec0f0ac2d85fc69596bf19f2c76c134c96"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp2.png",
+      "bytes": 3399,
+      "sha256": "d1362ebb17ced25c9f286ec230a654f601712f8f6efd0b53c882d6936eed90b7"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp3.png",
+      "bytes": 4214,
+      "sha256": "383944adb89ead528824c804c46f417ef64e76583b80cbb737b1c9e7b021e8bd"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp4.png",
+      "bytes": 3433,
+      "sha256": "e39e42a2860276eacea55842b67aaf10552ae624e870a5c461a1f5c72c32e860"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp6.png",
+      "bytes": 2853,
+      "sha256": "babec40d7898369f61ed7863c8489a7746bc4c18b7da8bf08b45373d77ff45af"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp7.png",
+      "bytes": 2897,
+      "sha256": "d9990f4f9af333fc955470908b8beda1774ae8b937a8ca75e1e96e50eeaa1b24"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/inspection_wp8.png",
+      "bytes": 2143,
+      "sha256": "3c252bc27968bb20a4046e937b92363d36d07964fad55c1b1f02b75eb2322a7d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/launch.log",
+      "bytes": 18332,
+      "sha256": "07c630e38cd7e74cd3f2b80f525de3407100c827163885796b94d338bfaa493d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/metrics.json",
+      "bytes": 1663,
+      "sha256": "5f7a0e28994939b12beaed26e64122aa49a7ccdb6fe44bbc49650185c01d5e4c"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/mission_result.json",
+      "bytes": 251,
+      "sha256": "3d4c88200c7355437ed876e854218eb7f36313fee5bd4b477c7f295e7d362374"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/obstacles_seen.csv",
+      "bytes": 3579,
+      "sha256": "dafc1d0cd4dc019031ad3394ee49bd5bd76b737f995702996733aced1c9a21a5"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/overhead_end.png",
+      "bytes": 13058,
+      "sha256": "ffbe942ecbc98b57fd17d87c6d48dc146d1135822159cfc8368b474785d5d26d"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/overhead_start.png",
+      "bytes": 12818,
+      "sha256": "32c5b7c4deacbf70d3bb2f7fdad0cb667f8e589111d197bcbb6d0f3d14d46f62"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/plans.csv",
+      "bytes": 7295,
+      "sha256": "95fe4534fbe0216d3897785035ffc8326126834928814ee0d88fb341914f6a60"
+    },
+    {
+      "path": "results/campaign_v1/runs/S3_closed_bay/seed_3/timeseries.csv",
+      "bytes": 219436,
+      "sha256": "92cce5d51f67d8bbf3a0c17dddc513880c0f2bee436eea5394a79329dc4b889e"
+    },
+    {
+      "path": "results/campaign_v1/summary.json",
+      "bytes": 27857,
+      "sha256": "79674ac11a13a2d1b46f33f607b97880417606995beafaae2c54f977b5feba72"
+    },
+    {
+      "path": "results/campaign_v1/summary.md",
+      "bytes": 6884,
+      "sha256": "8f0ec854f5fb05b1994cf739d717cd65730f0e8f33f7fead919c3f353fca29f6"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp1.png",
+      "bytes": 4002,
+      "sha256": "ae3e37d06a3ef6113e2274ce44a102003b9b61205e54922a94b70ef774c01aef"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp2.png",
+      "bytes": 3479,
+      "sha256": "0d53bd434b197e196c8bbadbad5806b49298947cea86f14c9ad8a12981cc2948"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp3.png",
+      "bytes": 4207,
+      "sha256": "f37308fcef3f2c23dca2d106693e409b444b9214407491e499ba56b13c1d6cfd"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp4.png",
+      "bytes": 3397,
+      "sha256": "d7a514cac8ab35e761dcbe8d446b1ad65896fbfab12db010737b245048525909"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp6.png",
+      "bytes": 2823,
+      "sha256": "29e46efa17703e24fa962e0d795aecd133c0548bd315de846ca0f014cb8701a3"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp7.png",
+      "bytes": 2947,
+      "sha256": "f222bd42b37369cd889e76957f3c83b5e746d4fa5303529f1e45aa0db0d7103e"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/inspection_wp8.png",
+      "bytes": 2176,
+      "sha256": "00a5b7dea3a89a5051b5a81320dfb613123f7fceb35c5f24f52b36c9254480f8"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/launch.log",
+      "bytes": 9882,
+      "sha256": "dd35e862af61df72634a42cae5e5aa497bc2833c44b2205a9371e71e686e7263"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/mission_result.json",
+      "bytes": 249,
+      "sha256": "0f0b2f1a1670bc41a4742f0124cf60ed613f1142a065f1b5cfdf2f7253f481ad"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/obstacles_seen.csv",
+      "bytes": 1999,
+      "sha256": "d56a204a0ad0a61a2d924a3678298559e2390d58ccd2659277c33a24da810f87"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/overhead_end.png",
+      "bytes": 13099,
+      "sha256": "f90b678660a8869a03a8fce799177e960166fb1be98e0fb8434d223ca55c3e06"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/overhead_start.png",
+      "bytes": 12828,
+      "sha256": "3f8183eb130abe811680eda082a95c6e4aa1216e43ae61d8901afd1065c5c457"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/plans.csv",
+      "bytes": 1154,
+      "sha256": "8e33ff34e1f59cecec0ee53b525cf7766da4b763e6773e52c0387c1b2e3b63f3"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F7_F8/timeseries.csv",
+      "bytes": 189496,
+      "sha256": "9159f9c7b8ed12747e188a3d2e443ec634cdcd6b430e93e1b562d1f274269b84"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp1.png",
+      "bytes": 4059,
+      "sha256": "0d4461ba7cd2fae61d8c4696e042767ceabe679ec0545eda61092dd0439949d0"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp2.png",
+      "bytes": 3400,
+      "sha256": "1062510bf5729a0e0e808237530cf36e39f5bc85aff07b0ccd2701924988dd29"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp3.png",
+      "bytes": 4176,
+      "sha256": "84defc6f26f2fba2ba913a127995c89c01736c645610da74ba16edaed398d0b1"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp4.png",
+      "bytes": 3452,
+      "sha256": "91189e5a20327a1da6be09d43305c274617b05c3d890946649fdadabcc7668d8"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp6.png",
+      "bytes": 2855,
+      "sha256": "bba80a49030d414896b09cc9efe7a0a567365ce5a005526ccf07e6ff600fbf19"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp7.png",
+      "bytes": 2917,
+      "sha256": "6c0e1fdb4ba266216aaafd1e05a598aff2c623683ddf2c4bf72226ba21c65285"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/inspection_wp8.png",
+      "bytes": 2112,
+      "sha256": "9f336e46409015a6f4552d4d3b1856512ffb3c3ba31941112dc1df4b88368a9e"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/launch.log",
+      "bytes": 8232,
+      "sha256": "0b23645b5d17f6e05eee9f4ed82fc5772db2f3d8a452b3c20ccf80443cdecefc"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/mission_result.json",
+      "bytes": 249,
+      "sha256": "cc221404e6b1cddd0a5441ceb7d5b771455585142b87d746018615a6c912c5b1"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/obstacles_seen.csv",
+      "bytes": 782,
+      "sha256": "93ef19e90869e0da679619312bf45cc68caca29a710ebf66ef5e8cdc32019d22"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/overhead_end.png",
+      "bytes": 13045,
+      "sha256": "da8f46c1c4cdc7e05d0d55d9dbe21ecdf9578a4597f641ebcacdc3a040d2023a"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/overhead_start.png",
+      "bytes": 12816,
+      "sha256": "f1fb4c955cdaf3704b830bd1c945cec8401d87f54f0fc1291ae22f9e757bb792"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/plans.csv",
+      "bytes": 1589,
+      "sha256": "b180c77daeb4d3f50b2d1c3f32ccaa774b80e91a5815c6dfd9350bb5038e6f5a"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/check_runs/S3_seed1_after_F9/timeseries.csv",
+      "bytes": 186859,
+      "sha256": "b7404a97eaca5a2019882ca978c5980e2ec7d168812721e18b148152814690bf"
+    },
+    {
+      "path": "results/evidence/RunMission.action.txt",
+      "bytes": 602,
+      "sha256": "a4925923b6d1bc18f90005e69e27098bcb979e54d3baf641cff47078c7e3b3f3"
+    },
+    {
+      "path": "results/evidence/environment_versions.txt",
+      "bytes": 743,
+      "sha256": "309d3243a456d9e7f15e2fe3adb744ee16e6a32d3fc46f1dac2e51de22edcb94"
+    },
+    {
+      "path": "results/evidence/gz_stats_sample.txt",
+      "bytes": 172,
+      "sha256": "9053b5adde6d86462b4003104b4e7bf498ef832914206886ba0e454e2b425db4"
+    },
+    {
+      "path": "results/evidence/gz_topics.txt",
+      "bytes": 580,
+      "sha256": "76344efebab112d4303c0f5e8936ffe2d48e9d00434b93501467ac469b09902a"
+    },
+    {
+      "path": "results/evidence/params_localizer.yaml",
+      "bytes": 372,
+      "sha256": "643057a69bf011eb76a60d9a02eb042d5d068a20024581e5efb3017fe7ac5276"
+    },
+    {
+      "path": "results/evidence/params_metrics.yaml",
+      "bytes": 244,
+      "sha256": "1a1f0627e40996885d09a572c4075230768a7a8365596b81bb248dc9e594b93a"
+    },
+    {
+      "path": "results/evidence/params_navigator.yaml",
+      "bytes": 415,
+      "sha256": "eb80efd979f8d90fd81edda6401f2b5630e937f4ce1031700c289f87785e7260"
+    },
+    {
+      "path": "results/evidence/path_clearance_study.txt",
+      "bytes": 845,
+      "sha256": "1d12bfaf757c2acc966200f0d0fc8527e3ff3cefbf8cc31dc208fe7a4e7fa5a0"
+    },
+    {
+      "path": "results/evidence/ros_graph.txt",
+      "bytes": 2981,
+      "sha256": "143c4a124c4cb544d35ca0306d4aa01e0aabe8ac792861553b771dd8f4724c48"
+    },
+    {
+      "path": "results/evidence/tf2_echo_map_base.txt",
+      "bytes": 2014,
+      "sha256": "4c9114ac6357bfe8f028c51516e7467e6a3bd2413963e8617aaac51e8cb19730"
+    },
+    {
+      "path": "results/evidence/tf_tree.pdf",
+      "bytes": 16638,
+      "sha256": "d02f021d1870a9866f75932600e5dc3d668251688f6dc649bbe8211a94d34fb3"
+    },
+    {
+      "path": "results/evidence/topic_rates.txt",
+      "bytes": 1406,
+      "sha256": "4ed7ad331d2571ebdc6120d03a46fc5b6c45a215c6e4f8a877a9b7522dc17070"
+    },
+    {
+      "path": "results/evidence/topic_samples.txt",
+      "bytes": 2164,
+      "sha256": "93450aaee73da386476fb19ae44100b253e2e4e19480719f3841b2726038966c"
+    },
+    {
+      "path": "results/lint.txt",
+      "bytes": 75,
+      "sha256": "8eb1083925450d50b1d84989b3c08ecb3f4e0bab2cfd30941055075f9b93d9f5"
+    },
+    {
+      "path": "results/pytest_host.txt",
+      "bytes": 212,
+      "sha256": "a1873ef0da5f554192c1f613c88b611e14ffb0abbf3848791840395acf37f4d4"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp1.png",
+      "bytes": 4102,
+      "sha256": "5c0fcac20b9b6107ffe66c0127d6833498cfcc04f9e3349d6a9277fefb65edf4"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp2.png",
+      "bytes": 3166,
+      "sha256": "20472e8f86b743fbb0e202e0aa74696d4a22479ffd3bab209ab035ce101a09fa"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp3.png",
+      "bytes": 4167,
+      "sha256": "dbcb9b46ab7f63c04a418f3c5c54452e4020cfdee6c077a4f93c285c10c8a116"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp4.png",
+      "bytes": 3449,
+      "sha256": "493f7dae63d7f912f619f1cc9cb2e303980ad5e0b42b429b0b2414b265144d6e"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp5.png",
+      "bytes": 2218,
+      "sha256": "a4d6878cb0d8701045dd6cab9f397797f460c7824e6a6ed74a6aed7b01276be4"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp6.png",
+      "bytes": 2811,
+      "sha256": "5519d2908335d6476c4ade562d92028a0b6be53c05ba2832cdd5edf542f9058e"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp7.png",
+      "bytes": 2944,
+      "sha256": "dda837e8eb8d68812f3cef08178440d31810744373af1e23af32931b5231d65d"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/inspection_wp8.png",
+      "bytes": 2153,
+      "sha256": "d884b92d22465adac4e3b6a1095cf4808be362f6bc32e1fd16244f79f85d0caa"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/launch.log",
+      "bytes": 7035,
+      "sha256": "c0f7a84ee157d9aa6802182e6de918884fa846a25a57c5c06401597e52208171"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/metrics.json",
+      "bytes": 1598,
+      "sha256": "b3869fe3bb418b98334464500b5213be9a9c314655dfeddb38afe3f9d46c3f2a"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/mission_result.json",
+      "bytes": 244,
+      "sha256": "7c5d9f9b7a6d290a89e5349b13cc3fd2c72ec157336cf6d5c005a8513df46d7a"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/obstacles_seen.csv",
+      "bytes": 91,
+      "sha256": "46457cdb1e354f7dba94722c25bb265f55bac87ef0841988d548225975aa6975"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/overhead_end.png",
+      "bytes": 12944,
+      "sha256": "22fa42a9e26ba648fc8d2087b81f1d09a9585abe974c6199854ad575242215d6"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/overhead_start.png",
+      "bytes": 12764,
+      "sha256": "bab071f6e07298e926c89c7ba12d5392251556b5e27b2ee8dcd13d2fa6800bca"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/plans.csv",
+      "bytes": 955,
+      "sha256": "9b18acfe39ce577fbe452f7568214b7130e32aad7eb0656dc826edc07831be79"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_1/timeseries.csv",
+      "bytes": 220749,
+      "sha256": "d3df212f2d454c98a9b57bceb57ba37ca86b592eec051b4b68d82a4a29d161da"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp1.png",
+      "bytes": 3997,
+      "sha256": "aed3115cfab151d0d10b76a2253a07c5c998beae67e586f91dd57484259c5808"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp2.png",
+      "bytes": 3373,
+      "sha256": "8fe0a4589f49edb189b53ea11e51d0e49755f5f050849957e91f1835b5315563"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp3.png",
+      "bytes": 4205,
+      "sha256": "96e12d983c1cf996b7e8c1c6626e819e4bfcf33dcf412dba2ee265d0ffc06a6d"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp4.png",
+      "bytes": 3429,
+      "sha256": "f3c901b876b890324a40937d6e7528f44e261231dadb6c7257b697f348619d5e"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp5.png",
+      "bytes": 2220,
+      "sha256": "3b38a7f9d84289d35597dd68acc9f5899660af4a18a9bfc6d887909384655728"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp6.png",
+      "bytes": 2752,
+      "sha256": "b6e7ac6279e617f2322ace5c24407084ff78bb718ed9131ed6a1f0730bc5a7bf"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp7.png",
+      "bytes": 2951,
+      "sha256": "ef56d0963932e2a8d0ec69feec41c8a44356db13509cec570672b55718ec1916"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/inspection_wp8.png",
+      "bytes": 2166,
+      "sha256": "cf5ccb2a60d7b5017232253f8c2e1c4e519fd853a3aca5b86aa7d7c13a64dee3"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/launch.log",
+      "bytes": 7035,
+      "sha256": "f1dc3b2db66b0b3861bf0247a5db8c62c2e5d4c5496c1d76d64790a67c12d198"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/metrics.json",
+      "bytes": 1599,
+      "sha256": "08f117486cf6ef60612def9e4e1b896e6c1cb98926cbb71e60de3f68daba31a8"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/mission_result.json",
+      "bytes": 244,
+      "sha256": "1a104e39c310b78d38852d15d2b1d6f886096e2c68d5c74ffaa42a1593a51342"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/obstacles_seen.csv",
+      "bytes": 92,
+      "sha256": "1407ea175e2089a394d1350d114a5f2cd50db4aa36cb4f17b8e6af5c124a05a3"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/overhead_end.png",
+      "bytes": 12896,
+      "sha256": "2b95060e36982963e29336d9671f422dbf7b8b01d33cf608bcf3c6db319ea0bc"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/overhead_start.png",
+      "bytes": 12851,
+      "sha256": "f77b80ac305e0760a13e8d0183455f6e262b330e2509fe36984dd3d160ee2713"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/plans.csv",
+      "bytes": 971,
+      "sha256": "7224abf79527ee95cc6bd7c100942c9f32b2b4759830591a230b75b4b60f4b54"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_2/timeseries.csv",
+      "bytes": 219996,
+      "sha256": "3871dee2fa2c92ca2e8334948ad09b64606d167af00c89de546bc93cd3a3c7f4"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp1.png",
+      "bytes": 3986,
+      "sha256": "7c40099e81bf6fb8b58ade6d822c026764a77c3b712eae1116558869cb4333bf"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp2.png",
+      "bytes": 3281,
+      "sha256": "bbd91244ab58c527d502cc65fd2f6f9bb450fc91d4b358fb3c11439ffb19ba58"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp3.png",
+      "bytes": 4198,
+      "sha256": "40fba0b0055372f95b9d0b7ec67af489dd27bf67f4ebd8382cffd54165d900ff"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp4.png",
+      "bytes": 3453,
+      "sha256": "bd93fed6d7c624ec1ccb35dd5989ffcb8841aa81eef6ff72165ec3c74a999d5b"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp5.png",
+      "bytes": 2216,
+      "sha256": "37ad1b102eb7ee2a6402445903bdf38b279df672f7663b28d95b827d30f12016"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp6.png",
+      "bytes": 3196,
+      "sha256": "48915b6f12bee31f550c4c099d51985a7aa43a11cc9309d11a46149f740182ec"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp7.png",
+      "bytes": 2921,
+      "sha256": "7bbf8b82b3b90673d8afdd311f86c2c5905757b0a986fe36c9b728bb56e3c65f"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/inspection_wp8.png",
+      "bytes": 2150,
+      "sha256": "3534ee60ba3cf4c0b41adf47d7b6c3cbc4a55ab7cd7914f827e66793a17aff7c"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/launch.log",
+      "bytes": 6738,
+      "sha256": "ea7780c14655335c2d334b763bdf2233ac8ae00bee0a7958673e9ee7692e856c"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/metrics.json",
+      "bytes": 1597,
+      "sha256": "ae82049e1385ceacb9fc65828b7fe98dfbb75dd8ecf7fb25dd989d0eb57ae85e"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/mission_result.json",
+      "bytes": 244,
+      "sha256": "8f91375c0b218c694f87ddfff9166b5a72a5f0b6202a295d2025dc39de653640"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/obstacles_seen.csv",
+      "bytes": 54,
+      "sha256": "a8abe6ba6b85125110666ab6f93062d65ac88ab49c8e2b71fdd826ae937b58c9"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/overhead_end.png",
+      "bytes": 12965,
+      "sha256": "aa0cb29e0326a8ee2313208d7782ee3217bb1e8f8ac47f3deadb14b180c76e1f"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/overhead_start.png",
+      "bytes": 12709,
+      "sha256": "c291401987352e3309d6d6e94ec53014223fd67d391e729d5f4d37db50500589"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/plans.csv",
+      "bytes": 563,
+      "sha256": "fd9ba47c2fcc4bcc73c0375bf0240889e1d6492b1c06d25a3b4c2f679486ecbb"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S1_open_inspection/seed_3/timeseries.csv",
+      "bytes": 178789,
+      "sha256": "9c88748dad630279ad6ba036d1f15e618c321190d4d564730736627d0e0952a9"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp1.png",
+      "bytes": 4024,
+      "sha256": "75fdcb74cee8d23ec0fe6bda0b32e92bf9b0d8a9368786ca32c5db4874c7fe27"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp2.png",
+      "bytes": 2201,
+      "sha256": "302594181fb69739bc43e1126a042032fe2b2d5fdf197ac12beb2c24b9edaef1"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp3.png",
+      "bytes": 4078,
+      "sha256": "c6597a1c5c79c2a3937ee4b877b2c38f3649e564f003ebe8d971eeb9342404bd"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp4.png",
+      "bytes": 3690,
+      "sha256": "f326f3d25e99e3c6c872ec7fe6bb0ebb3b97302d99e449e68218bf3c7677c26c"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp5.png",
+      "bytes": 2140,
+      "sha256": "b837167dbe505be204509d2929deb4192e084063b400555c672ceff73adcb90b"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp6.png",
+      "bytes": 2796,
+      "sha256": "8b62877592571f018a4d7c4b47be28c2ee92cbbe6d19b3cdd516b6599a44cf18"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp7.png",
+      "bytes": 2912,
+      "sha256": "9d8c39656f28eebd6582769aa4e8ba682e1ec45e36b8b503a2b23fdf6975601f"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/inspection_wp8.png",
+      "bytes": 2138,
+      "sha256": "cdd20f1a2504bd2d1fa37692f9012e6c73e4f6440ab0048758e06b903119ffa2"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/launch.log",
+      "bytes": 7033,
+      "sha256": "04276c173f113e34315e58659596b8e63ce8651b9802f38651d6014f9155d881"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/metrics.json",
+      "bytes": 1734,
+      "sha256": "d994a94583d9aefde8bc5442aa693932d620f9ab6fd7c8a5eee152cb6c95f83f"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/mission_result.json",
+      "bytes": 241,
+      "sha256": "f9b0250342b9ed5d2d4c70763593dec84834c3fd3522a5296a14e556e0a010b7"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/obstacles_seen.csv",
+      "bytes": 1604,
+      "sha256": "ef0268a6cdaf4fbfb47d5c6099ac68bdd3206ad30595d7b2ea3a014ebdc36cf9"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/overhead_end.png",
+      "bytes": 13496,
+      "sha256": "7da077a805c8266afc78c2e1f1fcc251973183149ea5a9ed0ea06ac927c16901"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/overhead_start.png",
+      "bytes": 13233,
+      "sha256": "e5a8bedadea4aaceca4ee270d5f7457da7fbc71f39b9148785c20febc23daa95"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/plans.csv",
+      "bytes": 1452,
+      "sha256": "ea3e54c3254cdb8f5dc406392ee03816ed84710d88806d982b3fe842f16ac65c"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_1/timeseries.csv",
+      "bytes": 260958,
+      "sha256": "ad0f7c1c2b005214714fc57b8af5404d8276b2a68c5f98f63149d618bd6f25cf"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp1.png",
+      "bytes": 4021,
+      "sha256": "a02d960f36d1908095696f8ee29dbe46cb6ae932e5ac986de19abbb641e5c633"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp2.png",
+      "bytes": 2146,
+      "sha256": "cde2c801d39c83b1301c00a4a0bc31abdc8f8db22a7a514654364f4d1a98fb1c"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp3.png",
+      "bytes": 4125,
+      "sha256": "5e5e9cd1a28bc60e85148875bb07033289ea23cb8cb1752237c864d17825b61a"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp4.png",
+      "bytes": 3457,
+      "sha256": "6237c6b67d4ac49adb49ed8c9a653281e7a2be91371fa5407e88ddeb8ec48b7c"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp5.png",
+      "bytes": 2189,
+      "sha256": "90ccb1265b8d36f8f67e71114881b80d830ed306ef6e98d62417715ab30f007e"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp6.png",
+      "bytes": 2776,
+      "sha256": "562727c56a54e9665e711192d716675afe19ae9d1c5c29cd03223bf19a4f50b6"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp7.png",
+      "bytes": 2948,
+      "sha256": "f70a91c05713fd948e6579f168f1d551fa72f5385df1d6e1795b961ea3938429"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/inspection_wp8.png",
+      "bytes": 2135,
+      "sha256": "b7841a5565647ab8d2d6fe17ce028e2dd20092cb961181e2b33ff2799f6f25f1"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/launch.log",
+      "bytes": 6928,
+      "sha256": "4b19ca862b77d2802818ffc08a55e7799ec90ff5bd1a66b63c76f1f61d8a743e"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/metrics.json",
+      "bytes": 1734,
+      "sha256": "03541176cd9b4e13bc6a40d4ad634190e033bb056ff66cafbd2ce963efdead8f"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/mission_result.json",
+      "bytes": 244,
+      "sha256": "f6007a60a8372a03dc3c636e818d18630b0ece282b63538485a938a6caec4433"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/obstacles_seen.csv",
+      "bytes": 1507,
+      "sha256": "987e6508a81d65315165eedff8e44c36cc0b96187fb60d1d6577abf87088e498"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/overhead_end.png",
+      "bytes": 13401,
+      "sha256": "1a7141a4559d8f82fd0ad9d0ef8dbd5b1fe489803352f7d60c2ed96414b763df"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/overhead_start.png",
+      "bytes": 13339,
+      "sha256": "cdcbfd2a45c42dd0da246b6751d23c02851effa55314ed76f84ef0bc14335be7"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/plans.csv",
+      "bytes": 1240,
+      "sha256": "d921165dc3c39455b2f68e69f7048e830890feb13ff84a4dd2d7dd01148eb6ba"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_2/timeseries.csv",
+      "bytes": 259022,
+      "sha256": "2e89d879b7a3317e8dc17b2e51927e5377d714996de8e72801002373b3b67946"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp1.png",
+      "bytes": 3961,
+      "sha256": "111eea8c22ac1ef3b288e6375eff7b102cae41886952bb35598d30ec7d59c79f"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp2.png",
+      "bytes": 2189,
+      "sha256": "4676a9fa41ef98904ea73124c91cbb3a47a9b7266b42f7facf904d8e8e74c203"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp3.png",
+      "bytes": 4100,
+      "sha256": "18b9fa358829a7d830ecd728040d986d645eebb0284e54d6330f456d15ecb94f"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp4.png",
+      "bytes": 3461,
+      "sha256": "b547c7efbed627092fecf0c3ebf3437b2523b2c6a8baa33f00e599ffd767c0cf"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp5.png",
+      "bytes": 2189,
+      "sha256": "c3bd8954b912354739a50d07dbc6f0d36bf20edb7bf20798a848f7a09720044b"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp6.png",
+      "bytes": 2781,
+      "sha256": "f09547ae0dee75bc23421265318b2c66bd06e63af72400997b41e91d403cac46"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp7.png",
+      "bytes": 2927,
+      "sha256": "2a59cf7adbfa6604fd92f7b4aa4424437fe02b4ca9189b43a372feb27d5cbec7"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/inspection_wp8.png",
+      "bytes": 2152,
+      "sha256": "d79d40afd3c7e9a4f29e3d6b9009503aaa2559f4803d263f8dad51cd874d818c"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/launch.log",
+      "bytes": 7036,
+      "sha256": "83da901f8a7919bfa53591ffe90d65d26f7851271f0773803eeaed272e505be7"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/metrics.json",
+      "bytes": 1736,
+      "sha256": "d55d1fc91e97221029d16f6ab94c86b998c8f7f626388cf719b85b783a87c0c3"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/mission_result.json",
+      "bytes": 244,
+      "sha256": "fa28fcf44a9b25275ca24f4475da2dc0f0edcdfd4ea7c4d61c3ef0664e25b235"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/obstacles_seen.csv",
+      "bytes": 1558,
+      "sha256": "fcf211f2913f790d6391ca1544194c86b7e5ce43b051aa0e3757440682458556"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/overhead_end.png",
+      "bytes": 13455,
+      "sha256": "fb09a9ab4f9b11214a027cc6d4503dd791aa93977e79b14b0e2201958b7d241d"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/overhead_start.png",
+      "bytes": 13362,
+      "sha256": "f3d27a0e6d50e691e0d3685bb6ed7b4f996b2426e9ab0fe084da258f48bd15f7"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/plans.csv",
+      "bytes": 1269,
+      "sha256": "f07c98f6ba3c7a6164977c609bf322d5abf47db56743851937d6c60df9448964"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S2_blocked_aisle/seed_3/timeseries.csv",
+      "bytes": 261194,
+      "sha256": "3bd0a4d3c3e22e09b015f3a01947182c49c512720ca40b9f9639f5b1ef43cbe2"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp1.png",
+      "bytes": 4100,
+      "sha256": "e7a179607b81e82747b0f5b2b0acc815dcad8ce149a55b103d13bb170773c9e2"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp2.png",
+      "bytes": 3201,
+      "sha256": "ba6ae00dc17af8ee9bb86ef816a56d42f4a0699611ce1eb9a535827c25f65103"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp3.png",
+      "bytes": 4173,
+      "sha256": "3b37eac6ad06974b2858b790a3ca53c6cd008382960dd6fe0b14d2409ee05d4f"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp4.png",
+      "bytes": 3420,
+      "sha256": "cd5c8e7e4a18624eed49b2f4549b5899cd29cb0cc0b61bd3df22a373c78acffb"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp6.png",
+      "bytes": 2761,
+      "sha256": "45d7bd9414327c20cb9f9fcce2de2fbe961229c92b50cdae1ee7711281839304"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp7.png",
+      "bytes": 2976,
+      "sha256": "6c7300f29862f31cac2134502899c469cff412a8d49668cc5e7f8cc41c6aa9fb"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/inspection_wp8.png",
+      "bytes": 2193,
+      "sha256": "c8e1bc22782869c8078f706b7bc1b2f8b585e70d24dd21613f4bdb7902206ec5"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/launch.log",
+      "bytes": 7097,
+      "sha256": "0848e8b7011c7c624afecb4cbe085140a4d65983700a83672a093ee4d7755419"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/metrics.json",
+      "bytes": 1656,
+      "sha256": "7ed19cdda3d1d56bf2f5b5a19de6ccc79c04a14fd13c2f1743c6472919c5e0cd"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/mission_result.json",
+      "bytes": 249,
+      "sha256": "af6c246b45aa5cebf4eaf64628499a2a639bef439adf08e01e045c7c9c5a9854"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/obstacles_seen.csv",
+      "bytes": 1367,
+      "sha256": "8644dd48b60c87356a704ee3e5086a4c3f27a27f4f25246254f282a35d9cbbf8"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/overhead_end.png",
+      "bytes": 13074,
+      "sha256": "d38eef3e55337e60202b804d5cc0e857f618abb7ed25aeba796a9143c4c290fe"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/overhead_start.png",
+      "bytes": 12821,
+      "sha256": "c0ab99f6a2e1e9b685af526178e40d509d5cd03b460cc35eb2649857db2be32a"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/plans.csv",
+      "bytes": 1283,
+      "sha256": "85fcca24c2a69bbd323bd73f6164725073ed3f4902ed10d73bece3cf7b38bc5d"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_1/timeseries.csv",
+      "bytes": 190823,
+      "sha256": "54ea70046d1a6bcf80a7672d9d9c44df4a31ee03aba5a151d8fe2836bef4a70d"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp1.png",
+      "bytes": 4049,
+      "sha256": "fe1399af64a4d882584b1530d27b49446e943933856113b90303dd12623962a0"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp2.png",
+      "bytes": 3251,
+      "sha256": "cdb8d96ca2954b923984e3d0cf707bfe9db634b5477086b3a823b5cc3d814a0c"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp3.png",
+      "bytes": 4145,
+      "sha256": "75189001a9fa3ebb582eb4b721f67c9bbb31b134104719ab53d36d68ad84ded0"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp4.png",
+      "bytes": 3448,
+      "sha256": "7bfa55e168347e1b6133f919f38a81207208faa19100128335e35f6a96bac258"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp6.png",
+      "bytes": 2790,
+      "sha256": "dd80e87fa3ae72a72d12a642380775a66e1392638aa7e98af40a930493a82817"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp7.png",
+      "bytes": 2935,
+      "sha256": "b5d5f18ee7d5b2ce1f56ab6ff6c8ab9685b7adb5fa1bc777642dea4332adc897"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/inspection_wp8.png",
+      "bytes": 2120,
+      "sha256": "ba39223d349412729b9870a25491c42f6eebae402882b6655e5b56c35152174b"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/launch.log",
+      "bytes": 7097,
+      "sha256": "1902be3d0db0a2e107534ebabeb63e321c6fe6fe8571cbec1dd62f5322fc05ff"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/metrics.json",
+      "bytes": 1654,
+      "sha256": "4116c903247e78ad6d71f815f2bfd1866042a5bbf141570eb3d37fcd5c0755e2"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/mission_result.json",
+      "bytes": 249,
+      "sha256": "bcdc92ab41738a8358d728799d4576ecdc8347cb9e8b079309615306299d3085"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/obstacles_seen.csv",
+      "bytes": 976,
+      "sha256": "a0d912c423661ae34e7f3ecbf71adfb406ba0d73d12e1dc93912c58289806554"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/overhead_end.png",
+      "bytes": 13076,
+      "sha256": "f6f9196675094c70d972efc666578f786076d6aab62645297646f440fa91a948"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/overhead_start.png",
+      "bytes": 12809,
+      "sha256": "98f119da0225ff07ffca9172dc97d3f9324984e548b73bee39abd299754f5ba7"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/plans.csv",
+      "bytes": 1298,
+      "sha256": "aa8b6bd604ef85d29dc0cfa6452b7b58e33decd7d5234ef0b8860263d5a3f094"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_2/timeseries.csv",
+      "bytes": 191679,
+      "sha256": "5caf41f7f7254d28894e1c34ca9f169b70cdc269e23b313ae0434f199d13a49b"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp1.png",
+      "bytes": 3961,
+      "sha256": "756a8be2e916b5c6ecb7a9ea59805586ac93933a2d2fcfe479fe35753a22b43c"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp2.png",
+      "bytes": 3163,
+      "sha256": "67763249074a746bcff02c3530ca5bdba5987dd548e541824122ceac6c617c87"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp3.png",
+      "bytes": 4160,
+      "sha256": "2e89d0468abc21fc6524a4378beb69615846d197d0f94e1a8a1958dbada113bd"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp4.png",
+      "bytes": 3474,
+      "sha256": "7113e2fe828a5be41f83a1e3df2ff9df46f852bd8fc72e64cc026a8f2c2e3484"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp6.png",
+      "bytes": 2735,
+      "sha256": "5ebea396710dcf0987437c22fd84674dd0472003be8a132575c3e6da494cd03d"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp7.png",
+      "bytes": 2961,
+      "sha256": "8283f57a2c95f2f264087212368f6865c62754749dbb0dd9a5b418e98b3ddff8"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/inspection_wp8.png",
+      "bytes": 2145,
+      "sha256": "c7605fcad4b3f9321bc47fc8ae5af5e97cefcdd82aa7b260a663a7834f05ad26"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/launch.log",
+      "bytes": 7097,
+      "sha256": "9e1a72c899db38de1f5e1b1728fae9d9bdfb9bc407369e6fd850f97c99f90955"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/metrics.json",
+      "bytes": 1653,
+      "sha256": "20f28bb635cc11acf0974399c51162f9b204ec2dc1aee03c8888068cf44eb034"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/mission_result.json",
+      "bytes": 249,
+      "sha256": "8a614ab499441776e39bef1130a8bf41495a49bbdfd95c91a3b9393a7edcad87"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/obstacles_seen.csv",
+      "bytes": 1053,
+      "sha256": "a6554eafb44f1d2519bc25c6d71d058fc95d828e9de9346c722e818ff3a24d78"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/overhead_end.png",
+      "bytes": 13072,
+      "sha256": "c4115335b986f57922c89beb3a7adc31f0b4fb3dcceb688e7febb66ef61cb804"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/overhead_start.png",
+      "bytes": 12820,
+      "sha256": "f1463c3f0b96eb8c290f8e9cb464339dcd43843dacd35f03e625199cb4edb950"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/plans.csv",
+      "bytes": 1297,
+      "sha256": "dfb99b15d26e4a06cab7138cd7edcd46066431b854471219d9f9cacfa04d22cb"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S3_closed_bay/seed_3/timeseries.csv",
+      "bytes": 191382,
+      "sha256": "411e91f7203b587d1e6c76a029e523277575683f08fe77c7958f8ba94c1699c8"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp1.png",
+      "bytes": 4113,
+      "sha256": "19472080c42a9035378585abfc1dbbbf01ad39af51713280c0c924267cbcd378"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp2.png",
+      "bytes": 3185,
+      "sha256": "411d9de35e9cdca1c499341089c6f73260b2d64c8de6c70ed348cf87689257b2"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp3.png",
+      "bytes": 4195,
+      "sha256": "3913cb60cfb4b2d49f9f7f3d55c9510b240cebf52ebe23548b178d943555e573"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp4.png",
+      "bytes": 3471,
+      "sha256": "f23209abbaedd5c5f0365d44fdd28a74de9a48031231d73b36b91a52039151e7"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp5.png",
+      "bytes": 2226,
+      "sha256": "697d8ec9e6ea5a7c369151d2ef35b975c4f9f2c7ac87654edde641e11aba8b2e"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp6.png",
+      "bytes": 2761,
+      "sha256": "6daede2e50027325c0e45cca4bf87e63ff3b9cf0ed62dcde5911a3a3e5bf9b2a"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp7.png",
+      "bytes": 2912,
+      "sha256": "695798ce74ee0fbd9aa51261470914321f3418128068c79066d0fecb32c0f70e"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/inspection_wp8.png",
+      "bytes": 2158,
+      "sha256": "9faa00b235345d099c5322a867744e941509b5e0b9111b235f87b346235f0bed"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/launch.log",
+      "bytes": 6929,
+      "sha256": "a28ed433da93098e484bb60d1099e02ac7c315eb92d5fb55f5e1392affb79f20"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/metrics.json",
+      "bytes": 1596,
+      "sha256": "9824312cfc7c43d132a326a033cd14b50248ede600f77db9aadfc25efcff0728"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/mission_result.json",
+      "bytes": 244,
+      "sha256": "171868b7afa18dc164e92c65e3bc29b68669d208c62c30cf2eef42ff4703b504"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/obstacles_seen.csv",
+      "bytes": 117,
+      "sha256": "1b2f77c53d7d80e9b412a1814ddcb9d4dd61a776ca31701f30052cf9a06b790a"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/overhead_end.png",
+      "bytes": 12945,
+      "sha256": "687aba4f3198c94b27d77439f9209d0fb4e8c3d713019d29bb8e2a9077704b03"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/plans.csv",
+      "bytes": 939,
+      "sha256": "c8a713312058c5a4ea992f75ba04ec3c66ad29635b5239891a656f728068b57f"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_1/timeseries.csv",
+      "bytes": 219165,
+      "sha256": "1e3529ccf3dea0048557c9e5693e47bfeaa7b598c426316a361aef83a6f8ae74"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp1.png",
+      "bytes": 4030,
+      "sha256": "b217f78189718d7f01faab4325236409073d2c18a2e5d057cebc7d744bcf4d17"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp2.png",
+      "bytes": 3187,
+      "sha256": "08dc0637ee42319e82ddd008b995a39ed5337d65a15c64df200c979c4992bc90"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp3.png",
+      "bytes": 4173,
+      "sha256": "c2228d2312ba5bcbc265178c857aec1f290ac3b56dfa7e1edc64004c6a3bde0f"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp4.png",
+      "bytes": 3464,
+      "sha256": "480d028015ffa65033b7d5d404a7fce0599b1094c78ac1feee43e3d7352f2bd3"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp5.png",
+      "bytes": 2214,
+      "sha256": "df171603d4f45400bda8edf025189ab5dc8e67c7b1ea5c8231c31beca823c6f9"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp6.png",
+      "bytes": 2776,
+      "sha256": "92d98020383d83b26d64cfc627f48715b7414a7062c93730c990451bd8964e85"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp7.png",
+      "bytes": 2994,
+      "sha256": "ba73176ede7e2114e830f7ba6b52b4469d45492c7db086ef12bf9790a7eeb195"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/inspection_wp8.png",
+      "bytes": 2144,
+      "sha256": "211287ea661dddf368136c64dafeb2c9c657e3d3c6139c74ca231b90d4eec34a"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/launch.log",
+      "bytes": 6929,
+      "sha256": "1097bcf27026695cb1a206dde42b96d54e5a67af8de64c9421662fc50d361f27"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/metrics.json",
+      "bytes": 1597,
+      "sha256": "8424c1f5eca5d036cede199b169ec57aac98e63c58f535b7a908f9c9e9b5df58"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/mission_result.json",
+      "bytes": 244,
+      "sha256": "f08a043c43d6b178d6d83042e88f6edc9203e15708cc911c22082752a6908e1f"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/obstacles_seen.csv",
+      "bytes": 80,
+      "sha256": "c0bc64344380d639a1087044c9dab19437a93798e3c5613d9c70e4df22f0e5c1"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/overhead_end.png",
+      "bytes": 12945,
+      "sha256": "2a67de6c4e77289a64d161c1a58bdf51e61bfae309032b9d56cca6e3020f2f56"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/plans.csv",
+      "bytes": 939,
+      "sha256": "1c5979199369194003105649def0f7f4b9e516a503a3b3e84939cec0fd709a09"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_2/timeseries.csv",
+      "bytes": 219754,
+      "sha256": "a71de733e8365f7d652ed51ac417fc81dd50027c4bb85cc0220f7105f3c33789"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp1.png",
+      "bytes": 4011,
+      "sha256": "0134f216b793e366d8acc748f81ea8eb2ce0dfbc9a8ceddf6ea5718740a7d842"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp2.png",
+      "bytes": 3163,
+      "sha256": "fbf578bbb45b4edb5814c140aae7fb57e7227efaa56f71d596068b81b8f64fe9"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp3.png",
+      "bytes": 4153,
+      "sha256": "fc008cdcfefd08836848ca2e63b5227d7038b501441b2304322a3419a3c624db"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp4.png",
+      "bytes": 3460,
+      "sha256": "4833ed1534bb5df8cea3549160d3e667ee535e5a8061cc49f895f17c30fd2817"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp5.png",
+      "bytes": 2242,
+      "sha256": "1bee056e27b63c4e0f544017dab2d7f0da3c3c0bfa0a000ab58a43bf2faf4acf"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp6.png",
+      "bytes": 2769,
+      "sha256": "2b8ff2e7ebb1df089596915a5eab23752f21b454a498c3acc7c3703aec32f285"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp7.png",
+      "bytes": 2972,
+      "sha256": "87d597c85ab95cb37d55e39c12cc8378246d062df068273c58e69faae526e9cb"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/inspection_wp8.png",
+      "bytes": 2148,
+      "sha256": "ed25fb328497f280ead2103734ece15a911ab244447af98781c9f5479757a7db"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/launch.log",
+      "bytes": 6929,
+      "sha256": "c3a9bda25055ae352b135b9bf5e70d896c30539201207d63066d1da502f287be"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/metrics.json",
+      "bytes": 1600,
+      "sha256": "711756643f28f7e6b28295a81089d6187005a6e342234a92dbddeb1de13d39bc"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/mission_result.json",
+      "bytes": 244,
+      "sha256": "eb972118815bc5bc2ac089ff7fbbce9e45ba60c2317e983e193c8ecdfe453a5e"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/obstacles_seen.csv",
+      "bytes": 131,
+      "sha256": "0dd7ca3cb459702f014359f6ac7e221c9f7d8dcb81debe7b56ab99746d3c6c26"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/overhead_end.png",
+      "bytes": 12940,
+      "sha256": "24b169720644db56ea438c2be35bc188c501be2a2222e39b0d8b7924c377ed6d"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/plans.csv",
+      "bytes": 939,
+      "sha256": "5050245e3fdc32fb4bf5c4a352a36c5551102f115c1855900bac20a30b55b0fd"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S4_odom_fault_mcl/seed_3/timeseries.csv",
+      "bytes": 219794,
+      "sha256": "0a665a4f151a47ce934d4a044d2b67dc1db11a45d437ebd8f6f68283dfad93e5"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/inspection_wp1.png",
+      "bytes": 3574,
+      "sha256": "b8251f3652971bf2202fa2ace3c60e2f52c047ae388211c7aa5467be8ef6f83b"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/inspection_wp2.png",
+      "bytes": 2690,
+      "sha256": "1b06e22f1ae76d6bf2db52ad8531fd2b7043adc45f812a9fbdca8b8a298983a3"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/inspection_wp4.png",
+      "bytes": 3492,
+      "sha256": "6f53a6394cf47d5644600d5bdc11bdf99e820f9c741c84627e1f82a20deefe2f"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/launch.log",
+      "bytes": 26215,
+      "sha256": "8c7c438299e888043719a382f23a93a3d3ad6b879db20ef6a618b2c1503c7a13"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/metrics.json",
+      "bytes": 1210,
+      "sha256": "72bb091e3d4fa0910f991bd0e9d38931ec377e2b9de4a6e22b71e3b098b60705"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/mission_result.json",
+      "bytes": 292,
+      "sha256": "b18fbb337739917a0a05608e19ad6c10e9b011ae50590af74fc365c743a65db2"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/obstacles_seen.csv",
+      "bytes": 2019,
+      "sha256": "f14dc39e45d95af71d3f65de7ed4e18ad1c34b9f71dde6e0a3b0c4d131b50fda"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/overhead_end.png",
+      "bytes": 12673,
+      "sha256": "9f4ccf46e50f56b5a70e6afb5db5970209b9dadba4789932970b92d22bd6822e"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/plans.csv",
+      "bytes": 27677,
+      "sha256": "1b5dff77b8abad51dc9aa89af501b3df9e6ee374614c6d6ca3ab889d94d8628d"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_1/timeseries.csv",
+      "bytes": 464486,
+      "sha256": "85ce3370f23c5700e52cb9f693b93a2028f15916cad601416e640ad6413f3c76"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/inspection_wp1.png",
+      "bytes": 3526,
+      "sha256": "2704d04fae2054fc62e4d26610f04047fa312f2e5bc991d6a2896c9e16dbfe1b"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/inspection_wp2.png",
+      "bytes": 2695,
+      "sha256": "76924a5a78025b0557f0a4d5e78e3052fb03b505cb0bfa83a63e7ee6132a4eec"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/inspection_wp3.png",
+      "bytes": 1872,
+      "sha256": "2b09fb7b4bbae78256f33993b03a946dadfec4a147d8894cb93f434575929510"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/inspection_wp4.png",
+      "bytes": 3375,
+      "sha256": "10f05069c168fbcdddb25c81d2cfd20769ae51f223ecfd5b3d0382f7b3c378c5"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/launch.log",
+      "bytes": 31477,
+      "sha256": "cba07fb40811c9cd1015a45579a6cb57b89341b1bb30a2023ea9196a3e6e76c0"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/metrics.json",
+      "bytes": 1195,
+      "sha256": "0df94dd830eff81d21876ff34cee4be07e9e9cd64b8f5f8cc99d5b93a013eec4"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/mission_result.json",
+      "bytes": 282,
+      "sha256": "9e2ee12d48a4c55450036441db92f9e6eed39ee86829adf3f4e682a60738eb46"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/obstacles_seen.csv",
+      "bytes": 3510,
+      "sha256": "b09a3286b5d7ad5a2c778a005379e65a408246af2b4e598239a4619a5050719c"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/overhead_end.png",
+      "bytes": 12854,
+      "sha256": "8cd5317dead8bf4b267736d676d0daeef0f744e4addcd8c40a252a73420c0441"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/overhead_start.png",
+      "bytes": 12717,
+      "sha256": "12c42df69371aaaa3ce3768a1a6d7beea5b6759d7f360c98f9dcf11023691b73"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/plans.csv",
+      "bytes": 38445,
+      "sha256": "38e3ed86fcba6e040af97bfcdcf8b32308d3c5acc6b0480b79a602641a22f55e"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_2/timeseries.csv",
+      "bytes": 643927,
+      "sha256": "30263f8a1a5d9f4389c29f2da2e185bb1c401eec34f4b704b6526cce3023789b"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/inspection_wp1.png",
+      "bytes": 3563,
+      "sha256": "46ddfd75bb699d84a3a970741d8115718694686be97c6fe3cf18554abad095c0"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/inspection_wp2.png",
+      "bytes": 2758,
+      "sha256": "227d5c3b5e265a4b3056323287887eecd91220f06f8890ebe281101fdad3901e"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/inspection_wp3.png",
+      "bytes": 1923,
+      "sha256": "f9a07dca1ae4f83efa37403054fc31fc41ebcbaf976e4fe85d9262c112d513ed"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/inspection_wp4.png",
+      "bytes": 3502,
+      "sha256": "92166c4e9bed8fb068e6ccc548ec5a2dc33a62c0b74d35719fb7266fd10288b8"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/launch.log",
+      "bytes": 14521,
+      "sha256": "e0e7309ab4e7db77c84994edafc8ec194daf9fd8235b853c5366a0fa34501029"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/metrics.json",
+      "bytes": 1190,
+      "sha256": "c77017ac6e5fff8b48229c93eb3c1d90b39898b36a95af469dc0dae7dd3a7f06"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/mission_result.json",
+      "bytes": 279,
+      "sha256": "e5f95c2c75d8280016a0799fe0286264e2438d0911d8acf70d10315dd6e8bf43"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/obstacles_seen.csv",
+      "bytes": 2020,
+      "sha256": "96a4c285d549c6bfc8f75d250ecb11206ca0cf2cbd1d5628a8a61c9243d768ee"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/overhead_end.png",
+      "bytes": 12811,
+      "sha256": "3033eb400a4e4ec971d0c1ee938dc0edf0fdf0aaeefe37c5c2c615c8567c45af"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/overhead_start.png",
+      "bytes": 12916,
+      "sha256": "09e73d2b9527a59955e4c24587f12a84f2f012fce9b13144b4bff5485d3bd302"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/plans.csv",
+      "bytes": 11413,
+      "sha256": "5e8c1bc85ed90c219d6c8faf9e5f8cf6396b431a18cdb8aa484561694a5aba4f"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S5_odom_fault_dead_reckoning/seed_3/timeseries.csv",
+      "bytes": 253928,
+      "sha256": "c227c448e16e8b78143fbe84c35d198897165757eb8ce8bbce991633fc9cc782"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/launch.log",
+      "bytes": 4805,
+      "sha256": "e66d4abb6070ffe3d3ce495f5872733cd96ff763d10a9154f95e8744c0349046"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/metrics.json",
+      "bytes": 759,
+      "sha256": "882896a8ea7cd07a69d6cab9f71af0554420c382a9371a2e3d689ae69f91d86c"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/mission_result.json",
+      "bytes": 324,
+      "sha256": "fcb35af772ff3d37e53f378f036ca64e0501618ec1abd7e917548524aa04638c"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/overhead_end.png",
+      "bytes": 13014,
+      "sha256": "2a00ff5f5cad740ef5221a465f9c86d26e461295608bea59d7b74f6752f0db48"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/overhead_start.png",
+      "bytes": 12715,
+      "sha256": "145c47ced088f35a51f2af1d0cc36a91cd6f5e8ebc47addc351548839e025635"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/plans.csv",
+      "bytes": 13,
+      "sha256": "303a59fdcbf863d15da37ba7e2cff30db1bc318767202aa36ea26d0144c8f094"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_1/timeseries.csv",
+      "bytes": 82233,
+      "sha256": "d7e24497d8990e342b6b217575faa7df27e447c311d96081eea88a3bf1443823"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/launch.log",
+      "bytes": 4805,
+      "sha256": "7c35fc927887a32180de142c176895258ea37a7ef5d868d3b72dcd47a70832dd"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/metrics.json",
+      "bytes": 761,
+      "sha256": "ff71cf2e8be9c911e3910baab495189c3cfd23d5d3bbd48124d7e22eac18318f"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/mission_result.json",
+      "bytes": 324,
+      "sha256": "b0fbb7ea5ed365af9d952f1b197bbfe43c83d8130b8b015744a68c94c0e97d67"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/overhead_end.png",
+      "bytes": 12985,
+      "sha256": "1f962c956483af344e64862ae43f3e4a01a31ddfc8d363fe7e00e1b3c8416579"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/overhead_start.png",
+      "bytes": 12734,
+      "sha256": "1d8de73312216d73b307a5af092552d1f2ece197fa79664f6b7cb3f90411a593"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/plans.csv",
+      "bytes": 13,
+      "sha256": "303a59fdcbf863d15da37ba7e2cff30db1bc318767202aa36ea26d0144c8f094"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_2/timeseries.csv",
+      "bytes": 81760,
+      "sha256": "f6be3f989cbfc14d7f9829fa7d3c10330e6584e69c56ced23b0208ec7b3917aa"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/launch.log",
+      "bytes": 4805,
+      "sha256": "f0cb267c71d3d8e8e269096ce63d37e0acf662f17fef2f46446bd3cd4d0dc4bd"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/metrics.json",
+      "bytes": 759,
+      "sha256": "297ff216aa29a39a0b5093beee17657d23ce9ea5608c5416666fea82c39bc5ef"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/mission_result.json",
+      "bytes": 324,
+      "sha256": "fcb35af772ff3d37e53f378f036ca64e0501618ec1abd7e917548524aa04638c"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/overhead_end.png",
+      "bytes": 12942,
+      "sha256": "bb5f9f12b7313f9606064b23770be9c24220fb0d5f5aa9cb97edb0c9c1d119d8"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/overhead_start.png",
+      "bytes": 12712,
+      "sha256": "3ee25bd0a442614491c3f62a094c497e1354f582bf1053124e13e1bcdd8fb2b1"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/plans.csv",
+      "bytes": 13,
+      "sha256": "303a59fdcbf863d15da37ba7e2cff30db1bc318767202aa36ea26d0144c8f094"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/start_attempts.txt",
+      "bytes": 23,
+      "sha256": "0317725163cd8fbfdfba648470e49fe845c2d1924df2d1e0823f9005d4c2f189"
+    },
+    {
+      "path": "results/runs/S6_teleop_baseline/seed_3/timeseries.csv",
+      "bytes": 80513,
+      "sha256": "292b0e36ce5c907c2fd40e132aa94fb56bf9084e60afce0cf7775ace9c489a23"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 48763,
+      "sha256": "3f4b8057e5d4b4a11acd686f813b89b35824aa68b37b886f109e2c09ca3f4de6"
+    },
+    {
+      "path": "results/summary.md",
+      "bytes": 10012,
+      "sha256": "dc9e90a487870efa4367ab46eac45dd634508b7c84f5ab1fa79b8b5d718871be"
+    },
+    {
+      "path": "docs/figures/localisation_error.png",
+      "bytes": 131618,
+      "sha256": "2375f1755deaaf8ca9c3aa43176605c1013291a8aece2cc56a3bbdd5a2bc7ceb"
+    },
+    {
+      "path": "docs/figures/teleop_baseline.png",
+      "bytes": 116983,
+      "sha256": "957f75d6e0142b9faec0726c8d3eede51485b1c9205657b71df09c5e66c860d9"
+    },
+    {
+      "path": "docs/figures/trajectories.png",
+      "bytes": 351948,
+      "sha256": "23c6a0796037dda314fc6b4a03f4f3b4620bf25926417c89450a64f39c9a3d43"
+    }
+  ]
+}

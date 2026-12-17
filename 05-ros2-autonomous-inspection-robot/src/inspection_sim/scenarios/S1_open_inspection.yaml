@@ -1,0 +1,10 @@
+name: S1_open_inspection
+description: "Eight-waypoint inspection loop in the mapped warehouse (no unmapped obstacles, no injected faults)."
+world: open
+start: [1.5, 1.2, 0.0]
+controller: navigation
+waypoints: [[5.5, 1.0], [5.5, 5.0], [8.5, 8.9], [8.5, 5.0], [12.6, 1.6], [12.4, 6.5], [2.5, 9.0], [1.5, 1.2]]
+waypoint_timeout_s: 120.0
+mission_timeout_s: 1200.0
+localizer: {mode: mcl, odom_scale_error: 0.0, gyro_bias: 0.0}
+expected: "all waypoints reached, no collision"

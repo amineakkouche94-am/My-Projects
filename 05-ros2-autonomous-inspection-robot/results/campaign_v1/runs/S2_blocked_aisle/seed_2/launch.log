@@ -1,0 +1,66 @@
+[INFO] [launch]: All log files can be found below /tmp/roslog/2026-12-12-13-21-46-079246-50918859dc2d-32
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [38]
+[INFO] [robot_state_publisher-2]: process started with pid [39]
+[INFO] [parameter_bridge-3]: process started with pid [40]
+[INFO] [localizer-4]: process started with pid [41]
+[INFO] [metrics-5]: process started with pid [42]
+[INFO] [navigator-6]: process started with pid [43]
+[robot_state_publisher-2] [INFO] [1797081706.339343899] [robot_state_publisher]: Robot initialized
+[localizer-4] [INFO] [1797081707.068490447] [localizer]: localizer mode=mcl heading=imu scale_error=0.0 gyro_bias=0.0
+[parameter_bridge-3] [INFO] [1797081707.390461369] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.392798609] [gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.395468368] [gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.396265409] [gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.398123597] [gz_bridge]: Creating GZ->ROS Bridge: [ground_truth (gz.msgs.Odometry) -> ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.398962129] [gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.399642674] [gz_bridge]: Creating GZ->ROS Bridge: [camera/image (gz.msgs.Image) -> camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.400250245] [gz_bridge]: Creating GZ->ROS Bridge: [overhead/image (gz.msgs.Image) -> overhead/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797081707.400623421] [gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [create-7]: process started with pid [152]
+[create-7] [INFO] [1797081709.355843345] [spawn]: Waiting messages on topic [robot_description].
+[create-7] [INFO] [1797081709.740817592] [spawn]: Entity creation successful.
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="front_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="inspection_bot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-7]: process has finished cleanly [pid 152]
+[INFO] [mission-8]: process started with pid [181]
+[mission-8] [INFO] [1797081716.413926495] [mission]: sending mission with 8 waypoints
+[navigator-6] [INFO] [1797081716.602275771] [navigator]: waypoint 1 (5.5, 1.0): path 4.01 m
+[parameter_bridge-3] [INFO] [1797081716.604541973] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[navigator-6] [INFO] [1797081730.085637245] [navigator]: waypoint 1 reached; inspection image inspection_wp1.png
+[navigator-6] [INFO] [1797081730.559844791] [navigator]: waypoint 2 (5.5, 5.0): path 14.31 m
+[navigator-6] [INFO] [1797081780.000183144] [navigator]: waypoint 2 reached; inspection image inspection_wp2.png
+[navigator-6] [INFO] [1797081780.177930711] [navigator]: waypoint 3 (8.5, 8.9): path 5.77 m
+[navigator-6] [INFO] [1797081804.331504866] [navigator]: waypoint 3 reached; inspection image inspection_wp3.png
+[navigator-6] [INFO] [1797081804.407100138] [navigator]: waypoint 4 (8.5, 5.0): path 3.90 m
+[navigator-6] [INFO] [1797081819.425445570] [navigator]: waypoint 4 reached; inspection image inspection_wp4.png
+[navigator-6] [INFO] [1797081819.535538793] [navigator]: waypoint 5 (12.6, 1.6): path 7.04 m
+[navigator-6] [INFO] [1797081843.858072829] [navigator]: waypoint 5 reached; inspection image inspection_wp5.png
+[navigator-6] [INFO] [1797081843.993591185] [navigator]: waypoint 6 (12.4, 6.5): path 6.01 m
+[navigator-6] [INFO] [1797081844.120122653] [navigator]: replan 1: new obstacles, path 6.01 m
+[navigator-6] [INFO] [1797081850.576607120] [navigator]: replan 2: new obstacles, path 4.93 m
+[navigator-6] [INFO] [1797081853.297464972] [navigator]: replan 3: new obstacles, path 4.18 m
+[navigator-6] [INFO] [1797081868.730106927] [navigator]: waypoint 6 reached; inspection image inspection_wp6.png
+[navigator-6] [INFO] [1797081868.790199765] [navigator]: waypoint 7 (2.5, 9.0): path 10.89 m
+[navigator-6] [INFO] [1797081905.608318692] [navigator]: waypoint 7 reached; inspection image inspection_wp7.png
+[navigator-6] [INFO] [1797081905.668349448] [navigator]: waypoint 8 (1.5, 1.2): path 7.89 m
+[navigator-6] [INFO] [1797081932.878571973] [navigator]: waypoint 8 reached; inspection image inspection_wp8.png
+[navigator-6] [INFO] [1797081932.880519932] [navigator]: mission done: 0 obstacle-layer recoveries
+[mission-8] [INFO] [1797081932.933437763] [mission]: mission result: {'success': True, 'reached': 8, 'waypoints': 8, 'unreachable_waypoints': [], 'duration_s': 215.71, 'path_length_m': 58.434, 'replans': 3, 'emergency_stops': 0, 'message': 'all waypoints reached', 'feedback_messages': 3469}
+[INFO] [mission-8]: process has finished cleanly [pid 181]
+[INFO] [navigator-6]: sending signal 'SIGINT' to process[navigator-6]
+[INFO] [metrics-5]: sending signal 'SIGINT' to process[metrics-5]
+[INFO] [localizer-4]: sending signal 'SIGINT' to process[localizer-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[parameter_bridge-3] [INFO] [1797081933.114750847] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1797081933.115768804] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 40]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 39]
+[INFO] [gz_sim-1]: process has finished cleanly [pid 38]
+[INFO] [localizer-4]: process has finished cleanly [pid 41]
+[INFO] [navigator-6]: process has finished cleanly [pid 43]
+[INFO] [metrics-5]: process has finished cleanly [pid 42]
+launch exit code 0

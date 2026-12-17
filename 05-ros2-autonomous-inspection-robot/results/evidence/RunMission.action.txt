@@ -1,0 +1,19 @@
+# Visit the waypoints in order (map frame). Unreachable waypoints are skipped and reported.
+geometry_msgs/Point[] waypoints
+	float64 x
+	float64 y
+	float64 z
+float32 waypoint_timeout_s
+---
+bool success                 # true only if every waypoint was reached
+uint32 reached
+uint32[] unreachable         # indices of waypoints that could not be planned to or timed out
+float32 duration_s           # simulation time
+float32 path_length_m        # from the localisation estimate
+uint32 replans
+uint32 emergency_stops
+string message
+---
+uint32 current_waypoint
+float32 distance_remaining_m
+uint32 replans
