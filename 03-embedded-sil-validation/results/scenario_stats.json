@@ -1,0 +1,13 @@
+{
+  "scenarios": 18,
+  "checks": 55,
+  "requirement_checks": 52,
+  "requirement_checks_passed": 48,
+  "characterisation_checks": 3,
+  "characterisation_checks_reproduced": 3,
+  "known_deviations": 4,
+  "unexpected_failures": [],
+  "known_deviations_not_reproduced": [],
+  "control_steps_simulated": 94500,
+  "simulated_time_s": 9450.0
+}

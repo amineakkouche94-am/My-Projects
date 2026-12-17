@@ -1,0 +1,6 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    200.0  inject  sensor:dropout
+    200.5  fault   STALE
+    200.5  state   RUN>FAULT

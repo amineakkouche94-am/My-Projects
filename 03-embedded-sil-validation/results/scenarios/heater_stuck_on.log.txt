@@ -1,0 +1,7 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    200.0  inject  actuator:stuck_on
+    266.0  state   RUN>WARN
+    335.5  fault   OVERTEMP
+    335.5  state   WARN>FAULT

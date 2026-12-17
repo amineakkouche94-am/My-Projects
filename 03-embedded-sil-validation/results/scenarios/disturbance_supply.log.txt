@@ -1,0 +1,4 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    300.0  inject  supply:10.8

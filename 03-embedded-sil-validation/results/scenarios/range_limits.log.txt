@@ -1,0 +1,12 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     SP REJ_RANGE
+      2.0  cmd     SP REJ_RANGE
+      3.0  cmd     SP OK
+      4.0  cmd     SP OK
+      5.0  cmd     RESET REJ_STATE
+      6.0  cmd     START OK
+      6.0  state   IDLE>RUN
+      7.0  cmd     START REJ_STATE
+      8.0  cmd     STOP OK
+      8.0  state   RUN>IDLE
+      9.0  cmd     STOP OK

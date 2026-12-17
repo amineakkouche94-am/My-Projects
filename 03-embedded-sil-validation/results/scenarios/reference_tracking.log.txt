@@ -1,0 +1,6 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    300.0  cmd     SP OK
+    550.0  cmd     SP OK
+    800.0  cmd     SP OK

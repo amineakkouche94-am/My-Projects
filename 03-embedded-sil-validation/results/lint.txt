@@ -1,0 +1,7 @@
+$ ruff check .
+All checks passed!
+ruff: exit 0
+$ cppcheck shim/sil_layout.c
+cppcheck: exit 0
+$ gcc -fsyntax-only (strict warnings) on vendored core + shim
+gcc: exit 0

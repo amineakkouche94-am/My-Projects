@@ -1,0 +1,304 @@
+{
+  "project": "embedded-sil-validation",
+  "generated_utc": "2026-12-17T17:51:21Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "node": "v22.23.5",
+    "pytest": "pytest 9.1.1"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/campaign.txt",
+      "bytes": 1594,
+      "sha256": "0e978d84698fb4010daff44b704247f936784b29bb749d6dd3afa267ebd4641a"
+    },
+    {
+      "path": "results/headline.json",
+      "bytes": 1061,
+      "sha256": "7526277a9341df02cb4041855b7ae1ba039bf1fb77befc371ad4cf73da2b9996"
+    },
+    {
+      "path": "results/lint.txt",
+      "bytes": 167,
+      "sha256": "c844449a6b384da2f04e577556685becf473a45ae1489bf5fde7c162ccf67869"
+    },
+    {
+      "path": "results/pytest.txt",
+      "bytes": 8025,
+      "sha256": "ef225ad2031a0bf60b1043733a2d796bcf8b1118ebb12f981981692c6dd902f3"
+    },
+    {
+      "path": "results/scenario_checks.csv",
+      "bytes": 4886,
+      "sha256": "f7e0f5af20beb41a08a0e0dc390334ea7d49d4ee74ea0ec3c5e85c14e1540c2d"
+    },
+    {
+      "path": "results/scenario_checks.md",
+      "bytes": 7218,
+      "sha256": "20b08532be1df1f66064dce8f6f6235bb861b882db4e58084efe3ea9b1aa9abb"
+    },
+    {
+      "path": "results/scenario_stats.json",
+      "bytes": 337,
+      "sha256": "d696b098cb0036d0739613fc86a7bebf56c7171673260027f5c7d4927a03e5e9"
+    },
+    {
+      "path": "results/scenario_summary.csv",
+      "bytes": 2040,
+      "sha256": "9da7b668070ad7b985a0ad5e720eabc9fb6408eb301db5bdc1440782480ba414"
+    },
+    {
+      "path": "results/scenarios/disturbance_ambient.csv.gz",
+      "bytes": 121521,
+      "sha256": "7453a63abcdfeac103c1196db771a5debb2636d2f36274aecd867c73d158a26b"
+    },
+    {
+      "path": "results/scenarios/disturbance_ambient.log.txt",
+      "bytes": 117,
+      "sha256": "41a4e0eae12a9290c9425a8063516a45874321a7a2ba4a01d62539fd08aa6eaa"
+    },
+    {
+      "path": "results/scenarios/disturbance_supply.csv.gz",
+      "bytes": 116142,
+      "sha256": "137cc6fbfe6696597c1562c8925f78bdaed3bd246d7e94113120c5024b8d4551"
+    },
+    {
+      "path": "results/scenarios/disturbance_supply.log.txt",
+      "bytes": 116,
+      "sha256": "63cee1a5f6e187c32f5992f3bf7f4ea5d45761fa7eca8dcc898c2d4005f7ba1a"
+    },
+    {
+      "path": "results/scenarios/heater_open.csv.gz",
+      "bytes": 3034,
+      "sha256": "467911306f064c68155ac4c7a454ddd63eb682345fbb39aa8bb727a0a04ba242"
+    },
+    {
+      "path": "results/scenarios/heater_open.log.txt",
+      "bytes": 178,
+      "sha256": "7df1aa13839d7150d890bffe67920becf4bcfa1f2984699f86a1551c2744cb43"
+    },
+    {
+      "path": "results/scenarios/heater_stuck_on.csv.gz",
+      "bytes": 128114,
+      "sha256": "90cdbf8c87afbd930bd3bfb8e68417e867ea55afc2ce44695d68f80a13ad6d1c"
+    },
+    {
+      "path": "results/scenarios/heater_stuck_on.log.txt",
+      "bytes": 208,
+      "sha256": "4f12e89dc5e279b174fb9c77bf95b94ed3ef75abae130f22c63f73565ca56d6f"
+    },
+    {
+      "path": "results/scenarios/insufficient_power.csv.gz",
+      "bytes": 166251,
+      "sha256": "6dee75d48afcb6b20a9b188f29c561368609524b2c57a3f5394dcafb7a90775f"
+    },
+    {
+      "path": "results/scenarios/insufficient_power.log.txt",
+      "bytes": 200,
+      "sha256": "5603d441f6876e16eef50ef19e4b63cb0b6a8d69883d4b98fa21b58880f2f589"
+    },
+    {
+      "path": "results/scenarios/noise_2mV.csv.gz",
+      "bytes": 401510,
+      "sha256": "13fd76c7b0f37e71bc07adcd4bd303a35b55fee1c4c2a8d3860755f2509e3f0a"
+    },
+    {
+      "path": "results/scenarios/noise_2mV.log.txt",
+      "bytes": 85,
+      "sha256": "ba3261885271b3a302948304a7322c2f5914d8b81b5b9c969967fa9bf0e36f4d"
+    },
+    {
+      "path": "results/scenarios/range_limits.csv.gz",
+      "bytes": 751,
+      "sha256": "7bd657c4de8efcdc0d0c070888faa28708f2afe785c738fc6da15ca80e72c094"
+    },
+    {
+      "path": "results/scenarios/range_limits.log.txt",
+      "bytes": 351,
+      "sha256": "03fb9abbf3034a5e5fd724e1f5ed652d9979187d1f74be422edd934fedeacc10"
+    },
+    {
+      "path": "results/scenarios/reference_tracking.csv.gz",
+      "bytes": 232539,
+      "sha256": "a7c4c680db2c502685af6a2a9a9878e27985fba9926398a4703701aa2552e908"
+    },
+    {
+      "path": "results/scenarios/reference_tracking.log.txt",
+      "bytes": 160,
+      "sha256": "ab078284cb6d169c6450446ee4e9ea4a00a8c5e4dfa10a24eb24ee15101e5a79"
+    },
+    {
+      "path": "results/scenarios/reset_recovery.csv.gz",
+      "bytes": 100973,
+      "sha256": "b57d4d267c5844a0ce0c05fa4a5ec6ee18f64da23e5103e1765484a71cfd624c"
+    },
+    {
+      "path": "results/scenarios/reset_recovery.log.txt",
+      "bytes": 358,
+      "sha256": "79ccfeec919df1850db2f8f833d2c1aa9d4a66ed19c72adc10984e6ca50d9c38"
+    },
+    {
+      "path": "results/scenarios/saturation.csv.gz",
+      "bytes": 117937,
+      "sha256": "ba40247157d1fa5edfc5e6251e71ffb90610f20510f39e41088fe6c0495c776f"
+    },
+    {
+      "path": "results/scenarios/saturation.log.txt",
+      "bytes": 140,
+      "sha256": "214c724ba4cd539b6874dd2b4febadf80a7ef6aa9e77ed4d34e8ff091e8d0002"
+    },
+    {
+      "path": "results/scenarios/sensor_dropout_intermittent.csv.gz",
+      "bytes": 75780,
+      "sha256": "4471d94be616900a8ca17331a6c6de196324c0f32c19c3b1b969849649d905d7"
+    },
+    {
+      "path": "results/scenarios/sensor_dropout_intermittent.log.txt",
+      "bytes": 157,
+      "sha256": "7b334db3ebb13cb9bd1dfd156db203b65f2767b9bdf9f5d01c8dc6565c2ef11e"
+    },
+    {
+      "path": "results/scenarios/sensor_dropout_persistent.csv.gz",
+      "bytes": 49701,
+      "sha256": "16284b202872497025e774ae6bd187cfd639366ac5fabe2a867d19332e292c2a"
+    },
+    {
+      "path": "results/scenarios/sensor_dropout_persistent.log.txt",
+      "bytes": 173,
+      "sha256": "34d4b65883854ab4b2f5edd32c9309d612fa9adfee5954dac812581ff5e7c20a"
+    },
+    {
+      "path": "results/scenarios/sensor_open.csv.gz",
+      "bytes": 49699,
+      "sha256": "8b793efc9eecd0439093a962cc90bdc3862a9fca6406c6fd8dfe2fe1f84f731a"
+    },
+    {
+      "path": "results/scenarios/sensor_open.log.txt",
+      "bytes": 175,
+      "sha256": "3ba6e6ffe7dd2cbec1881854ff0cc49b4cdbb4b4db5babebffad93145ec522cb"
+    },
+    {
+      "path": "results/scenarios/sensor_short.csv.gz",
+      "bytes": 49694,
+      "sha256": "0831799f63e5d4e4be7170db992baafec52fb70c3951f696c9026a4033b00c7b"
+    },
+    {
+      "path": "results/scenarios/sensor_short.log.txt",
+      "bytes": 177,
+      "sha256": "95872bd441ec4f0c2f3d783a6b6afe5c74e1e3fc34025d56efd958e6b49c1c01"
+    },
+    {
+      "path": "results/scenarios/sensor_spike.csv.gz",
+      "bytes": 50866,
+      "sha256": "bb95ed29b0318a0d731a7db9f48491b4c281eb78bc5aa909fad3933973e53087"
+    },
+    {
+      "path": "results/scenarios/sensor_spike.log.txt",
+      "bytes": 170,
+      "sha256": "b9bcd79042c56068579850f5a28326f6b148b2daac1b8d2fc98a57f47291b66f"
+    },
+    {
+      "path": "results/scenarios/sensor_stuck_heating.csv.gz",
+      "bytes": 31398,
+      "sha256": "b11f70a9ab173ffe35955b7504d9df23e11f5f1db00e0ae912d8efb0dd0f9ebc"
+    },
+    {
+      "path": "results/scenarios/sensor_stuck_heating.log.txt",
+      "bytes": 202,
+      "sha256": "6aeeb83f37ad0c3aa5b85e944f0962bb6d873e53c5a79ddcdabae86f7edc99de"
+    },
+    {
+      "path": "results/scenarios/sensor_stuck_regulating.csv.gz",
+      "bytes": 162952,
+      "sha256": "680e1a3846aa3efe6d4dcde8bb216b71f780ec413828f21bb78d7b28bd0bd583"
+    },
+    {
+      "path": "results/scenarios/sensor_stuck_regulating.log.txt",
+      "bytes": 149,
+      "sha256": "a625a6fdd5998329efb9f2ef3961dca58b9689085d4eab4a69efc20828880cf7"
+    },
+    {
+      "path": "results/scenarios/step_response.csv.gz",
+      "bytes": 61979,
+      "sha256": "1edfbddf01eea8e7664b4ccb5f2db372c92c7265a6f29c935eb4792d475343b9"
+    },
+    {
+      "path": "results/scenarios/step_response.log.txt",
+      "bytes": 85,
+      "sha256": "ba3261885271b3a302948304a7322c2f5914d8b81b5b9c969967fa9bf0e36f4d"
+    },
+    {
+      "path": "results/sensitivity/adc_resolution.csv",
+      "bytes": 294,
+      "sha256": "1b4fd3626483ce29bc5c3a59af8d1730cfa75e77905310c690e9e065c43014ee"
+    },
+    {
+      "path": "results/sensitivity/gain_scan.csv",
+      "bytes": 625,
+      "sha256": "f235a56dfaf0c5f87e25e8040d202d543433332e306933ab529c393a250a019c"
+    },
+    {
+      "path": "results/sensitivity/monte_carlo.csv",
+      "bytes": 22283,
+      "sha256": "6f8667ae94d316cecd966dab8761b122f126d4dac43a713fc9d48265aa4ca15c"
+    },
+    {
+      "path": "results/sensitivity/noise_false_alarm.csv",
+      "bytes": 264,
+      "sha256": "117284c2524f83735aa39eb5be4879b5579315dde1dcd13cd173a864e9219323"
+    },
+    {
+      "path": "results/sensitivity/numerical_study.csv",
+      "bytes": 348,
+      "sha256": "e2375b5e95a5f680a060c7932dc8c3b0b7347438d34f5b71bf064bfd0425ca3b"
+    },
+    {
+      "path": "results/sensitivity/oat.csv",
+      "bytes": 863,
+      "sha256": "849d0305417cb8b03315dbd2364c4572f97ce6bf3bc11334b20bd186d3377bad"
+    },
+    {
+      "path": "results/toolchain.txt",
+      "bytes": 91,
+      "sha256": "b5670150f675c28066eddd00076b91eabd79ab5cfe2b048ceba2634029b8143a"
+    },
+    {
+      "path": "docs/figures/fig_faults.png",
+      "bytes": 258702,
+      "sha256": "60471d2a7ae2a3e956c8e5c1dfaea23343248f168dbd2c95eb18d5eb2508462c"
+    },
+    {
+      "path": "docs/figures/fig_monte_carlo.png",
+      "bytes": 103739,
+      "sha256": "8078808da55b91e04db4602617e0f2ead2136de15337928991da77876489c20d"
+    },
+    {
+      "path": "docs/figures/fig_noise_alarm.png",
+      "bytes": 90990,
+      "sha256": "6e93ecf98e3137f8a58deff6613aa61f76664ad668a41c8693626dcd14f9c4cd"
+    },
+    {
+      "path": "docs/figures/fig_stuck_regulating.png",
+      "bytes": 96948,
+      "sha256": "e8917f7ec825bffa9b6dbc836e585cb6ff1398b3580fd300a0083f0172e7b8ba"
+    },
+    {
+      "path": "docs/figures/fig_tornado.png",
+      "bytes": 102238,
+      "sha256": "3b4bfe8068a52d30cf2bd9b0541ff6d40dd8da6741b02f142cd120532efa8c3a"
+    },
+    {
+      "path": "docs/figures/fig_tracking.png",
+      "bytes": 132724,
+      "sha256": "26491e30008147ea7438549d1f9993d69470eeb33ef9f819635a015ebe35b04c"
+    }
+  ]
+}

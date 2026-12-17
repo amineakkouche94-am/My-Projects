@@ -1,0 +1,7 @@
+      0.0  inject  supply:8.4
+      0.5  state   INIT>IDLE
+      1.0  cmd     SP OK
+      1.1  cmd     START OK
+      1.1  state   IDLE>RUN
+    666.8  fault   NO_RESPONSE
+    666.8  state   RUN>FAULT

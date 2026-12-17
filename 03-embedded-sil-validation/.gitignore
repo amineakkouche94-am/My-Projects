@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.xdv
+report/render/
+.env

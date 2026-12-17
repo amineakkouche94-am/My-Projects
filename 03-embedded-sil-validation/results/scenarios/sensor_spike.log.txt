@@ -1,0 +1,6 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    200.0  inject  sensor:spike
+    200.0  fault   RATE
+    200.0  state   RUN>FAULT

@@ -1,0 +1,408 @@
+\documentclass{eng-report}
+\reporttitle{Software-in-the-Loop Validation of an Embedded Temperature Controller}
+\reportsubtitle{The unchanged C control core of an STM32 thermal unit, driven by a Python plant, sensor and fault model; 18 scenarios, sensitivity studies and two design findings}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{18 scenarios \textbullet\ 55 checks \textbullet\ Monte Carlo on 200 plants \textbullet\ two design findings}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{03-embedded-sil-validation}}}
+\shorttitle{SIL validation of an embedded controller}
+\input{generated_numbers.tex}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+The C control core of the companion project \texttt{virtual-stm32-control-unit} (P2), copied unchanged and checked by
+SHA-256, is compiled with GCC for the host and called from Python at 10\,Hz of simulated time. A three-node thermal
+plant, a sensor with an N-bit ADC, a PWM heater and scripted faults close the loop. Eighteen scenarios are checked
+against 16 requirements, and sensitivity studies vary every model parameter (\cref{tab:params}). The campaign found two
+weaknesses of the controller that the P2 tests did not expose.
+\end{notebox}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Method}\\
+\midrule
+Scenario campaign & \NScenarios{} scenarios, \NChecks{} checks: \NReqPassed{} of \NReqChecks{} requirement checks pass,
+  \NKnownDev{} known deviations (F-1, F-2), \NCharChecks{} characterisation checks reproduced & scenario run\\
+Step 25$\to$45\,°C & overshoot \NStepOv\,K, rise \NStepRise\,s, settling \NStepSettle\,s, steady-state error \NStepSse\,K & scenario run\\
+Fault latency & sensor open/short \NLatOpen\,s, conversions stop \NLatStale\,s, spike same period, frozen reading \NLatStuck\,s & scenario run\\
+Cross-check with P2 & P2 host truth logs reproduced row for row (4800 + 5000 rows) & pytest\\
+Monte Carlo & \NMcPass{} of \NMcN{} plants (\NMcPct\,\%) meet the P2 closed-loop limits; settling binds & 200 runs\\
+Noise vs.\ theory & false-trip time at 10\,mV: theory \NNoiseTenTheory\,s, simulation \NNoiseTenSim\,$\pm$\,\NNoiseTenSem\,s & 20 seeds\\
+Bench software & \NTests{} pytest tests pass; ruff, cppcheck, gcc strict warnings: 0 findings & pytest, ruff\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Goal and scope}
+The companion project P2 is the firmware of a small thermal control unit: a PI loop at 10\,Hz drives a heater through
+PWM, an analogue sensor measures a heated block, and a supervisor latches faults (sensor out of range, stale samples,
+implausible jumps, no heating response, over-temperature). P2 verified that firmware with unit tests and ten scripted
+scenarios on QEMU, against a single-node plant model.
+
+Those tests answer \enquote{does the code do what the requirements say?}. They do not answer \enquote{is the design good
+enough for the plant?}. That second question needs many runs with a richer plant, parameter variation and precisely
+defined metrics, which are slow and awkward on an emulator. A software-in-the-loop (SIL) bench is the usual answer:
+the production C code runs on a PC, closed against a plant model, so thousands of runs take minutes.
+
+This project builds such a bench and uses it as a validation engineer would:
+\begin{itemize}
+  \item test the \textbf{unchanged} controller (vendored by tag, checked by SHA-256);
+  \item use a \textbf{documented physical model} whose parameters are stated and varied;
+  \item define \textbf{metrics} precisely and test the metric code itself;
+  \item check \textbf{requirements} automatically and report failures instead of moving the limits;
+  \item use \textbf{sensitivity studies} to find out which parameters the conclusions depend on.
+\end{itemize}
+
+\section{Controller under test and binding}
+The four C files of the P2 core (\texttt{tcu.c}, \texttt{tcu\_pi.c}, \texttt{tcu\_signal.c}, \texttt{tcu\_protocol.c},
+API 1.0.0, tag \texttt{tcu-core-v1.0.0}) are copied byte for byte into \texttt{vendor/}. A test compares them with the
+recorded SHA-256 sums, so any edit makes the suite fail. They are compiled into a shared library with
+\texttt{-std=c11 -O2 -ffp-contract=off} and the same strict warning set as P2, with warnings as errors.
+\texttt{-ffp-contract=off} forbids fused multiply-add, so single-precision results do not depend on the host CPU.
+
+The controller has a plain-data interface: every 100\,ms the caller passes the raw ADC value, a \enquote{fresh sample}
+flag and at most one operator command to \texttt{tcu\_step}, which returns the duty cycle, the state, the fault bit
+fields, the temperatures and event flags. Python calls it through \texttt{ctypes}. A classic ctypes failure is a
+structure declared with a wrong field type or order, which is then read silently and wrongly. To rule this out, a small C
+shim (\texttt{shim/sil\_layout.c}) exports \texttt{sizeof} and \texttt{offsetof} for all 73 fields of the public
+structures, and the binding compares them with its own declarations at load time, together with the API version.
+
+\section{Plant, sensor and actuator models}\label{sec:model}
+\subsection{Thermal plant}
+P2 used one thermal node. Here the heater element, the block and the sensor body are separate nodes, because the
+heater-to-block lag and the sensor lag matter for gain margin and fault detection:
+\begin{equation}
+\begin{aligned}
+C_h\,\dot T_h &= P - \frac{T_h - T_b}{R_{hb}}, \qquad
+C_b\,\dot T_b = \frac{T_h - T_b}{R_{hb}} - \frac{T_b - T_\mathrm{amb}}{R_{ba}}, \qquad
+\tau_s\,\dot T_s = T_b - T_s,
+\end{aligned}
+\end{equation}
+with heater power $P = P_\mathrm{nom}\,(V/V_\mathrm{nom})^2\,d$ for duty $d$. \Cref{tab:params} lists the parameters.
+The totals ($C_h + C_b = 40$\,J/K, $R_{ba} = 2.5$\,K/W, 30\,W) are those of P2, so the two projects stay comparable.
+The eigenvalues of the system matrix give a dominant time constant of 100.2\,s, a heater--block exchange mode of 1.8\,s
+and the 3\,s sensor lag. A test checks them against the closed-form roots.
+
+\begin{table}[H]
+\centering\small
+\caption{Model parameters (totals kept equal to the P2 model).}\label{tab:params}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\headrow \thead{Symbol} & \thead{Value} & \thead{Meaning and basis}\\
+\midrule
+$C_h$ & 4\,J/K & heater element, sheath and clamp\\
+$C_b$ & 36\,J/K & about 40\,g of aluminium at 0.9\,J/(g\,K)\\
+$R_{hb}$ & 0.5\,K/W & contact resistance from element to block\\
+$R_{ba}$ & 2.5\,K/W & convection and mounting losses (as in P2); static gain 75\,K at full power\\
+$\tau_s$ & 3\,s & sensor in a drilled hole with thermal paste\\
+$P_\mathrm{nom}$, $V_\mathrm{nom}$ & 30\,W at 12\,V & resistive element\\
+Sensor & 0.5\,V + 10\,mV/°C & linear analogue sensor; offset, gain error and noise are study inputs (ideal by default)\\
+ADC & 12 bit, 3.3\,V & 0.0806\,°C per code; 8--16 bit in the resolution study\\
+PWM & 1/1000 & duty resolution of the P2 timer\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Not modelled: spatial gradients inside the block, radiation, temperature-dependent convection and heater resistance,
+sensor self-heating, transport delay and PWM ripple. Averaging the 1\,kHz PWM is justified because the fastest thermal
+mode is about 1800 times slower than the PWM period.
+
+\subsection{Discretisation}
+Between two instants of the 10\,ms grid the inputs (power, ambient) are constant, so the exact zero-order-hold solution
+$x_{k+1} = A_d x_k + B_d P + E_d T_\mathrm{amb}$ is used. It is obtained from one matrix exponential of the augmented
+matrix. RK4 and forward Euler (the P2 method) are kept for comparison. Against the exact solution at 1\,ms, exact ZOH and
+RK4 at 10\,ms agree to \num{\NExactErr}\,K and \num{\NRkErr}\,K. Euler at 10\,ms differs by up to \NEulerErr\,mK. That is enough to
+change individual ADC codes, but it changes the step settling time by less than 1\,ms.
+
+\subsection{Sensor, ADC and actuator faults}
+The sensor model computes the voltage (with optional offset, gain error and seeded white noise) and converts it with an
+ideal rounding ADC. Fault modes: \emph{open} (code 0), \emph{short} (full scale), \emph{stuck} (last code repeated),
+\emph{dropout} (no fresh conversion), \emph{intermittent} ($k$ of every $n$ conversions missing), and \emph{spike} (one
+sample offset). Heater faults: \emph{stuck on} (full power whatever the command), \emph{open}, and \emph{stuck at} a fixed
+duty. Ambient and supply steps are scripted disturbances.
+
+\section{Harness timing and cross-check}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15mm,y=1mm,font=\sffamily\scriptsize]
+  \foreach \i in {0,...,10} { \draw[lineGrey] (\i*10,4) -- (\i*10,16); }
+  \fill[lightBlue,draw=midBlue] (0,10) rectangle (100,14);
+  \node at (50,12) {plant sub-steps of 10\,ms, power held (ZOH)};
+  \draw[roseDeep,thick,-{Stealth[length=1.6mm]}] (34,22) -- (40,14.5);
+  \node[anchor=south,text=roseDeep] at (34,22) {event at 34\,ms acts from the 40\,ms boundary};
+  \fill[paleYellow,draw=paleYellow!50!ink] (100,3) rectangle ++(14,8);
+  \node[align=center] at (107,7) {sample\\step};
+  \fill[paleYellow,draw=paleYellow!50!ink] (-14,3) rectangle ++(14,8);
+  \node[align=center] at (-7,7) {sample\\step};
+  \node[anchor=north] at (0,2) {$t_k$};
+  \node[anchor=north] at (100,2) {$t_k + 100$\,ms};
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},draw=inkSoft,thick] (0,-7) -- node[below]{new duty applied for the whole period (zero-order hold)} (100,-7);
+\end{tikzpicture}
+\caption{One control period. Times are integer milliseconds, so event instants are exact and every run is
+bit-reproducible. At most one queued operator command is attached to each control step.}\label{fig:timing}
+\end{figure}
+
+The schedule copies the P2 firmware, where the control task samples right after the tick and writes the PWM compare
+register: sample, step, then apply the new duty for the next period, without extra computation delay.
+
+\textbf{Validating the bench itself.} If the three-node plant is replaced by a single-precision copy of P2's
+single-node model, and P2's operator commands are replayed, the harness must give exactly P2's numbers. It does:
+the traces equal P2's recorded host truth logs row for row (4800 rows nominal, 5000 rows with disturbance). This
+checks the binding, the timing and the command handling at once. It does not validate either plant model against a
+physical system.
+
+\section{Metrics}
+Performance metrics are computed on the \emph{true} block temperature at the control rate. A requirement on
+temperature is about the physical block, and using the controller's own reading would hide sensor lag and
+calibration error. \Cref{tab:metrics} gives the definitions. Each is tested against a signal with a known answer.
+
+\begin{table}[H]
+\centering\small
+\caption{Metric definitions for a step from $y_0$ to reference $r$, step size $d = r - y_0$.}\label{tab:metrics}
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Metric} & \thead{Definition} & \thead{Test signal}\\
+\midrule
+Overshoot & $\max(0, \max \operatorname{sign}(d)(y - r))$ & 2nd order: $e^{-\zeta\pi/\sqrt{1-\zeta^2}}$\\
+Rise time & first crossing of $y_0 + 0.9d$ minus first crossing of $y_0 + 0.1d$ (interpolated) & 1st order: $\tau\ln 9$\\
+Settling time & from the step until $|y - r| \le 0.5$\,K for every later sample; undefined if it ends outside & 1st order: $\tau\ln(|d|/0.5)$\\
+Steady-state error & mean of $r - y$ over the last 30\,s of the segment & 1st order $\to 0$\\
+RMSE, IAE & $\sqrt{\tfrac1T\int (r-y)^2\,dt}$, $\int |r-y|\,dt$ (trapezoidal) & sine: $A/\sqrt2$, $2AT/\pi$\\
+Control effort & $\int d\,dt$, energy $\int P\,dt$, total variation $\sum|d_k - d_{k-1}|$ & constant, step\\
+Peak deviation, recovery & $\max|y - r|$ after a disturbance; settling time from the disturbance & pulse\\
+Detection latency & first sample with the expected fault bit latched minus the injection time & every fault bit\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Testing the metric code paid off. The first version of the detection-latency function combined a bit mask with a
+boolean in the wrong order. It worked for fault bit 0 and returned \enquote{not detected} for every other bit. A
+regression test now runs every fault bit.
+
+\section{Requirements and scenarios}
+Sixteen requirements (SIL-REQ-01 to~16, \texttt{docs/requirements.md}) cover tracking, disturbance rejection,
+saturation, sample loss, sensor and heater faults, noise, fault recovery and command limits. Where P2 has a matching
+requirement, its limit is used: overshoot $\le 0.5$\,K, settling $\le 120$\,s, ambient $+10$\,K peak $\le 2$\,K and
+recovery $\le 200$\,s. The other limits were set for this project before the final campaign. Eighteen scenarios
+implement them. Each scenario returns a list of checks, and the runner exits with an error if any check fails that is
+not a listed known deviation, or if a listed deviation stops reproducing. \Cref{app:checks} lists every check.
+
+Three checks are of a different kind. A \emph{characterisation} check records a known unsafe behaviour and passes
+while it is still reproduced: a frozen reading during regulation is not detected, and a shorted heater switch
+overheats the block. Treating these as regression tests means a change, for better or worse, is noticed.
+
+\section{Results}
+\subsection{Campaign summary}
+The campaign simulates \NSimTime\,s of operation (94\,500 control steps) in about 1\,s of computing time on the development machine (the whole regeneration, including the studies and tests, takes about a minute).
+\NReqPassed{} of the \NReqChecks{} requirement checks pass. The \NKnownDev{} failures all come from two findings
+(\cref{sec:findings}) and are kept as failures. \Cref{tab:latency} summarises fault handling.
+
+\begin{table}[H]
+\centering\small
+\caption{Fault detection, measured from the injection instant (resolution 0.1\,s).}\label{tab:latency}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{43mm} >{\raggedright\arraybackslash}p{31mm} Y@{}}
+\toprule
+\headrow \thead{Injected fault} & \thead{Latency} & \thead{Mechanism and outcome}\\
+\midrule
+Sensor wire open / shorted & \NLatOpen\,s / \NLatShort\,s & range check with 3-sample debounce; duty 0 from the latch step\\
+Conversions stop & \NLatStale\,s & more than 5 periods without a fresh sample (STALE)\\
+Single $+10$\,K spike & \NLatSpike\,s (same period) & rate plausibility, 5\,K per sample\\
+Reading frozen while heating & \NLatStuck\,s & no 2\,K rise in 60\,s of saturated output (NO\_RESPONSE)\\
+Heater open & \NLatHeaterOpen\,s & same check\\
+Heater switch stuck on & trip at filtered 85\,°C & duty command 0, but the true block reaches \NStuckOnMax\,°C (\cref{sec:unsafe})\\
+Intermittent loss, 30\,\% of samples for 60\,s & not a fault (correct) & controller holds its last output; error $\le$ 0.11\,K\\
+Supply too low for the setpoint & NO\_RESPONSE at about 667\,s & correct but generic: indistinguishable from a stuck sensor\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The single step (25$\to$45\,°C) settles within $\pm0.5$\,K in \NStepSettle\,s with no overshoot. P2 reported 80\,s on
+its single-node model; the difference comes from the heater and sensor lags added here. The ambient step ($+10$\,K)
+gives a peak of \NAmbPeak\,K and recovery in \NAmbRec\,s. A 10\,\% supply drop gives \NSupPeak\,K and \NSupRec\,s. With a
+9.6\,V supply and a 60\,°C setpoint the output saturates for \NSatTime\,s. The anti-windup keeps the integral at or below
+\NSatInteg, and no overshoot follows.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/fig_tracking.png}
+\caption{Setpoint profile. The heating steps from 25 and 45\,°C settle in \NTrackA\,s and \NTrackB\,s. After the cooling
+step to 40\,°C (shaded) and the following 20\,K step the block approaches slowly: \NTrackC\,s and \NTrackD\,s. The lower
+panel shows why: the integral term stays near its old value while the output is clamped (F-1).}\label{fig:tracking}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/fig_faults.png}
+\caption{Four fault scenarios. Thick line: true block temperature (model); thin line: the controller's filtered
+reading. Bottom right: RESET is refused while the sensor is still open, accepted after the repair, and START resumes
+regulation.}\label{fig:faults}
+\end{figure}
+
+\section{Findings}\label{sec:findings}
+\subsection{F-1: the anti-windup holds the integral at the old operating point}
+P2's PI uses conditional integration: when the output is clamped and the error would push it further, the integral
+update is discarded. This prevents windup, and the worst overshoot over the whole profile is only 0.23\,K. It has a
+cost that P2's heating-only tests never exercised. At 55\,°C the integral holds the steady-state duty, 0.40
+($(55-25)$\,K$/75$\,K). After the step down to 40\,°C the output is clamped at 0 from 550.1\,s to 590.8\,s, so the
+integral stays at 0.402. At 40\,°C only 0.20 is needed. When the output leaves the clamp, the stored value drives the
+block back towards the old operating point, and it approaches 40\,°C from above while the integral drains at
+$k_i e \approx 1/1200$ per K\,s. The same happens upwards: the integral stays at 0.21 during 19\,s of full output,
+while 0.47 is needed at 60\,°C. Result: settling \NTrackC\,s and \NTrackD\,s against 120\,s, and an RMSE of
+\NTrackRmse\,K against 0.15\,K. These are three failed checks of SIL-REQ-02.
+
+\textbf{Proposed fixes.} Steady-state feed-forward $u_\mathrm{ff} = (r - T_\mathrm{amb})/K$, with the
+integral correcting only the model error; back-calculation anti-windup with a tracking time constant; or re-initialising
+the integral on a setpoint change. The controller under test is kept at tag \texttt{tcu-core-v1.0.0} so the finding stays reproducible; a fix needs a
+requirement update and a full regression run.
+
+\subsection{F-2: START resets the integral}
+After a sensor fault, repair, RESET and START at 231\,s, the block has cooled to 39.9\,°C and the integral restarts from 0
+instead of about 0.27. The proportional term alone gives 0.33 duty for a 5\,K error, so re-settling takes \NResettle\,s
+against 120\,s. From cold, the 20\,K error saturates the output and hides the effect, which is why the plain step test
+passes. The proposed fix is a bumpless start (integral initialised to the feed-forward value).
+
+\section{Sensitivity and robustness}
+\subsection{One parameter at a time}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../docs/figures/fig_tornado.png}
+\caption{Each parameter is varied alone (labels show the factor). Settling time reacts most to the loss resistance
+$R_{ba}$, the heat capacity and the supply. The disturbance peak stays within its 2\,K limit in every case.}\label{fig:tornado}
+\end{figure}
+
+\subsection{Monte Carlo}
+Two hundred plants were drawn with seed 2027: $C$ and $R_{ba}$ $\pm20$\,\%, $R_{hb}$ $\pm50$\,\%, $\tau_s$ 1--6\,s, supply
+$\pm10$\,\%, sensor noise up to 3\,mV, offset $\pm10$\,mV and gain error $\pm2$\,\%. The loop regulates the \emph{measured}
+temperature, so each plant is judged around the true temperature at which its sensor reads the setpoint. Calibration
+error is reported separately. \NMcPass{} plants (\NMcPct\,\%) meet all four P2 closed-loop limits. Of the 54 that do
+not, 53 fail on settling time alone (worst \NMcSettleMax\,s). Settling correlates with $R_{ba}$ ($r = \NMcCorr$): with
+more heat loss the static gain is lower, and the fixed integral gain removes the last part of the error more slowly.
+The worst overshoot is 0.27\,K, and no fault was raised in 400 runs.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_monte_carlo.png}
+\caption{Monte Carlo: settling time against the loss resistance. The misses cluster at low $R_{ba}$.}\label{fig:mc}
+\end{figure}
+
+Calibration is a separate, larger issue. With the sensor errors of the study, the true temperature at which the sensor reads
+45\,°C is off by up to \NMcCalMax\,K, and no tuning can correct that. On hardware, the first steps would be to
+identify $R_{ba}$ and $C$ with a step test and to specify the sensor calibration. Retuning or feed-forward would come after
+that.
+
+\subsection{Gain margin, ADC resolution and numerical method}
+Scaling both PI gains together: all four limits are met from $\times1$ to $\times4$. At $\times4$ the overshoot is
+\NGainFourOv\,K, so the margin is only 4\,mK. At $\times8$ the overshoot reaches \NGainEightOv\,K, and at $\times16$ the
+loop limit-cycles (duty standard deviation \NGainSixteenStd). At $\times0.5$ the disturbance peak exceeds 2\,K. The
+nominal SIMC tuning therefore has a factor of 2--4 of upward margin on this model and almost none downward.
+
+Reducing the ADC to 8 bits (1.29\,°C per code) creates a quantisation limit cycle with a duty standard deviation of
+\NAdcEightStd{}, against \NAdcTwelveStd{} at 12 bits. Below 14 bits the ripple falls by about four for every two bits
+added. At 16 bits the block ripple stops decreasing, so another effect dominates there; it was not investigated.
+
+\subsection{Noise and the rate-plausibility check}
+The rate check trips when two consecutive valid readings differ by more than $L = 5$\,K. Under white noise of standard
+deviation $\sigma_T$, the difference has standard deviation $\sqrt2\,\sigma_T$. The per-sample trip probability is
+therefore $p = \operatorname{erfc}(L/(2\sigma_T))$, and the mean time to a false trip is about $0.1\,\mathrm{s}/p + 0.1$\,s.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{../docs/figures/fig_noise_alarm.png}
+\caption{False-trip time: theory against 20 seeded runs per noise level. At 10\,mV: \NNoiseTenTheory\,s predicted,
+\NNoiseTenSim\,$\pm$\,\NNoiseTenSem\,s simulated.}\label{fig:noise}
+\end{figure}
+
+Theory and simulation agree within about 1.2 standard errors at all four levels. This checks the noise model, the
+binding and the check logic together. The threshold is sharp: by the same formula, the mean time to a false trip is
+about 0.8 years at 6\,mV RMS but 2.8 hours at 8\,mV. This sets the noise requirement for the sensor and ADC chain:
+well below 6\,mV RMS. At the nominal 2\,mV the RMSE is \NNoiseRmse\,K and no false trip
+occurs in 30 minutes.
+
+\section{Behaviour that firmware alone cannot make safe}\label{sec:unsafe}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{../docs/figures/fig_stuck_regulating.png}
+\caption{The reading freezes while the block is at the setpoint. When the ambient then drops, the true temperature
+drifts \NStuckRegDrift\,K below the setpoint and nothing is detected.}\label{fig:stuckreg}
+\end{figure}
+
+The NO\_RESPONSE check only looks at saturated heating. A reading that freezes during regulation goes unnoticed while the
+real temperature drifts (\cref{fig:stuckreg}). Detecting it needs another plausibility rule (for example a reading
+constant to the last bit for many seconds while the duty changes) or a second sensor. With a shorted heater switch the
+firmware trips at filtered 85\,°C in the same period, but it cannot remove power, and the model block reaches
+\NStuckOnMax\,°C. A thermal cut-out independent of the microcontroller is required, as P2 already states. Both
+behaviours stay in the campaign as characterisation checks.
+
+\section{Verification of the bench}
+\begin{table}[H]
+\centering\small
+\caption{Verification levels (\NTests{} pytest tests in total).}\label{tab:levels}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Level} & \thead{What is checked}\\
+\midrule
+Integrity & vendored files against SHA-256; API version; 73 structure sizes and offsets\\
+Models & eigenvalues and static gain against closed forms; energy balance; solver convergence order (Euler 1, RK4 4); ZOH independent of step size; ADC rounding and clamping; every fault mode\\
+Metrics & every metric against a signal with a known answer; detection latency for every fault bit\\
+Harness & command timing and FIFO order; ZOH of the duty; event instants; seeds; CSV round trip; bit-exact P2 replay\\
+Closed loop & every scenario: the failing checks must be exactly the known deviations; duty 0 after any latched fault; duty within $[0, 1]$ everywhere; F-1 root cause (integral frozen while clamped)\\
+Studies & reduced-size runs of each study; noise theory against simulation; Monte Carlo determinism\\
+Static & ruff (Python); cppcheck and \texttt{gcc -Wall -Wextra -Wpedantic -Wconversion -Werror} (C)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design limits and next steps}\label{sec:next}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Execution platform.} The C code runs on x86-64 with FMA contraction disabled. The next step is the same
+        scenario suite with the core on the STM32 (processor-in-the-loop, then hardware-in-the-loop with a real-time plant);
+        P2 already shows byte-identical host and Arm behaviour on QEMU.
+  \item \textbf{Plant parameters.} The totals match the P2 model. On a real heater, a step test identifies $R_{ba}$, $C$
+        and $\tau_s$, and the campaign is re-run against the identified model.
+  \item \textbf{Sensor chain.} The studies set the requirements: noise well below 6\,mV RMS, and about $\pm5$\,mV offset and
+        $\pm1$\,\% gain for $\pm1$\,K on the true temperature.
+  \item \textbf{Timing.} No computation delay or jitter is modelled.
+  \item \textbf{Coverage.} Single faults, one setpoint profile, 200 Monte Carlo plants; combined faults come next.
+  \item \textbf{Fixes for F-1 and F-2.} Feed-forward, back-calculation and a bumpless start go into a new core version
+        with its own regression run.
+\end{itemize}
+
+\section{Reproduce}
+\begin{lstlisting}[language=bash,numbers=none]
+sudo apt-get install gcc make cppcheck python3-numpy python3-matplotlib python3-pytest
+pipx install ruff
+./reproduce.sh       # clean build, campaign, studies, tests, lint, figures, numbers, manifest
+make report          # this PDF (XeLaTeX)
+\end{lstlisting}
+Every number in this report is read from a generated file, \texttt{generated\_numbers.tex}, which the script
+\texttt{compute\_numbers.py} writes from the result files. Tools: gcc~13.3, Python~3.13, NumPy~2.5,
+Matplotlib~3.11, ruff~0.16, cppcheck~2.13.
+
+\paragraph{References.} S.~Skogestad, \enquote{Simple analytic rules for model reduction and PID controller tuning},
+\emph{Journal of Process Control} 13 (2003) 291--309. K.~J.~Åström and T.~Hägglund, \emph{Advanced PID Control},
+ISA, 2006 (anti-windup schemes).
+
+\appendix
+\section{All scenario checks}\label{app:checks}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l p{35mm} p{56mm} r l l@{}}
+\toprule
+\headrow \thead{Req} & \thead{Scenario} & \thead{Check} & \thead{Value} & \thead{Limit} & \thead{Result}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inputrows{checks_rows.tex}
+\end{longtable}}
+\end{document}

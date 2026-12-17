@@ -1,0 +1,31 @@
+name: "03 · SIL validation"
+on:
+  push:
+    paths: ["03-embedded-sil-validation/**", ".github/workflows/03-embedded-sil-validation.yml"]
+  pull_request:
+    paths: ["03-embedded-sil-validation/**", ".github/workflows/03-embedded-sil-validation.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: 03-embedded-sil-validation
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install compiler, analysers and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc make cppcheck python3-numpy python3-matplotlib python3-pytest
+          pipx install ruff
+      - name: Build the vendored core as a shared library (-Werror)
+        run: make lib
+      - name: Tests (vendor checksums, layout, models, metrics, harness, P2 replay, scenarios, studies)
+        run: python3 -m pytest -q tests
+      - name: Scenario campaign (fails on any unexpected failure or vanished known deviation)
+        run: python3 -m sil run
+      - name: Static analysis
+        run: make lint
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: 03-embedded-sil-validation/results/}

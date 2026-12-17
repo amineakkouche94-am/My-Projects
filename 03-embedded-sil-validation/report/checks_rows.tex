@@ -1,0 +1,55 @@
+01 & \texttt{step\_\allowbreak{}response} & overshoot [K] & 0.000 & $\le$ 0.5 & PASS\\
+01 & \texttt{step\_\allowbreak{}response} & settling $\pm$0.5 K [s] & 92.036 & $\le$ 120 & PASS\\
+01 & \texttt{step\_\allowbreak{}response} & $|$steady-state error$|$ [K] & 0.033 & $\le$ 0.1 & PASS\\
+01 & \texttt{step\_\allowbreak{}response} & no fault & yes & -- & PASS\\
+02 & \texttt{reference\_\allowbreak{}tracking} & settling 25 $\to$ 45 °C (heating) [s] & 92.036 & $\le$ 120 & PASS\\
+02 & \texttt{reference\_\allowbreak{}tracking} & settling 45 $\to$ 55 °C (heating) [s] & 37.972 & $\le$ 120 & PASS\\
+02 & \texttt{reference\_\allowbreak{}tracking} & settling 55 $\to$ 40 °C (cooling) [s] & 157.964 & $\le$ 120 & \textbf{FAIL} (F-1)\\
+02 & \texttt{reference\_\allowbreak{}tracking} & settling 40 $\to$ 60 °C (heating) [s] & 123.128 & $\le$ 120 & \textbf{FAIL} (F-1)\\
+02 & \texttt{reference\_\allowbreak{}tracking} & worst overshoot over 4 steps [K] & 0.233 & $\le$ 0.5 & PASS\\
+02 & \texttt{reference\_\allowbreak{}tracking} & worst RMSE from 120 s after each step [K] & 0.442 & $\le$ 0.15 & \textbf{FAIL} (F-1)\\
+03 & \texttt{disturbance\_\allowbreak{}ambient} & peak deviation [K] & 1.416 & $\le$ 2 & PASS\\
+03 & \texttt{disturbance\_\allowbreak{}ambient} & recovery to $\pm$0.5 K [s] & 124.970 & $\le$ 200 & PASS\\
+03 & \texttt{disturbance\_\allowbreak{}ambient} & no fault & yes & -- & PASS\\
+04 & \texttt{disturbance\_\allowbreak{}supply} & peak deviation [K] & 0.637 & $\le$ 1 & PASS\\
+04 & \texttt{disturbance\_\allowbreak{}supply} & recovery to $\pm$0.5 K [s] & 74.459 & $\le$ 200 & PASS\\
+04 & \texttt{disturbance\_\allowbreak{}supply} & no fault & yes & -- & PASS\\
+05 & \texttt{saturation} & time at 100 \% duty [s] & 59.400 & $\ge$ 30 & PASS\\
+05 & \texttt{saturation} & overshoot after saturation [K] & 0.000 & $\le$ 0.5 & PASS\\
+05 & \texttt{saturation} & max $|$integral$|$ (anti-windup bound) & 0.728 & $\le$ 1 & PASS\\
+05 & \texttt{saturation} & settling $\pm$0.5 K [s] & 270.427 & $\le$ 400 & PASS\\
+05 & \texttt{saturation} & no fault & yes & -- & PASS\\
+05 & \texttt{insufficient\_\allowbreak{}power} & NO\_RESPONSE latched (setpoint unreachable) & yes & -- & PASS\\
+05 & \texttt{insufficient\_\allowbreak{}power} & duty 0 from the fault on & yes & -- & PASS\\
+05 & \texttt{insufficient\_\allowbreak{}power} & max block temperature [°C] & 61.698 & $\le$ 85 & PASS\\
+06 & \texttt{sensor\_\allowbreak{}dropout\_\allowbreak{}intermittent} & no fault with 30 \% samples missing & yes & -- & PASS\\
+06 & \texttt{sensor\_\allowbreak{}dropout\_\allowbreak{}intermittent} & max $|$error$|$ during dropout [K] & 0.105 & $\le$ 0.3 & PASS\\
+06 & \texttt{sensor\_\allowbreak{}dropout\_\allowbreak{}intermittent} & missing samples & 180.000 & $\ge$ 150 & PASS\\
+07 & \texttt{sensor\_\allowbreak{}dropout\_\allowbreak{}persistent} & STALE detection latency [s] & 0.500 & $\le$ 0.6 & PASS\\
+07 & \texttt{sensor\_\allowbreak{}dropout\_\allowbreak{}persistent} & duty 0 from the latch step on & yes & -- & PASS\\
+08 & \texttt{sensor\_\allowbreak{}open} & SENSOR\_LOW detection latency [s] & 0.200 & $\le$ 0.3 & PASS\\
+08 & \texttt{sensor\_\allowbreak{}open} & duty 0 from the latch step on & yes & -- & PASS\\
+08 & \texttt{sensor\_\allowbreak{}short} & SENSOR\_HIGH detection latency [s] & 0.200 & $\le$ 0.3 & PASS\\
+08 & \texttt{sensor\_\allowbreak{}short} & duty 0 from the latch step on & yes & -- & PASS\\
+09 & \texttt{sensor\_\allowbreak{}stuck\_\allowbreak{}heating} & NO\_RESPONSE detection latency [s] & 59.500 & $\le$ 61 & PASS\\
+09 & \texttt{sensor\_\allowbreak{}stuck\_\allowbreak{}heating} & duty 0 from the latch step on & yes & -- & PASS\\
+09 & \texttt{sensor\_\allowbreak{}stuck\_\allowbreak{}heating} & max block temperature [°C] & 58.301 & $\le$ 85 & PASS\\
+10 & \texttt{sensor\_\allowbreak{}stuck\_\allowbreak{}regulating} & frozen reading during regulation NOT detected & yes & -- & \textit{reproduced}\\
+10 & \texttt{sensor\_\allowbreak{}stuck\_\allowbreak{}regulating} & true temperature drift with ambient -10 K [K] & 7.992 & $\ge$ 2 & \textit{reproduced}\\
+11 & \texttt{heater\_\allowbreak{}stuck\_\allowbreak{}on} & WARNING entered before the trip & yes & -- & PASS\\
+11 & \texttt{heater\_\allowbreak{}stuck\_\allowbreak{}on} & trip delay after filtered T $\ge$ 85 °C [s] & 0.000 & $\le$ 0.1 & PASS\\
+11 & \texttt{heater\_\allowbreak{}stuck\_\allowbreak{}on} & duty command 0 after the trip & yes & -- & PASS\\
+11 & \texttt{heater\_\allowbreak{}stuck\_\allowbreak{}on} & true block max (hardware cut-out needed) [°C] & 98.964 & $\ge$ 85 & \textit{reproduced}\\
+12 & \texttt{heater\_\allowbreak{}open} & NO\_RESPONSE detection latency [s] & 60.000 & $\le$ 61 & PASS\\
+12 & \texttt{heater\_\allowbreak{}open} & duty 0 from the latch step on & yes & -- & PASS\\
+13 & \texttt{sensor\_\allowbreak{}spike} & RATE detection latency [s] & 0.000 & $\le$ 0.1 & PASS\\
+13 & \texttt{sensor\_\allowbreak{}spike} & duty 0 from the latch step on & yes & -- & PASS\\
+14 & \texttt{noise\_\allowbreak{}2mV} & no false fault in 1800 s & yes & -- & PASS\\
+14 & \texttt{noise\_\allowbreak{}2mV} & RMSE settled window [K] & 0.022 & $\le$ 0.2 & PASS\\
+14 & \texttt{noise\_\allowbreak{}2mV} & duty standard deviation, settled [-] & 0.006 & $\le$ 0.02 & PASS\\
+15 & \texttt{reset\_\allowbreak{}recovery} & RESET refused while open (REJ\_ACTIVE) & yes & -- & PASS\\
+15 & \texttt{reset\_\allowbreak{}recovery} & RESET accepted after repair & yes & -- & PASS\\
+15 & \texttt{reset\_\allowbreak{}recovery} & re-settling after restart [s] & 147.554 & $\le$ 120 & \textbf{FAIL} (F-2)\\
+15 & \texttt{reset\_\allowbreak{}recovery} & exactly one fault event & yes & -- & PASS\\
+16 & \texttt{range\_\allowbreak{}limits} & command results as specified & yes & -- & PASS\\
+16 & \texttt{range\_\allowbreak{}limits} & setpoint ends at 20.0 °C & yes & -- & PASS\\

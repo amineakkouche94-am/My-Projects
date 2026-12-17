@@ -1,0 +1,5 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     START OK
+      1.0  state   IDLE>RUN
+    300.0  inject  sensor:stuck
+    400.0  inject  ambient:15.0

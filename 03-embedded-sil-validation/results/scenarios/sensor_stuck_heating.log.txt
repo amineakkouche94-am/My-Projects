@@ -1,0 +1,7 @@
+      0.5  state   INIT>IDLE
+      1.0  cmd     SP OK
+      2.0  cmd     START OK
+      2.0  state   IDLE>RUN
+      2.5  inject  sensor:stuck
+     62.0  fault   NO_RESPONSE
+     62.0  state   RUN>FAULT

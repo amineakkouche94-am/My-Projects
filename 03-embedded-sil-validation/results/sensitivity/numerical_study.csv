@@ -1,0 +1,10 @@
+solver,dt_ms,max_abs_dT_block_k,settling_s,same_adc_codes
+euler,1,0.000568751,92.0528,False
+euler,10,0.00133958,92.0359,False
+euler,100,0.0137069,92.2157,False
+rk4,1,1.38179e-10,92.0356,True
+rk4,10,1.38535e-10,92.0356,True
+rk4,100,4.22221e-08,92.0356,True
+exact,1,0,92.0356,True
+exact,10,6.66844e-11,92.0356,True
+exact,100,1.37938e-10,92.0356,True

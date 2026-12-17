@@ -1,0 +1,25 @@
+step_response                  4/4 checks  faults=none
+reference_tracking             3/6 checks  faults=none
+disturbance_ambient            3/3 checks  faults=none
+disturbance_supply             3/3 checks  faults=none
+saturation                     5/5 checks  faults=none
+insufficient_power             3/3 checks  faults=NO_RESPONSE
+sensor_dropout_intermittent    3/3 checks  faults=none
+sensor_dropout_persistent      2/2 checks  faults=STALE
+sensor_open                    2/2 checks  faults=SENSOR_LOW
+sensor_short                   2/2 checks  faults=SENSOR_HIGH
+sensor_stuck_heating           3/3 checks  faults=NO_RESPONSE
+sensor_stuck_regulating        2/2 checks  faults=none
+heater_stuck_on                4/4 checks  faults=OVERTEMP
+heater_open                    2/2 checks  faults=NO_RESPONSE
+sensor_spike                   2/2 checks  faults=RATE
+noise_2mV                      3/3 checks  faults=none
+reset_recovery                 3/4 checks  faults=SENSOR_LOW
+range_limits                   2/2 checks  faults=none
+{"scenarios": 18, "checks": 55, "requirement_checks": 52, "requirement_checks_passed": 48, "characterisation_checks": 3, "characterisation_checks_reproduced": 3, "known_deviations": 4, "unexpected_failures": [], "known_deviations_not_reproduced": [], "control_steps_simulated": 94500, "simulated_time_s": 9450.0}
+numerical_study         9 rows     1.7 s
+oat                    11 rows     1.4 s
+gain_scan               7 rows     1.2 s
+adc_resolution          5 rows     0.8 s
+noise_false_alarm       4 rows    20.0 s
+monte_carlo           200 rows    26.3 s

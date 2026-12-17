@@ -1,0 +1,19 @@
+scenario,summary,duration_s,checks,failed,faults_latched,final_state,block_max_c,steps,digest
+step_response,"START at 1 s, 25 -> 45 degC",300,4,0,none,RUN,44.9784,3000,c255ea999c48db44
+reference_tracking,setpoint profile 45 / 55 / 40 / 60 degC,1100,6,3,none,RUN,59.9604,11000,97e0959928fd7c07
+disturbance_ambient,ambient 25 -> 35 degC at 300 s,600,3,0,none,RUN,46.4158,6000,767285be7702ae6d
+disturbance_supply,supply 12 V -> 10.8 V (-19 % power) at 300 s,600,3,0,none,RUN,44.9784,6000,1cd87ee3f1809439
+saturation,"supply 9.6 V, setpoint 60 degC: long saturation, then approach",600,5,0,none,RUN,59.9667,6000,70544b6fd59cf2ac
+insufficient_power,"supply 8.4 V, setpoint 65 degC is unreachable",900,3,0,NO_RESPONSE,FAULT,61.698,9000,1da72d379b669089
+sensor_dropout_intermittent,"3 of every 10 conversions missing, 200-260 s",400,3,0,none,RUN,44.9785,4000,e96839123b0aa71a
+sensor_dropout_persistent,conversions stop at 200 s,220,2,0,STALE,FAULT,44.8966,2200,1a6b0939642066a6
+sensor_open,sensor wire open at 200 s,220,2,0,SENSOR_LOW,FAULT,44.8957,2200,1ad47ca544b814a4
+sensor_short,sensor shorted to Vref at 200 s,220,2,0,SENSOR_HIGH,FAULT,44.8957,2200,79877bf488e8dbf8
+sensor_stuck_heating,reading frozen at 2.5 s while heating to 60 degC,200,3,0,NO_RESPONSE,FAULT,58.3005,2000,f1641a3e42f1f65c
+sensor_stuck_regulating,"reading frozen at 300 s at setpoint, ambient -10 K at 400 s",900,2,0,none,RUN,45.2776,9000,d36ed6373c7d060b
+heater_stuck_on,heater switch shorted at 200 s,600,4,0,OVERTEMP,FAULT,98.964,6000,16a10e3daebf4c17
+heater_open,heater element open from the start,100,2,0,NO_RESPONSE,FAULT,25,1000,ed2393db6e56d5b2
+sensor_spike,one sample +0.1 V (+10 K) at 200 s,220,2,0,RATE,FAULT,44.895,2200,413d2329a102cf7d
+noise_2mV,"2 mV RMS sensor noise (0.2 K), 30 min",1800,3,0,none,RUN,45.031,18000,117e200afddab791
+reset_recovery,"open at 200 s, RESET refused, repair, RESET, restart",450,4,1,SENSOR_LOW,RUN,44.8957,4500,f44ef658d2790c5b
+range_limits,setpoint limits and commands in the wrong state,20,2,0,none,IDLE,25,200,7074c541bd83887e
