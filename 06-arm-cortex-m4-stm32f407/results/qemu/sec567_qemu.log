@@ -1,0 +1,16 @@
+$ -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native -icount shift=0 -serial null -serial stdio -kernel sec567_qemu.elf
+SEC567 start (QEMU netduinoplus2 / STM32F405 model)
+BRR=139
+PASS pending IRQ not taken while disabled in NVIC
+PASS enabled IRQ masked by PRIMASK
+PASS IRQ taken after PRIMASK cleared, pending bit cleared
+PASS SysTick_Config accepted
+systick_count=10
+PASS SysTick handler ran 10 times
+PASS timer_timebase(16 MHz, 1 kHz)
+tim2_count=5
+TIM2_PSC=0
+TIM2_ARR=15999
+PASS TIM2 update interrupt ran 5 times
+SEC567_RESULT PASS
+exit code: 0

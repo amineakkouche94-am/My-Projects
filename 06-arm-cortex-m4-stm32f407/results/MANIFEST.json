@@ -1,0 +1,54 @@
+{
+  "project": "arm-cortex-m4-stm32f407",
+  "generated_utc": "2026-12-17T17:51:22Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "node": "v22.23.5",
+    "pytest": "pytest 9.1.1"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/host_tests.txt",
+      "bytes": 51,
+      "sha256": "4669474d47a3facfd782d373a09b2105ac74263fb6db1ddb01dd5f83ee241c14"
+    },
+    {
+      "path": "results/pytest.txt",
+      "bytes": 99,
+      "sha256": "6648406c61f5e09a6ad1bf412fe778d51e502c69e13528219649319a30ad6569"
+    },
+    {
+      "path": "results/qemu/sec1_lab1_qemu.log",
+      "bytes": 157,
+      "sha256": "69948105823da9da1109f3d3a26c24f0d4f46c8265401c8c667d6d6a63ed7ed9"
+    },
+    {
+      "path": "results/qemu/sec2_lab2.log",
+      "bytes": 207,
+      "sha256": "da8ea8751a7b456fe74853ff79e7e4677e3fc3dd4ae2265931ddcb57412f4464"
+    },
+    {
+      "path": "results/qemu/sec2_lab2_forcefail.log",
+      "bytes": 291,
+      "sha256": "07c4c7116790b60b15526818adb450bf127062c770b7181b41d414e071f91936"
+    },
+    {
+      "path": "results/qemu/sec567_qemu.log",
+      "bytes": 583,
+      "sha256": "e36ad278b4a84cd7180f160052a040e139e24ebe3806a026df9e68da9209b3be"
+    },
+    {
+      "path": "results/sec1_footprint.txt",
+      "bytes": 247,
+      "sha256": "f59443eef76c9a3ca24fa9669a900ea470b521b9f6c27f6c9a6644dcf13ef30b"
+    }
+  ]
+}

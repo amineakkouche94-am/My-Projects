@@ -1,0 +1,5 @@
+$ -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native -icount shift=0 -serial null -kernel sec2_lab2.elf
+checks 0x0000002A
+failures 0x00000000
+SEC2_RESULT PASS
+exit code: 0

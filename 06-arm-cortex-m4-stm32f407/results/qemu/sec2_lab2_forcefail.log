@@ -1,0 +1,7 @@
+$ -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native -icount shift=0 -serial null -kernel sec2_lab2_forcefail.elf
+FAIL forced failure (test of the test) got 0x00000000
+     exp 0x00000001
+checks 0x0000002B
+failures 0x00000001
+SEC2_RESULT FAIL
+exit code: 1

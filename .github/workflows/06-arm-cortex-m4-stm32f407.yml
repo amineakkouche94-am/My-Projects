@@ -1,0 +1,27 @@
+name: "06 · Cortex-M4 labs"
+on:
+  push:
+    paths: ["06-arm-cortex-m4-stm32f407/**", ".github/workflows/06-arm-cortex-m4-stm32f407.yml"]
+  pull_request:
+    paths: ["06-arm-cortex-m4-stm32f407/**", ".github/workflows/06-arm-cortex-m4-stm32f407.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: 06-arm-cortex-m4-stm32f407
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain and emulators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm python3-pytest python3-pip
+          pip install --break-system-packages unicorn==2.1.4
+      - name: Build firmware (-Werror)
+        run: make firmware
+      - name: Tests (Unicorn, QEMU, host C with sanitizers, ELF checks)
+        run: python3 -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: 06-arm-cortex-m4-stm32f407/results/}

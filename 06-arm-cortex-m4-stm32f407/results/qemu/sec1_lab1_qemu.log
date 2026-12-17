@@ -1,0 +1,2 @@
+$ -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native -icount shift=0 -serial null -kernel sec1_lab1_qemu.elf
+exit code: 0

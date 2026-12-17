@@ -1,0 +1,4 @@
+GNU build of sec1_lab1.elf (arm-none-eabi-gcc 13.2)
+code(.text)=96 ro(.isr_vector+.rodata)=392 rw(.data)=0 zi(.bss+.heap+.stack)=1540
+Original Keil uVision 5 Lab1 values (as recorded in the lab report):
+code=144 ro-data=412 rw-data=0 zi-data=1536
