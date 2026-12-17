@@ -1,0 +1,12 @@
+Number of records: 20
+Missing consumption values: 16
+Valid finite numbers: 4
+Positive readings kept: 4
+Meters listed: 5; meters with at least one reading: 1 ['EP ENTREE O/AISSA']
+Total consumption by selected meter: {'EP ENTREE O/AISSA': 256100}
+Selected meter: EP ENTREE O/AISSA years [2019, 2020, 2021, 2022] readings [77685, 69386, 59526, 49503]
+Moving average, window 2, prefix sums: [73535.5, 64456.0, 54514.5]
+Moving average, window 2, direct     : [73535.5, 64456.0, 54514.5] | same result: True
+Moving sum, window 2, sliding: [147071, 128912, 109029] | naive: [147071, 128912, 109029] | same result: True
+Population variance, Welford       : 111616351.50000004
+Population variance, E[x^2]-E[x]^2 : 111616351.5

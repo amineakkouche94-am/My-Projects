@@ -1,0 +1,16 @@
+== python3.10 (uv-managed CPython 3.10.20)
+matplotlib: no
+Ran 73 tests in 0.031s
+OK (skipped=1)
+== python3.11
+matplotlib: no
+Ran 73 tests in 0.025s
+OK (skipped=1)
+== python3.12
+matplotlib: no
+Ran 73 tests in 0.025s
+OK (skipped=1)
+== python3.13
+matplotlib: yes
+Ran 73 tests in 0.270s
+OK

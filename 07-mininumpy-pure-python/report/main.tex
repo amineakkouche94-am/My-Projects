@@ -1,0 +1,310 @@
+\documentclass{eng-report}
+\input{generated_numbers.tex}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\reporttitle{Mini NumPy: an Array Library Written by Hand in Pure Python}
+\reportsubtitle{Flat storage, broadcasting, algorithm twins, stable statistics and a fair benchmark, rebuilt from the project's companion book and verified}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{\TestCount\ tests pass \textbullet\ \MutKilled/\MutTotal\ injected faults detected \textbullet\ Python \PyVersions}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/07-mininumpy-pure-python}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{07-mininumpy-pure-python}}}
+\shorttitle{Mini NumPy in pure Python}
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+The package \texttt{mininum} is a small NumPy-like library written in pure Python (course \emph{Programming},
+Option~A: NumPy forbidden). The project is documented in a 44-page companion book that covers every file, function
+and test name; this 2026 edition is rebuilt from it. It passes the \TestCount\ tests named in the book, detects
+\MutKilled\ of \MutTotal\ injected faults, installs as a wheel, and reproduces the measurements the book reports.
+The demo dataset holds 4 of its 20 readings (Section~\ref{sec:demo}); benchmark ratios are compared with the book.
+\end{notebox}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Tool}\\
+\midrule
+Unit tests & \TestCount\ of \TestCount\ pass on Python \PyVersions; \AssertCount\ assertions & unittest\\
+Fault injection & \MutKilled\ of \MutTotal\ injected faults detected & mutation script\\
+Packaging & wheel (\WheelBytes\ bytes) installs in a fresh venv; \PkgTests\ tests pass against it & pip, venv\\
+Book agreement & \BookMatch\ match, \BookMismatch\ mismatch; \BookNotComputable\ more need the full dataset & book check\\
+Benchmark & speed-ups \SpPair$\times$ (pair sum) to \SpMat$\times$ (matrix ikj) over the naive twins & benchmark\\
+Demo & runs end to end: console report and 4 charts & demo.py\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Context and method}
+The companion book (\emph{Mini NumPy, line by line}, 44~pages) explains the architecture, every file and
+every function. For each function it gives a card with the line range, the first line of each block, what the
+block does, why it exists and its cost. It names all \TestCount\ test methods and prints the results of the demo and the benchmark.
+The 2026 edition treats the book as a specification:
+\begin{enumerate}
+  \item same modules, function names, signatures, error types and algorithms as the function cards;
+  \item tests whose names and intent are the \TestCount\ listed in the book (diffed name by name);
+  \item checks against every number the book prints, done automatically (\texttt{scripts/check\_against\_book.py}).
+\end{enumerate}
+Where the book is silent, choices are recorded as decisions DD-09 to DD-12 (\texttt{docs/design-decisions.md}).
+
+\section{The Array: one flat list and a shape}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.9cm,y=0.8cm,font=\sffamily\small]
+  \foreach \v [count=\i from 0] in {1,2,3,4,5,6} {
+    \pgfmathtruncatemacro{\r}{\i/3}\pgfmathtruncatemacro{\c}{mod(\i,3)}
+    \node[draw=lineGrey,fill=lightBlue,minimum size=0.75cm] at (\c,-\r) {\v};
+    \node[draw=lineGrey,fill=paleYellow,minimum size=0.75cm] at (5+\i,-0.5) {\v};
+    \node[font=\sffamily\scriptsize,text=inkSoft] at (5+\i,-1.2) {\i};
+  }
+  \node[font=\sffamily\scriptsize,text=inkSoft,anchor=east] at (-0.5,0) {$i=0$};
+  \node[font=\sffamily\scriptsize,text=inkSoft,anchor=east] at (-0.5,-1) {$i=1$};
+  \node[font=\sffamily\scriptsize,text=inkSoft] at (1,0.75) {what you index: \texttt{a[i, j]}, shape $(2,3)$};
+  \node[font=\sffamily\scriptsize,text=inkSoft] at (7.5,0.4) {what is stored: \texttt{a.data}, positions 0--5};
+  \draw[->,midBlue,thick] (2.6,-0.5) -- (4.4,-0.5) node[midway,above,font=\sffamily\scriptsize]{row-major};
+  \node[font=\sffamily\scriptsize] at (7.5,-1.9) {$\mathrm{position}(i,j)=3i+j$, e.g.\ \texttt{a[1,2]} $\to 5 \to 6$};
+\end{tikzpicture}
+\caption{Storage model: a $2\times3$ table is one list of six values plus the shape tuple.}
+\label{fig:storage}
+\end{figure}
+For shape $(n_0,\dots,n_{d-1})$ the position of the index $(i_0,\dots,i_{d-1})$ is $\sum_k i_k s_k$, where the strides are
+$s_{d-1}=1$ and $s_k=s_{k+1}n_{k+1}$. For example, shape $(2,3,4)$ gives the strides $(12,4,1)$, and element $(1,2,3)$ sits at position 23.
+The code never builds the strides for an access. The helper \texttt{\_flat\_index} applies Horner's rule,
+\[ \texttt{result} \leftarrow \texttt{result}\cdot n_k + i_k \qquad (k = 0,\dots,d-1), \]
+one multiply and one add per dimension, $O(d)$.
+
+\paragraph{The invariant.} $\prod_k n_k = \texttt{len(data)}$ is checked in \texttt{\_\_init\_\_} and protected afterwards.
+\begin{itemize}
+  \item \texttt{\_FlatStorage}, a \texttt{list} subclass, raises \texttt{TypeError} on every length change (append, extend, insert, pop, remove, clear, \texttt{del}, \texttt{+=}, \texttt{*=}~$k\neq1$).
+  \item A slice assignment of the wrong length raises \texttt{ValueError}.
+  \item \texttt{shape}, \texttt{size} and \texttt{ndim} are read-only properties.
+  \item Editing a value in place is allowed.
+\end{itemize}
+
+\paragraph{Indexing and slicing.} \texttt{\_\_getitem\_\_} first normalises the key to one entry per dimension. An integer picks one
+position and drops that dimension; a slice keeps it. Each combination of chosen positions is then read through
+\texttt{\_flat\_index}. Slices are \emph{copies}: changing a slice never changes the original
+(\texttt{test\_copy}), which costs $O(k)$ memory for $k$ values.
+
+\section{The element-wise engine and broadcasting}
+All eleven element-wise operations (four arithmetic operations, six comparisons and \texttt{absolute}) call one loop,
+\texttt{\_apply(left, right, rule)}:
+\begin{enumerate}
+  \item scalars and lists become Arrays;
+  \item the result shape is found by right-aligning the shapes, padding with 1s on the left, and requiring each pair of sizes to be equal or 1;
+  \item every output coordinate is mapped back to each operand, with index 0 on its size-1 dimensions.
+\end{enumerate}
+$(2,3)+(3,)$ gives $(2,3)$; $(2,1)+(3,)$ gives $(2,3)$; $(2,3)+(2,)$ raises \texttt{ValueError}. Python calls the operators
+(\texttt{\_\_add\_\_}, \texttt{\_\_rsub\_\_}, \dots). They import \texttt{operations} \emph{inside} the method, because
+\texttt{operations} imports \texttt{array} at module level and a second top-level import would create a cycle.
+
+\section{Algorithms and their naive twins}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+\toprule
+\headrow \thead{Problem} & \thead{Naive twin} & \thead{Optimised twin} & \thead{Repeated work removed by}\\
+\midrule
+Sorting & \texttt{bubble\_sort} $O(n^2)$ & \texttt{merge\_sort} $O(n\log n)$ & halving: $\log_2 n$ levels of $n$ work\\
+Duplicates & \texttt{unique\_naive} $O(n^2)$ & \texttt{unique} expected $O(n)$ & a set of values already seen\\
+Pair with sum $t$ & \texttt{pair\_sum\_naive} $O(n^2)$ & \texttt{pair\_sum} expected $O(n)$ & ask the set ``is $t-x$ there?''\\
+Moving sum & \texttt{moving\_sum\_naive} $O(nw)$ & \texttt{moving\_sum} $O(n)$ & new sum = old sum + entering $-$ leaving\\
+$q$ range sums & \texttt{range\_sums\_naive} $O(qn)$ & \texttt{range\_sums} $O(n+q)$ & prefix array, one subtraction per query\\
+Variance & \texttt{variance\_naive} $O(n)$ & \texttt{variance} $O(n)$ & Welford: no subtraction of huge numbers\\
+Matrix product & \texttt{matmul} (ijk) & \texttt{matmul\_ikj} & read $A_{ik}$ once per row: fewer index calls\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The other algorithms are:
+\begin{itemize}
+  \item binary search on sorted data, which reads the storage without copying it, so the cost stays $O(\log n)$;
+  \item quicksort with a random pivot and a three-way partition, run iteratively on the smaller side;
+  \item quickselect, expected $O(n)$, used by \texttt{median\_select};
+  \item \texttt{top\_k} with a hand-written min-heap, $O(n\log k)$;
+  \item hash-based \texttt{frequency}, \texttt{contains} and \texttt{group\_by};
+  \item a sliding-window maximum with a monotonic deque.
+\end{itemize}
+Every function copies its input first with \texttt{\_values}, so the caller's data is never modified; \texttt{test\_sorts} checks this.
+
+Two complexity claims are tested by instrumentation rather than by timing:
+\begin{itemize}
+  \item \texttt{test\_binary\_search\_uses\_logarithmic\_indexing} hands binary search a sequence of 1\,024 items that counts reads. Every search must finish in at most 11 reads.
+  \item \texttt{test\_range\_sum\_uses\_constant\_time\_indexing} gives \texttt{range\_sum} a prefix array that forbids iteration. The query must read exactly two elements.
+\end{itemize}
+
+\section{Statistics and numerical stability}
+\texttt{variance} uses Welford's one-pass update, $m_k=m_{k-1}+(x_k-m_{k-1})/k$ and
+$M_k=M_{k-1}+(x_k-m_{k-1})(x_k-m_k)$. It returns $M_n/n$ (population, the default) or $M_n/(n-1)$
+(\texttt{sample=True}). If an intermediate value overflows, the data are divided by their largest magnitude, the
+update is run again, and the result is scaled back. The textbook shortcut $E[x^2]-E[x]^2$ is kept as \texttt{variance\_naive}
+to show why it is unsafe (\cref{fig:welford}). On $10^{12}+\{1,\dots,5\}$ it returns $-134\,217\,728$, exactly the value
+the book reports as measured on the original code, while Welford returns 2.0.
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{../docs/figures/fig_welford.png}
+\caption{Relative error of the two variance formulas on $c+\{1,\dots,5\}$ (true variance 2), computed by
+\texttt{scripts/make\_figures.py}. The direct formula collapses from $c=10^{8}$; Welford is exact over the whole range.}
+\label{fig:welford}
+\end{figure}
+
+\paragraph{A defect found by the rebuilt tests.} The book's test list requires that the median of $\pm10^{308}$ ``stays finite''.
+The first version of \texttt{\_midpoint}, $a+(b-a)/2$, overflowed for $a=-10^{308}$, $b=10^{308}$, and
+\texttt{test\_extreme\_finite\_values} failed. Since $(a+b)/2$ cannot overflow when the signs differ, and $a+(b-a)/2$
+cannot overflow when they match, \texttt{\_midpoint} now chooses by sign (DD-09).
+
+\section{Linear algebra: three loop orders}
+\texttt{matmul} (i--j--k), \texttt{matmul\_ikj} and \texttt{matmul\_blocked} all compute $C_{ij}=\sum_r A_{ir}B_{rj}$.
+They are checked on a fixed case, on random matrices, and on the empty product $(2,0)\times(0,3)$. In pure Python the cache plays almost no role. What matters
+is the number of \texttt{Array.\_\_getitem\_\_} calls: $2n^3$ for ijk and $n^2+n^3$ for ikj. Counting them at $n=16$
+gives exactly 8\,192 and 4\,352, as the book states. The ratio, 1.88, explains the measured speed-up of
+\SpMat$\times$ at $64\times64$. Blocking adds loop overhead and no cache benefit: here it is \BlockedVsIkj\ times the time of ikj.
+
+\section{Data in and out, and the numbers behind a chart}
+\texttt{load\_csv} reads one column or the whole table:
+\begin{itemize}
+  \item blank fields become \texttt{None}; a short row is padded with \texttt{None};
+  \item a row with too many fields is refused, and the message names the line;
+  \item duplicate or empty header names are refused.
+\end{itemize}
+The cleaning functions keep two notions apart. \emph{Missing} means nothing was recorded (\texttt{None} or blank). \emph{Invalid} means
+something was recorded but is not a finite real number (NaN, $\pm\infty$, text, Booleans). Normalisation and the z-score
+refuse invalid input, return zeros for constant data, and rescale when the span is too large for a float.
+
+\texttt{plot.py} computes axis ranges (5\,\% padding, optionally including 0) and histogram counts; Matplotlib only draws.
+A value goes to bin $\lfloor (x-\min)/(\max-\min)\cdot k\rfloor$, clamped to $0\dots k-1$, so counting costs $O(n+k)$.
+Floating-point rounding needs care at bin edges. For example, $0.7-0.4=0.29999999999999993$ must fall in bin~3 of $[0,1]$ with 10~bins, so
+positions within 8~ulp of an integer are snapped to it (DD-10). Extreme ranges ($\pm10^{308}$, the largest float, subnormal
+gaps) widen the edges until they are strictly increasing.
+
+\section{Verification}
+\subsection{Unit tests and the 73 versus 57 question}
+\begin{center}\small
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+\headrow \thead{File} & \thead{Methods} & \thead{Assertions} & \thead{Covers}\\
+\midrule
+test\_array.py & 13 & 61 & construction, strides, indexing, invariant, mean(axis), CSV\\
+test\_operations.py & 8 & 28 & arithmetic, reflected ops, 2-D/3-D broadcasting, errors\\
+test\_algorithms.py & 12 & 56 & search, sorts, selection, hashing, prefix sums, windows, twins\\
+test\_statistics.py & 7 & 33 & summaries, Welford, extremes, describe, empty input\\
+test\_linalg.py & 9 & 25 & dot, transpose, matvec, three matmuls, zero sizes\\
+test\_io.py & 13 & 33 & CSV parsing and errors, cleaning, scaling\\
+test\_plot.py & 11 & 32 & histogram rule and extremes, axis ranges, renderers\\
+\midrule
+\textbf{Total} & \textbf{\TestCount} & \textbf{\AssertCount} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The 73 test methods carry exactly the names listed in the book. No test was written to reach a count: each checks
+the behaviour its name describes, and the fault-injection run below shows the suite can fail.
+
+\subsection{Can the tests fail? Fault injection}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+\toprule
+\headrow \thead{ID} & \thead{File} & \thead{Injected fault} & \thead{Result}\\
+\midrule
+\inputrows{mutation_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{center}
+\texttt{scripts/mutation\_check.py} copies the package and tests to a temporary folder, injects one fault, and runs the
+suite. \MutKilled\ of \MutTotal\ faults are detected (\texttt{results/mutation\_check.txt}).
+
+\subsection{Installation and interpreter versions}
+\texttt{scripts/package\_check.sh} runs four steps:
+\begin{enumerate}
+  \item it builds the wheel (\WheelBytes\ bytes);
+  \item it installs the wheel into a fresh virtual environment;
+  \item from a folder without the source tree, it confirms that the package is imported from \texttt{site-packages} and that NumPy is not loaded;
+  \item it runs the \PkgTests\ tests against the installed package.
+\end{enumerate}
+The suite passes on Python \PyVersions. The single renderer test is skipped automatically where Matplotlib is absent.
+
+\section{Benchmark}
+\texttt{benchmarks/benchmark.py} works as follows:
+\begin{itemize}
+  \item each family is timed on random data with fixed seeds (2026 + offset);
+  \item each method runs once as a warm-up, then five timed runs, and the median is kept;
+  \item peak memory is read in a separate run under \texttt{tracemalloc}, because tracing slows Python down;
+  \item slow twins stop early (bubble sort, naive unique, pair sum and range sums at $10^3$, naive moving sum at $10^4$).
+\end{itemize}
+The \texttt{--full} profile ($10^2$ to $10^6$) took \BenchSeconds~s on the container named in the console header
+(CPython 3.13.18, Linux x86\_64).
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{../docs/figures/fig_speedups.png}
+\caption{Speed-ups measured here (\texttt{results/speedups.csv}) next to the values printed in the book (original code, another machine).}
+\label{fig:speedups}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{../docs/figures/fig_runtime_loglog.png}
+\caption{Median runtime against input size (log--log). A slope of 1 means $O(n)$, a slope of 2 means $O(n^2)$. For example, multiplying $n$ by 10
+multiplies the naive moving sum by about 120 (\NaiveMovingThousand~s $\to$ \NaiveMovingTenK~s).}
+\label{fig:loglog}
+\end{figure}
+The ordering and the orders of magnitude of the book are reproduced. Sorting matches exactly (25$\times$). Pair sum
+(\SpPair$\times$ vs 467$\times$) and moving sum (\SpMoving$\times$ vs 161$\times$) are lower here. The duplicate and
+range-sum gains are higher. Differences of this size are expected from different hardware, Python builds and code details, which is why seconds are not compared.
+Python's built-in \texttt{sorted}, written in C, remains about 12 times faster than \texttt{merge\_sort} at $n=10^6$ (\SortedMillion~s vs
+\MergeMillion~s), the same limit the book states.
+
+\section{The demo}\label{sec:demo}
+The demo follows the book's six steps on the public-lighting dataset: load, clean, describe, group by meter and year,
+compare twins, draw four charts. The book cites the dataset as five meters in Ouled Aissa (Boumerdès), 2019--2022, from the
+Algerian Cour des comptes \emph{Rapport annuel 2024}, p.~243.
+\begin{notebox}[Dataset]
+The bundled file keeps the 20-row layout with four readings, those of meter EP~ENTREE~O/AISSA. They were derived from values the book prints: the 2019 reading, 77\,685~kWh, and the
+window-2 moving sums [147\,071, 128\,912, 109\,029]. Their total, 256\,100~kWh, equals the meter total the book prints,
+which confirms the derivation. The other 16 cells are blank, and the pipeline counts them as missing. No value was estimated.
+\end{notebox}
+\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[numbers=none,caption={Excerpt of \texttt{results/demo/demo\_console.txt} (verbatim lines).}]{demo_excerpt.txt}
+\end{minipage}
+\texttt{scripts/check\_against\_book.py} compares the run with the book (\texttt{results/book\_check.md}):
+\begin{itemize}
+  \item 7 checks of the book's internal consistency, for example that the yearly totals sum to 601\,007 and that $z=2.35$ follows from the printed mean and standard deviation;
+  \item 4 library reproductions;
+  \item 6 data checks: these confirm the derivation and are not independent;
+  \item 10 data checks (mean, median, histogram, yearly totals) that remain \emph{not computable} until the 16 readings are restored.
+\end{itemize}
+In total, \BookMatch\ checks match and \BookMismatch\ mismatch.
+
+\section{Design limits and next steps}\label{sec:next}
+\begin{itemize}
+  \item \textbf{Line numbers} differ slightly from the book; the differences are listed in the companion update notes in \texttt{docs/}.
+  \item \textbf{Data:} add the 16 remaining readings from the cited report, then rerun the book check on the complete file.
+  \item \textbf{Scope:} an educational library. Every value is a Python object, slicing copies, broadcasting is limited, and there is no fancy or Boolean indexing.
+  \item \textbf{Hashing:} expected $O(1)$ per look-up on average.
+  \item \textbf{Benchmark:} one machine, one moment.
+  \item \textbf{Next improvements:} views instead of copies, compact numeric storage (\texttt{array} module), and more broadcasting rules.
+\end{itemize}
+
+\section{Reproduce}
+\begin{lstlisting}[language=bash,numbers=none]
+make all              # 73 tests, demo, book check, mutation check, wheel check, figures, manifest
+make benchmark-full   # about 3 minutes
+make report           # this PDF (XeLaTeX)
+\end{lstlisting}
+Every number in this report is read from \texttt{results/} by \texttt{scripts/gen\_report\_numbers.py}. SHA-256 hashes of the
+result files are in \texttt{results/MANIFEST.md}. A GitHub Actions workflow runs the tests on Python 3.10--3.13.
+
+\appendix
+\section{File origin}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Files} & \thead{Origin}\\
+\midrule
+\texttt{mininum/*.py}, \texttt{tests/*.py} & 2026 edition, written from the function cards and test list of the companion book\\
+\texttt{examples/demo.py}, \texttt{benchmarks/benchmark.py} & Same steps and benchmark families as the book; demo split into \texttt{compute()} and \texttt{main()}\\
+\texttt{examples/boumerdes\_consumption.csv} & 4 values derived from the book, 16 blank (\texttt{examples/DATA.md})\\
+\texttt{scripts/*} & Written for this edition (checks, figures, packaging, mutation)\\
+\texttt{results/*} & Produced by the scripts above; hashes in \texttt{results/MANIFEST.md}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

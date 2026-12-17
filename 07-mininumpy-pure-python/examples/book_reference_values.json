@@ -1,0 +1,22 @@
+{
+  "_source": "Values printed in Mini_NumPy_Line_by_Line_Book.pdf (44 pages, 2026-12-05), pages 5, 32-33, 40-41. The book states they were produced by running the original project code on the original 20-row CSV, which is not available in this workspace.",
+  "records": 20,
+  "missing": 0,
+  "total_kwh": 601007,
+  "mean_kwh": 30050.35,
+  "std_kwh_rounded": 20299.78,
+  "median_kwh": 24275.5,
+  "variance_welford_repr": "412081136.7274999",
+  "variance_naive_repr": "412081136.72749996",
+  "yearly_totals_kwh": {"2019": 199410, "2020": 159636, "2021": 132651, "2022": 109310},
+  "largest_meter": "EP ENTREE O/AISSA",
+  "largest_meter_total_kwh": 256100,
+  "flagged_reading": {"meter": "EP ENTREE O/AISSA", "year": 2019, "kwh": 77685, "z_rounded": 2.35},
+  "histogram_counts_6_bins": [8, 4, 3, 2, 1, 2],
+  "selected_meter": "EP ENTREE O/AISSA",
+  "selected_meter_moving_average_w2": [73535.5, 64456.0, 54514.5],
+  "selected_meter_moving_sum_w2": [147071, 128912, 109029],
+  "meter_order_in_bar_chart": ["EP OULED AISSA", "VIL OULED BOUSSADA", "E-P CHALETS O AISSA", "EP ENTREE O/AISSA", "EP OULED LARBAA"],
+  "flagged_reading_position_in_array": 12,
+  "flagged_reading_csv_line": 14
+}

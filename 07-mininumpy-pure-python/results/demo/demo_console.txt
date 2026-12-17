@@ -1,0 +1,34 @@
+DATA SOURCE: Cour des comptes (Algeria), Rapport annuel 2024, printed p. 243, as cited by the project;
+five selected public-lighting meters in Ouled Aissa (Boumerdes), annual readings 2019-2022, kWh.
+Not the consumption of the whole wilaya. See examples/DATA.md for what this file contains.
+
+Number of records: 20
+Missing consumption values: 16
+Records without missing values: 4
+Valid finite numbers: 4
+Positive readings kept: 4
+Meters listed: 5; meters with at least one reading: 1 ['EP ENTREE O/AISSA']
+
+Descriptive statistics: {'count': 4, 'sum': 256100, 'mean': 64025.0, 'median': 64456.0, 'variance': 111616351.5, 'std': 10564.864, 'min': 49503, 'max': 77685}
+Sorted readings (merge_sort): [49503, 59526, 69386, 77685]
+Unusual readings (|z| > 2): none
+
+Total consumption by selected meter: {'EP ENTREE O/AISSA': 256100}
+Selected meter: EP ENTREE O/AISSA years [2019, 2020, 2021, 2022] readings [77685, 69386, 59526, 49503]
+Moving average, window 2, prefix sums: [73535.5, 64456.0, 54514.5]
+Moving average, window 2, direct     : [73535.5, 64456.0, 54514.5] | same result: True
+Moving sum, window 2, sliding: [147071, 128912, 109029] | naive: [147071, 128912, 109029] | same result: True
+
+Total recorded consumption per year (1 of 5 meters): {2019: 77685, 2020: 69386, 2021: 59526, 2022: 49503}
+Population variance, Welford       : 111616351.50000004
+Population variance, E[x^2]-E[x]^2 : 111616351.5
+
+THEORETICAL COMPLEXITIES
+  load_csv, cleaning, z_score, describe without median: O(n)
+  merge_sort and median: O(n log n) time, O(n) memory
+  group_by and unique (hash tables): expected O(n)
+  moving_sum / moving_average: O(n) versus naive O(n w)
+  Welford variance: O(n) time, O(1) extra memory
+  histogram_data: O(n + k) for k bins
+
+Charts saved: demo_line.png, demo_scatter.png, demo_bar.png, demo_histogram.png in demo/

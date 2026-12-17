@@ -1,0 +1,20 @@
+python: Python 3.13.18
+wheel: mininum-1.0.0-py3-none-any.whl (18855 bytes)
+  mininum/__init__.py
+  mininum/algorithms.py
+  mininum/array.py
+  mininum/io.py
+  mininum/linalg.py
+  mininum/operations.py
+  mininum/plot.py
+  mininum/statistics.py
+  mininum-1.0.0.dist-info/licenses/LICENSE
+  mininum-1.0.0.dist-info/METADATA
+  mininum-1.0.0.dist-info/WHEEL
+  mininum-1.0.0.dist-info/top_level.txt
+  mininum-1.0.0.dist-info/RECORD
+installed package: <venv>/lib/python3.13/site-packages/mininum/__init__.py version 1.0.0
+numpy imported by mininum: no
+Ran 73 tests in 0.256s
+
+OK

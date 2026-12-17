@@ -1,0 +1,7 @@
+comparison,n,slow_s,fast_s,measured_speedup,book_speedup
+"Pair sum, hash set",1000,0.0177198,7.2866e-05,243.2,467
+"Moving sum, sliding window",10000,0.39621,0.00393469,100.7,161
+"Sorting, merge vs bubble",1000,0.030906,0.0012372,25.0,25
+"Duplicates, hash set",1000,0.0036968,0.000121219,30.5,21
+"Range sums, prefix sums",1000,0.0183922,0.000707733,26.0,19
+"Matrix product, ikj order",64,0.728918,0.40576,1.8,1.9

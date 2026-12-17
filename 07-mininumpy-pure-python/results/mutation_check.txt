@@ -1,0 +1,15 @@
+Mutation check: each injected fault must make the unittest suite fail.
+
+baseline (no fault): pass
+M1 KILLED   array.py       address formula: Horner step replaced by a wrong weighting; failing: test_indexing, test_mean, test_row_column, test_matrix_add, test_matrix_multiply_randomized_variants_agree, test_matrix_multiply_variants, test_matrix_vector, test_transpose, test_addition_sum_identity, test_arithmetic, test_broadcasting, test_comparisons, test_division_by_zero, test_reverse_operations, test_three_dimensional_broadcasting, test_general_dimensional_strides, test_identity_and_diagonal
+M2 KILLED   array.py       storage invariant: append no longer blocked; failing: test_storage_invariant_is_protected
+M3 KILLED   operations.py  broadcasting: size-1 stretch on the left operand lost; failing: test_broadcasting, test_reverse_operations
+M4 KILLED   algorithms.py  sliding window: wrong value leaves the window; failing: test_naive_and_optimized_pairs, test_windows
+M5 KILLED   algorithms.py  pair_sum: a value can pair with itself; failing: test_hash_operations, test_naive_and_optimized_pairs
+M6 KILLED   statistics.py  Welford update: uses the old deviation twice; failing: test_transformations, test_basic_statistics, test_describe, test_even_median_and_sample_variance, test_extreme_finite_values, test_welford_is_more_stable_for_large_offsets
+M7 KILLED   statistics.py  even-length median: upper middle returned; failing: test_even_median_and_sample_variance
+M8 KILLED   io.py          CSV: blank field no longer read as missing; failing: test_csv_column
+M9 KILLED   plot.py        histogram: rounding snap removed; failing: test_histogram_floating_point_bin_boundary
+M10 KILLED   linalg.py      matmul_ikj: result stored transposed; failing: test_matrix_multiply_randomized_variants_agree, test_matrix_multiply_variants
+
+killed 10 / 10

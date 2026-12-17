@@ -1,0 +1,169 @@
+{
+  "project": "mininumpy-pure-python",
+  "generated_utc": "2026-12-17T17:51:22Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "node": "v22.23.5",
+    "pytest": "pytest 9.1.1"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/benchmark/benchmark_console.txt",
+      "bytes": 2759,
+      "sha256": "6243565150dbcecb2c5f8e370cc08e2f5edc1397b40e1aec90b87ea353728ade"
+    },
+    {
+      "path": "results/benchmark/benchmark_duplicates.png",
+      "bytes": 65350,
+      "sha256": "f230140d86605b7cec0e89ea676ca0d35fc2a787af31580fc4a4da12fe5f9261"
+    },
+    {
+      "path": "results/benchmark/benchmark_matrix_multiplication.png",
+      "bytes": 71359,
+      "sha256": "883fc90c2abc26723315449a25de6920de73fedb53459ad1bc6ae59dff6991f3"
+    },
+    {
+      "path": "results/benchmark/benchmark_moving_sum.png",
+      "bytes": 55631,
+      "sha256": "88d52195599e33cdaf945c818053a9180f94b96e8849a498bf3d0c750acb72f3"
+    },
+    {
+      "path": "results/benchmark/benchmark_pair_sum.png",
+      "bytes": 54348,
+      "sha256": "212467b7fb3918aec93f7f223d632d4ed441fcb86be4446b065e8a68e9434065"
+    },
+    {
+      "path": "results/benchmark/benchmark_range_sums.png",
+      "bytes": 54530,
+      "sha256": "b4cd3e9906542bcabf70dd7429365f51b3760d3cf6c54238b5cb17f4bb35cd73"
+    },
+    {
+      "path": "results/benchmark/benchmark_results.csv",
+      "bytes": 2389,
+      "sha256": "b4cd8d2cdef0247be51fc12ae22c8277bf093295b1b7f16ad1bee4ac64218827"
+    },
+    {
+      "path": "results/benchmark/benchmark_sorting.png",
+      "bytes": 79588,
+      "sha256": "6cb4618913691f5e08c590540587fb429bbdcc592f818b3ba4a0923e927a080f"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_console.txt",
+      "bytes": 3094,
+      "sha256": "b325e3ca2cc5e5afba22fb16a14901f5e2863279a219f980a3c9267863bbed04"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_duplicates.png",
+      "bytes": 68672,
+      "sha256": "dd0d58208f01dca05b10fc1d4561ab1d152e34c56fc0466d27296019909b852e"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_matrix_multiplication.png",
+      "bytes": 68813,
+      "sha256": "a180ffa8d506fc95088e8aceddc50dda1253e4501e256acd947fc15b7624159c"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_moving_sum.png",
+      "bytes": 56846,
+      "sha256": "4f2df007fd2eb4b61abd38b99652f9e1a8d2cfc0d58810d3f78abcefba682763"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_pair_sum.png",
+      "bytes": 56325,
+      "sha256": "14516ba387f86970908044ad8e24499c3c377cad4842ec03a1b39564a55828c1"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_range_sums.png",
+      "bytes": 54682,
+      "sha256": "a70816e97fb4d04733e44d55eeb34d1bb88f127359723081cf4c89e7c758a1d4"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_results.csv",
+      "bytes": 2727,
+      "sha256": "861eba2c3c1f79b6731d9c74a65785f2e020c1621a647af46c0717e2c6fbe64e"
+    },
+    {
+      "path": "results/benchmark_full/benchmark_sorting.png",
+      "bytes": 78864,
+      "sha256": "671af1a5b6e2adc4c7aa8f9102ce0a98fe9e351df41cb555f69b317d8aa21d6d"
+    },
+    {
+      "path": "results/book_check.md",
+      "bytes": 2826,
+      "sha256": "6945ac7483da536bcf5bed41ce53da7d267c1ddffcf23bbec5c6e39c53cfea6d"
+    },
+    {
+      "path": "results/demo/demo_bar.png",
+      "bytes": 34091,
+      "sha256": "5d01c7c3be70e84c7b441d64aa421901bd1e89891403f9de99ceb01fd9761a34"
+    },
+    {
+      "path": "results/demo/demo_console.txt",
+      "bytes": 1829,
+      "sha256": "dc643cccd862e0a968976858df995101a8cb71336083c57f42e451ae1acea13f"
+    },
+    {
+      "path": "results/demo/demo_histogram.png",
+      "bytes": 33458,
+      "sha256": "b2a08c5b66d799264655feeb142e80f38d8d2b9943abf1c54aba84aa91d8f81e"
+    },
+    {
+      "path": "results/demo/demo_line.png",
+      "bytes": 44986,
+      "sha256": "50f8c17151a2568a53c000cb3c8a38e40836c063998cb3ce523ac5cded3ebf6e"
+    },
+    {
+      "path": "results/demo/demo_scatter.png",
+      "bytes": 37085,
+      "sha256": "fa9922b329d4299296fa3531b178e205e0f1100f62594d3b98499c964899c041"
+    },
+    {
+      "path": "results/mutation_check.txt",
+      "bytes": 1853,
+      "sha256": "d1edc43ba9284309419b08a10ff5e0548fb6b3366bc765ae828d3d7328386f9c"
+    },
+    {
+      "path": "results/package_check.txt",
+      "bytes": 571,
+      "sha256": "63509bdf7439c2ceb6db0f56569aeaa117f0f84e2f5a19de5bbe8a9fdb84ef27"
+    },
+    {
+      "path": "results/python_versions.txt",
+      "bytes": 286,
+      "sha256": "5adf363ff958efffc893146cc68648ff5b20aac763d759d960198d3a7d83c83a"
+    },
+    {
+      "path": "results/speedups.csv",
+      "bytes": 419,
+      "sha256": "2a89fb960d2b9f44d1a35c1336440d3cd3f9c5de1763c83d1e9866eb20fdb6d2"
+    },
+    {
+      "path": "results/unittest.txt",
+      "bytes": 6379,
+      "sha256": "794da149273cbc69c58e6b69593629dfdd89397c99193826191f97b5b7e3275c"
+    },
+    {
+      "path": "docs/figures/fig_runtime_loglog.png",
+      "bytes": 210352,
+      "sha256": "d8c30579a0e4c65da37d7dd6bc6d03676f3df06f2e5b23e6eb66c2b242d25a31"
+    },
+    {
+      "path": "docs/figures/fig_speedups.png",
+      "bytes": 127996,
+      "sha256": "8150d042f55c3c63932a591f55aea4adcb55239201c30372b69dedca694a02bb"
+    },
+    {
+      "path": "docs/figures/fig_welford.png",
+      "bytes": 76485,
+      "sha256": "d576f900b7e887b0e8aa585fa4b92b151eda0ab7258c8e2c07ccc5948825cfd9"
+    }
+  ]
+}
