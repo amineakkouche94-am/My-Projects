@@ -1,0 +1,47 @@
+{
+ "name": "S16_lshh_wire_break",
+ "title": "High-high switch wire broken",
+ "checks": [
+  {
+   "cid": "S16_lshh_wire_break.01",
+   "req": "REQ-12",
+   "text": "broken LSHH wire reads as tripped (fail-safe NC contact): IL3 active at once",
+   "passed": true,
+   "observed": "0.15 s"
+  },
+  {
+   "cid": "S16_lshh_wire_break.02",
+   "req": "REQ-12",
+   "text": "disagreement with LT-201 (level 50 %) trips the unit after 2 s",
+   "passed": true,
+   "observed": "2.13 s"
+  },
+  {
+   "cid": "S16_lshh_wire_break.03",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 8.5"
+  },
+  {
+   "cid": "S16_lshh_wire_break.04",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S16_lshh_wire_break.05",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 50.0
+ },
+ "duration_s": 9.0,
+ "error": ""
+}

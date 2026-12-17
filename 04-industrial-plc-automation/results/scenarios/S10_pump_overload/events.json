@@ -1,0 +1,30 @@
+{
+ "rig": [
+  [
+   2.16,
+   "PLC runtime started"
+  ],
+  [
+   7.96,
+   "fault pump_overload repaired"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   7.21,
+   "inject pump_overload"
+  ],
+  [
+   7.96,
+   "clear pump_overload"
+  ]
+ ]
+}

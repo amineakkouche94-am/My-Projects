@@ -1,0 +1,54 @@
+{
+ "name": "S18_hmi_comm_loss",
+ "title": "HMI connection lost during transfer",
+ "checks": [
+  {
+   "cid": "S18_hmi_comm_loss.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.21 s"
+  },
+  {
+   "cid": "S18_hmi_comm_loss.02",
+   "req": "REQ-15",
+   "text": "losing the HMI does not disturb the running sequence (pump kept transferring)",
+   "passed": true,
+   "observed": "48 samples without HMI"
+  },
+  {
+   "cid": "S18_hmi_comm_loss.03",
+   "req": "REQ-15",
+   "text": "after reconnection the HMI reads live data again (PLC heartbeat advanced ~50/s)",
+   "passed": true,
+   "observed": "heartbeat +268"
+  },
+  {
+   "cid": "S18_hmi_comm_loss.04",
+   "req": "REQ-15",
+   "text": "commands work again after reconnection (STOP accepted)",
+   "passed": true,
+   "observed": "1"
+  },
+  {
+   "cid": "S18_hmi_comm_loss.05",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S18_hmi_comm_loss.06",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 33.27
+ },
+ "duration_s": 12.1,
+ "error": ""
+}

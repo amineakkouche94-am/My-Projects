@@ -1,0 +1,55 @@
+{
+ "name": "S09_pump_no_start",
+ "title": "Pump fails to start (no run feedback)",
+ "checks": [
+  {
+   "cid": "S09_pump_no_start.01",
+   "req": "REQ-11",
+   "text": "pump without run feedback trips P101_FEEDBACK 2 s after the start command",
+   "passed": true,
+   "observed": "2.02 s after TRANSFER"
+  },
+  {
+   "cid": "S09_pump_no_start.02",
+   "req": "REQ-11",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 7.93 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S09_pump_no_start.03",
+   "req": "REQ-14",
+   "text": "first-out is P101_FEEDBACK (5)",
+   "passed": true,
+   "observed": "5"
+  },
+  {
+   "cid": "S09_pump_no_start.04",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 10.88"
+  },
+  {
+   "cid": "S09_pump_no_start.05",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S09_pump_no_start.06",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "pump_feedback_detect_s": 2.02,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 20.0
+ },
+ "duration_s": 11.4,
+ "error": ""
+}

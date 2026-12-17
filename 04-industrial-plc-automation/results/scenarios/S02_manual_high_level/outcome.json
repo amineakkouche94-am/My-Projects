@@ -1,0 +1,69 @@
+{
+ "name": "S02_manual_high_level",
+ "title": "Manual mode, IL2 and T-201 overflow interlock IL3",
+ "checks": [
+  {
+   "cid": "S02_manual_high_level.01",
+   "req": "REQ-13",
+   "text": "after power-up the unit is in MANUAL, STOPPED, outputs off",
+   "passed": true,
+   "observed": "MODE 8, STATE 0"
+  },
+  {
+   "cid": "S02_manual_high_level.02",
+   "req": "REQ-05",
+   "text": "MANUAL: operator opens XV-101 from the HMI",
+   "passed": true,
+   "observed": "open at 5.73 s"
+  },
+  {
+   "cid": "S02_manual_high_level.03",
+   "req": "REQ-05",
+   "text": "MANUAL: P-101 alone is refused by interlock IL2 (no open path)",
+   "passed": true,
+   "observed": "pump coil 0, interlocks 0x02"
+  },
+  {
+   "cid": "S02_manual_high_level.04",
+   "req": "REQ-05",
+   "text": "MANUAL: XV-102 + P-101 starts the pump once the valve is open",
+   "passed": true,
+   "observed": "pump running 1.47 s after the request"
+  },
+  {
+   "cid": "S02_manual_high_level.05",
+   "req": "REQ-08",
+   "text": "IL3 stops P-101 and closes XV-102 at the T-201 overflow limit, in MANUAL too",
+   "passed": true,
+   "observed": "stopped at 14.41 s, T-201 95.27 %"
+  },
+  {
+   "cid": "S02_manual_high_level.06",
+   "req": "REQ-14",
+   "text": "T-201 high and high-high are raised as warnings (no trip)",
+   "passed": true,
+   "observed": "T201_HIGH, T201_HIGH_HIGH"
+  },
+  {
+   "cid": "S02_manual_high_level.07",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S02_manual_high_level.08",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "il3_stop_lvl201_pct": 95.27,
+  "peak_lvl101_pct": 71.0,
+  "peak_lvl201_pct": 95.28
+ },
+ "duration_s": 17.3,
+ "error": ""
+}

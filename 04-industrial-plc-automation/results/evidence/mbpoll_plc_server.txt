@@ -1,0 +1,52 @@
+mbpoll 1.0 (libmodbus) reading the OpenPLC v3 Modbus server (HMI side, TCP 5020).
+Holding register 1024 + n is %MWn; -0 means 0-based PDU addresses.
+Status words: [1034] STATE, [1035] MODE, [1036] ALARMS, [1037] UNACK, [1038] LVL101, [1039] LVL201, [1040] OUTPUTS, [1041] INPUTS, [1042] INTERLOCKS, [1043] PLC_HB, [1044] RESULT, [1045] P101_STARTS, [1046] P101_RUN_S, [1047] FIRST_OUT, [1048] SP_LOW, [1049] SP_HIGH
+
+$ mbpoll -m tcp -p 5020 -a 1 -t 4 -0 -r 1034 -c 16 -1 127.0.0.1
+mbpoll 1.0-0 - FieldTalk(tm) Modbus(R) Master Simulator
+Copyright © 2015-2019 Pascal JEAN, https://github.com/epsilonrt/mbpoll
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type 'mbpoll -w' for details.
+
+Protocol configuration: Modbus TCP
+Slave configuration...: address = [1]
+                        start reference = 1034, count = 16
+Communication.........: 127.0.0.1, port 5020, t/o 1.00 s, poll rate 1000 ms
+Data type.............: 16-bit register, output (holding) register table
+
+-- Polling slave 1...
+[1034]: 	0
+[1035]: 	8
+[1036]: 	0
+[1037]: 	0
+[1038]: 	700
+[1039]: 	200
+[1040]: 	0
+[1041]: 	29
+[1042]: 	2
+[1043]: 	232
+[1044]: 	0
+[1045]: 	0
+[1046]: 	0
+[1047]: 	65535 (-1)
+[1048]: 	300
+[1049]: 	800
+(exit code 0)
+
+$ mbpoll -m tcp -p 5020 -a 1 -t 4 -0 -r 1043 -c 1 -1 127.0.0.1
+mbpoll 1.0-0 - FieldTalk(tm) Modbus(R) Master Simulator
+Copyright © 2015-2019 Pascal JEAN, https://github.com/epsilonrt/mbpoll
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type 'mbpoll -w' for details.
+
+Protocol configuration: Modbus TCP
+Slave configuration...: address = [1]
+                        start reference = 1043, count = 1
+Communication.........: 127.0.0.1, port 5020, t/o 1.00 s, poll rate 1000 ms
+Data type.............: 16-bit register, output (holding) register table
+
+-- Polling slave 1...
+[1043]: 	301
+(exit code 0)

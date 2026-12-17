@@ -1,0 +1,30 @@
+{
+ "rig": [
+  [
+   2.17,
+   "PLC runtime started"
+  ],
+  [
+   7.53,
+   "fault lt_wire_break repaired"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   7.22,
+   "inject lt_wire_break LT101"
+  ],
+  [
+   7.53,
+   "clear lt_wire_break"
+  ]
+ ]
+}

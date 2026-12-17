@@ -1,0 +1,62 @@
+OpenPLC Runtime starting...
+Device 0
+Name: RIO1
+Protocol: 1
+Address: 127.0.0.1
+IP Port: 5502
+Baud rate: 115200
+Parity: N
+Data Bits: 8
+Stop Bits: 1
+DI Start: 0
+DI Size: 8
+Coils Start: 0
+Coils Size: 6
+IR Start: 0
+IR Size: 3
+HR Start: 0
+HR Size: 0
+
+
+Interactive Server: Listening on port 43628
+Interactive Server: waiting for new client...
+Device RIO1 is disconnected. Attempting to reconnect...
+Connected to MB device RIO1
+Persistent Storage is empty
+Setting main thread priority to RT
+Locking main thread memory
+Getting current time
+Interactive Server: Client accepted! Creating thread for the new client ID: 5...
+Interactive Server: waiting for new client...
+Interactive Server: Thread created for client ID: 5
+Interactive Server: client ID: 5 has closed the connection
+Terminating interactive server connections
+Interactive Server: Client accepted! Creating thread for the new client ID: 5...
+Interactive Server: waiting for new client...
+Interactive Server: Thread created for client ID: 5
+Issued start_modbus() command to start on port: 5020
+Server: Listening on port 5020
+Server: waiting for new client...
+Interactive Server: client ID: 5 has closed the connection
+Terminating interactive server connections
+Server: Client accepted! Creating thread for the new client ID: 5...
+Server: waiting for new client...
+Server: Thread created for client ID: 5
+Modbus Server: client ID: 5 has closed the connection
+Terminating Modbus connections thread
+Server: Client accepted! Creating thread for the new client ID: 5...
+Server: waiting for new client...
+Server: Thread created for client ID: 5
+Modbus Server: client ID: 5 has closed the connection
+Terminating Modbus connections thread
+Server: Client accepted! Creating thread for the new client ID: 5...
+Server: waiting for new client...
+Server: Thread created for client ID: 5
+Modbus Server: client ID: 5 has closed the connection
+Terminating Modbus connections thread
+Interactive Server: Client accepted! Creating thread for the new client ID: 5...
+Interactive Server: waiting for new client...
+Interactive Server: Thread created for client ID: 5
+Issued quit() command
+Server: Error accepting client!
+Terminating Server thread

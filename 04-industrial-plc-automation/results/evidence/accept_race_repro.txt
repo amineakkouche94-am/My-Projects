@@ -1,0 +1,8 @@
+OpenPLC v3 accept race (finding F-1): answered requests out of 20 on the second connection
+
+gap 0.00 s between probe and client connection: 20/20 answered
+gap 0.00 s between probe and client connection: 11/20 answered
+gap 0.00 s between probe and client connection: 10/20 answered
+gap 0.35 s between probe and client connection: 20/20 answered
+gap 0.35 s between probe and client connection: 20/20 answered
+gap 0.35 s between probe and client connection: 20/20 answered

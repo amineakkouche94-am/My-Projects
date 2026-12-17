@@ -1,0 +1,30 @@
+{
+ "rig": [
+  [
+   2.16,
+   "PLC runtime started"
+  ],
+  [
+   21.42,
+   "fault lt_stuck repaired"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   6.22,
+   "inject lt_stuck LT201"
+  ],
+  [
+   21.42,
+   "clear lt_stuck"
+  ]
+ ]
+}

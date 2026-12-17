@@ -1,0 +1,52 @@
+Generating C files...
+POUS.c
+POUS.h
+LOCATED_VARIABLES.h
+VARIABLES.csv
+Config0.c
+Config0.h
+Res0.c
+Including Siemens S7 Protocol via snap7
+Moving Files...
+Compiling for Linux
+Generating object files...
+Generating glueVars...
+varName: __IX100_0	varType: BOOL
+varName: __IX100_1	varType: BOOL
+varName: __IX100_2	varType: BOOL
+varName: __IX100_3	varType: BOOL
+varName: __IX100_4	varType: BOOL
+varName: __IX100_5	varType: BOOL
+varName: __IX100_6	varType: BOOL
+varName: __IX100_7	varType: BOOL
+varName: __IW100	varType: UINT
+varName: __IW101	varType: UINT
+varName: __IW102	varType: UINT
+varName: __QX100_0	varType: BOOL
+varName: __QX100_1	varType: BOOL
+varName: __QX100_2	varType: BOOL
+varName: __QX100_3	varType: BOOL
+varName: __QX100_4	varType: BOOL
+varName: __QX100_5	varType: BOOL
+varName: __MW0	varType: WORD
+varName: __MW1	varType: WORD
+varName: __MW2	varType: UINT
+varName: __MW3	varType: UINT
+varName: __MW10	varType: UINT
+varName: __MW11	varType: UINT
+varName: __MW12	varType: WORD
+varName: __MW13	varType: WORD
+varName: __MW14	varType: UINT
+varName: __MW15	varType: UINT
+varName: __MW16	varType: WORD
+varName: __MW17	varType: WORD
+varName: __MW18	varType: WORD
+varName: __MW19	varType: UINT
+varName: __MW20	varType: UINT
+varName: __MW21	varType: UINT
+varName: __MW22	varType: UINT
+varName: __MW23	varType: UINT
+varName: __MW24	varType: UINT
+varName: __MW25	varType: UINT
+Compiling main program...
+Compilation finished successfully!

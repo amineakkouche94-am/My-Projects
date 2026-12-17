@@ -1,0 +1,63 @@
+{
+ "name": "S13_lt201_stuck",
+ "title": "T-201 transmitter frozen during transfer",
+ "checks": [
+  {
+   "cid": "S13_lt201_stuck.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.21 s"
+  },
+  {
+   "cid": "S13_lt201_stuck.02",
+   "req": "REQ-12",
+   "text": "frozen LT-201 during transfer trips LT201_NO_RISE after the 15 s window",
+   "passed": true,
+   "observed": "15.05 s after the pump started"
+  },
+  {
+   "cid": "S13_lt201_stuck.03",
+   "req": "REQ-12",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 21.43 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S13_lt201_stuck.04",
+   "req": "REQ-08",
+   "text": "real T-201 level stayed below the high-high switch",
+   "passed": true,
+   "observed": "57.78 % (HMI shows frozen 20.0 %)"
+  },
+  {
+   "cid": "S13_lt201_stuck.05",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 22.05"
+  },
+  {
+   "cid": "S13_lt201_stuck.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S13_lt201_stuck.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "norise_detect_s": 15.05,
+  "transfer_at_s": 6.21,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 57.77
+ },
+ "duration_s": 22.6,
+ "error": ""
+}

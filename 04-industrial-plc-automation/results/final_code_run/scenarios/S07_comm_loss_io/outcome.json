@@ -1,0 +1,70 @@
+{
+ "name": "S07_comm_loss_io",
+ "title": "PLC to remote I/O communication loss and return",
+ "checks": [
+  {
+   "cid": "S07_comm_loss_io.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S07_comm_loss_io.02",
+   "req": "REQ-10",
+   "text": "PLC detects the loss (frozen I/O heartbeat) and trips COMM within 1.5 s",
+   "passed": true,
+   "observed": "1.02 s"
+  },
+  {
+   "cid": "S07_comm_loss_io.03",
+   "req": "REQ-10",
+   "text": "I/O station module watchdog de-energises its outputs within 1.5 s (no master writes)",
+   "passed": true,
+   "observed": "watchdog 1.15 s, pump stopped 1.15 s"
+  },
+  {
+   "cid": "S07_comm_loss_io.04",
+   "req": "REQ-10",
+   "text": "after the link returns, communication is healthy again but nothing restarts by itself",
+   "passed": true,
+   "observed": "comm ok after 0.10 s, STATE 9"
+  },
+  {
+   "cid": "S07_comm_loss_io.05",
+   "req": "REQ-10",
+   "text": "the OpenPLC Modbus master logged the failure and the reconnection",
+   "passed": true,
+   "observed": "reconnect attempts logged: 41"
+  },
+  {
+   "cid": "S07_comm_loss_io.06",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 14.96"
+  },
+  {
+   "cid": "S07_comm_loss_io.07",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S07_comm_loss_io.08",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "comm_loss_detect_s": 1.02,
+  "station_watchdog_s": 1.15,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 25.02
+ },
+ "duration_s": 15.5,
+ "error": ""
+}

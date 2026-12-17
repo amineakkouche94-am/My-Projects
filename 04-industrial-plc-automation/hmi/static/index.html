@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TT-100 operator HMI (virtual)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Grey, low-saturation palette: colour is reserved for abnormal conditions
+     (red = trip, amber = warning / interlock), in the spirit of high-performance HMI guidance. */
+  :root { --bg:#d4d6d8; --panel:#e6e7e8; --line:#5c6166; --ink:#1e2124; --muted:#5f656b;
+          --fill:#8b9bab; --trip:#c62828; --warn:#b26a00; --warnbg:#ffe8b3; --tripbg:#ffd6d6; --ok:#2f6f3e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.35 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:14px; padding:8px 14px; background:#c3c6c9; border-bottom:1px solid #9a9ea2; }
+  header h1 { font-size:17px; margin:0 12px 0 0; font-weight:600; }
+  .chip { padding:3px 10px; border-radius:3px; background:var(--panel); border:1px solid #a4a8ac; font-weight:600; }
+  .chip.bad { background:var(--tripbg); border-color:var(--trip); color:var(--trip); }
+  .chip.warn { background:var(--warnbg); border-color:var(--warn); color:var(--warn); }
+  .banner { margin-left:auto; font-size:12px; color:var(--muted); }
+  main { display:grid; grid-template-columns: 1fr 390px; gap:10px; padding:10px; }
+  .panel { background:var(--panel); border:1px solid #a9adb1; border-radius:4px; padding:10px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  svg text { font-family: inherit; fill: var(--ink); }
+  .tag { font-size:13px; font-weight:600; }
+  .val { font-size:13px; }
+  .small { font-size:11px; fill: var(--muted); }
+  .pipe { stroke:var(--line); stroke-width:4; fill:none; }
+  .tank { fill:#f3f3f3; stroke:var(--line); stroke-width:2; }
+  .levelfill { fill:var(--fill); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  button { font:inherit; padding:7px 8px; border:1px solid #7d8287; background:#f4f4f4; border-radius:3px; cursor:pointer; }
+  button:hover { background:#fff; }
+  button.on { background:#3d4347; color:#fff; border-color:#3d4347; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:6px; align-items:center; margin:6px 0; }
+  .row label { width:82px; color:var(--muted); }
+  input[type=number] { width:76px; padding:5px; font:inherit; border:1px solid #8b9095; border-radius:3px; }
+  .result { margin-top:8px; padding:6px 8px; background:#f4f4f4; border:1px solid #b5b9bd; border-radius:3px; min-height:30px; }
+  .result.bad { background:var(--warnbg); border-color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:4px 6px; border-bottom:1px solid #c5c8cb; }
+  th { color:var(--muted); font-weight:600; }
+  tr.trip td { background:var(--tripbg); }
+  tr.warn td { background:var(--warnbg); }
+  tr.unack td:first-child { font-weight:700; }
+  .blink { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility:hidden; } }
+  .bottom { grid-column: 1 / span 2; display:grid; grid-template-columns: 1.3fr 1fr; gap:10px; }
+  #stale { display:none; position:fixed; inset:52px 0 auto 0; margin:auto; width:540px; padding:12px; text-align:center;
+           background:var(--tripbg); border:2px solid var(--trip); color:var(--trip); font-weight:700; border-radius:4px; z-index:5; }
+  body.stale svg, body.stale .bottom, body.stale #c-mode, body.stale #c-state, body.stale #c-io { opacity:.45; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TT-100 Two-tank transfer unit</h1>
+  <span class="chip" id="c-mode">MODE</span>
+  <span class="chip" id="c-state">STATE</span>
+  <span class="chip" id="c-io">I/O</span>
+  <span class="chip" id="c-data">DATA</span>
+  <span class="banner">VIRTUAL TRAINING SYSTEM &mdash; simulated process, OpenPLC v3 runtime, Modbus TCP</span>
+</header>
+<div id="stale">PLC DATA STALE &mdash; no fresh data from the PLC for more than 2 s. Values shown are the last received.</div>
+<main>
+  <section class="panel">
+    <h2>Process overview</h2>
+    <svg id="mimic" viewBox="0 0 860 470" width="100%" role="img" aria-label="Process mimic">
+      <!-- mains to XV-101 to T-101 -->
+      <path class="pipe" d="M20 70 H150 V96"/>
+      <text x="20" y="92" class="small">from mains</text>
+      <g id="XV101" transform="translate(95,70)"></g>
+      <text x="74" y="48" class="tag">XV-101</text>
+      <!-- T-101 -->
+      <rect class="tank" x="90" y="100" width="150" height="300" rx="6"/>
+      <rect id="fill101" class="levelfill" x="92" y="398" width="146" height="0"/>
+      <line x1="90" x2="240" y1="370" y2="370" stroke="#6d7277" stroke-dasharray="4 3"/>
+      <text x="246" y="374" class="small" id="lsl-label">LSL-101 (10 %)</text>
+      <text x="100" y="128" class="tag">T-101</text>
+      <text x="100" y="146" class="small">feed tank, 60 L</text>
+      <text x="100" y="420" class="tag">LT-101</text><text x="160" y="420" class="val" id="t-lvl101">--.- %</text>
+      <g id="il-T101" transform="translate(150,430)"></g>
+      <!-- T-101 to P-101 to XV-102 to T-201 -->
+      <path class="pipe" d="M240 380 H330"/>
+      <g id="P101" transform="translate(350,380)"></g>
+      <text x="330" y="420" class="tag">P-101</text>
+      <text x="318" y="436" class="small" id="t-pump">--</text>
+      <path class="pipe" d="M370 380 H440"/>
+      <g id="XV102" transform="translate(465,380)"></g>
+      <text x="446" y="410" class="tag">XV-102</text>
+      <path class="pipe" d="M490 380 H520 V80 H600 V116"/>
+      <!-- T-201 -->
+      <rect class="tank" x="560" y="120" width="140" height="280" rx="6"/>
+      <rect id="fill201" class="levelfill" x="562" y="398" width="136" height="0"/>
+      <line id="sp-high" x1="560" x2="700" y1="0" y2="0" stroke="#2d3135" stroke-dasharray="6 4"/>
+      <line id="sp-low" x1="560" x2="700" y1="0" y2="0" stroke="#2d3135" stroke-dasharray="6 4"/>
+      <text id="sp-high-t" x="706" y="0" class="small">SP high</text>
+      <text id="sp-low-t" x="706" y="0" class="small">SP low</text>
+      <line x1="560" x2="700" y1="134" y2="134" stroke="#6d7277" stroke-dasharray="4 3"/>
+      <text x="706" y="138" class="small">LSHH-201 (95 %)</text>
+      <text x="612" y="96" class="tag">T-201</text>
+      <text x="612" y="112" class="small">day tank, 40 L</text>
+      <text x="570" y="420" class="tag">LT-201</text><text x="630" y="420" class="val" id="t-lvl201">--.- %</text>
+      <g id="il-T201" transform="translate(620,430)"></g>
+      <!-- T-201 to XV-201 to consumer -->
+      <path class="pipe" d="M700 380 H770"/>
+      <g id="XV201" transform="translate(795,380)"></g>
+      <text x="776" y="410" class="tag">XV-201</text>
+      <path class="pipe" d="M820 380 H850"/>
+      <text x="790" y="440" class="small">to consumer</text>
+      <!-- E-stop indicator -->
+      <g transform="translate(330,150)">
+        <rect id="estop-box" x="0" y="0" width="150" height="54" rx="4" fill="#f3f3f3" stroke="#6d7277"/>
+        <text x="10" y="22" class="tag">E-STOP chain</text>
+        <text x="10" y="42" class="val" id="t-estop">--</text>
+      </g>
+      <g transform="translate(330,220)">
+        <rect x="0" y="0" width="150" height="74" rx="4" fill="#f3f3f3" stroke="#6d7277"/>
+        <text x="10" y="22" class="tag">Sequence step</text>
+        <text x="10" y="44" class="val" id="t-step">--</text>
+        <text x="10" y="64" class="small" id="t-firstout"></text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <h2>Operation</h2>
+    <div class="grid2">
+      <button id="b-auto" data-cmd="AUTO">AUTO</button>
+      <button id="b-manual" data-cmd="MANUAL">MANUAL</button>
+      <button data-cmd="START">START</button>
+      <button data-cmd="STOP">STOP</button>
+      <button data-cmd="ACK">ACK alarms</button>
+      <button data-cmd="RESET">RESET trip</button>
+      <button id="b-con-on" data-cmd="CONSUMER_ON">Consumer ON</button>
+      <button id="b-con-off" data-cmd="CONSUMER_OFF">Consumer OFF</button>
+    </div>
+    <h2 style="margin-top:14px">Manual outputs (MANUAL mode only, interlocks stay active)</h2>
+    <div class="grid2" id="manual">
+      <button data-out="P101">P-101 run</button>
+      <button data-out="XV101">XV-101 open</button>
+      <button data-out="XV102">XV-102 open</button>
+      <button data-out="XV201">XV-201 open</button>
+    </div>
+    <h2 style="margin-top:14px">T-201 fill setpoints</h2>
+    <div class="row"><label for="sp-l">Start at</label><input id="sp-l" type="number" min="5" max="80" step="1"> %</div>
+    <div class="row"><label for="sp-h">Stop at</label><input id="sp-h" type="number" min="15" max="90" step="1"> %
+      <button id="b-sp" style="margin-left:auto">Apply</button></div>
+    <div class="result" id="result">Last command: --</div>
+    <h2 style="margin-top:14px">Pump statistics</h2>
+    <div id="stats" class="small">--</div>
+  </section>
+
+  <div class="bottom">
+    <section class="panel">
+      <h2>Alarm summary</h2>
+      <table><thead><tr><th>Alarm</th><th>Type</th><th>State</th><th></th></tr></thead><tbody id="alarms"></tbody></table>
+    </section>
+    <section class="panel">
+      <h2>Interlocks and event journal</h2>
+      <div id="ils" style="margin-bottom:8px"></div>
+      <table><thead><tr><th>Time</th><th>Alarm</th><th>Event</th></tr></thead><tbody id="journal"></tbody></table>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const IL_TEXT = {IL1_DRY_RUN:"IL1 dry run", IL2_NO_PATH:"IL2 no open path", IL3_T201_OVERFLOW:"IL3 T-201 overflow",
+                 IL4_T101_OVERFLOW:"IL4 T-101 overflow", IL5_ESTOP:"IL5 E-stop", IL6_T201_LOW:"IL6 T-201 low"};
+let manualSet = new Set();
+
+function valve(id, open, alarm) {
+  const fill = open ? "#3d4347" : "#ffffff", stroke = alarm ? "var(--trip)" : "#3d4347";
+  $(id).innerHTML = `<path d="M-18 -12 L0 0 L-18 12 Z M18 -12 L0 0 L18 12 Z" fill="${fill}" stroke="${stroke}" stroke-width="${alarm ? 3 : 2}"/>`;
+}
+function pump(running, alarm) {
+  const fill = running ? "#3d4347" : "#ffffff", stroke = alarm ? "var(--trip)" : "#3d4347";
+  const tri = running ? "#ffffff" : "#3d4347";
+  $("P101").innerHTML = `<circle r="20" fill="${fill}" stroke="${stroke}" stroke-width="${alarm ? 3 : 2}"/>
+     <path d="M-8 -11 L13 0 L-8 11 Z" fill="${tri}"/>`;
+}
+function level(id, pct, x, top, height) {
+  const h = Math.max(0, Math.min(100, pct)) / 100 * (height - 4);
+  const r = $(id); r.setAttribute("y", top + height - 2 - h); r.setAttribute("height", h);
+}
+function badge(id, items) {
+  $(id).innerHTML = items.map((t, i) => `<g transform="translate(${i * 92 - 46},0)"><rect width="88" height="18" rx="3"
+     fill="var(--warnbg)" stroke="var(--warn)"/><text x="6" y="13" font-size="11" fill="var(--warn)">${t}</text></g>`).join("");
+}
+function chip(id, text, cls) { const c = $(id); c.textContent = text; c.className = "chip " + (cls || ""); }
+
+async function post(url, body) {
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json();
+  const ok = j.result_code === 1 || (url.endsWith("manual") && j.result_code === 0);
+  $("result").textContent = "Last command: " + (j.result || j.error);
+  $("result").className = "result" + (ok ? "" : " bad");
+}
+document.querySelectorAll("button[data-cmd]").forEach(b => b.onclick = () => post("/api/cmd", {cmd: b.dataset.cmd}));
+document.querySelectorAll("button[data-out]").forEach(b => b.onclick = () => {
+  const o = b.dataset.out; manualSet.has(o) ? manualSet.delete(o) : manualSet.add(o);
+  post("/api/manual", {outputs: [...manualSet]});
+});
+$("b-sp").onclick = () => post("/api/setpoints", {low: +$("sp-l").value, high: +$("sp-h").value});
+
+function render(s) {
+  document.body.classList.toggle("stale", !!s.stale);
+  $("stale").style.display = s.stale ? "block" : "none";
+  chip("c-data", s.stale ? "PLC DATA STALE" : "PLC DATA LIVE", s.stale ? "bad" : "");
+  if (s.state === undefined) return;
+  const trip = s.state === "TRIP";
+  chip("c-mode", s.auto ? (s.running ? "AUTO - RUNNING" : "AUTO - STOPPED") : "MANUAL");
+  chip("c-state", s.state, trip ? "bad" : "");
+  chip("c-io", s.io_comm_ok ? "REMOTE I/O OK" : "REMOTE I/O LOST", s.io_comm_ok ? "" : "bad");
+  $("b-auto").classList.toggle("on", s.auto); $("b-manual").classList.toggle("on", !s.auto);
+  $("b-con-on").classList.toggle("on", s.consumer); $("b-con-off").classList.toggle("on", !s.consumer);
+  const act = new Set(s.alarms.filter(a => a.active).map(a => a.name));
+  valve("XV101", s.inputs.ZSO101, act.has("XV101_DISCREPANCY"));
+  valve("XV102", s.inputs.ZSO102, act.has("XV102_DISCREPANCY"));
+  valve("XV201", s.inputs.ZSO201, act.has("XV201_DISCREPANCY"));
+  pump(s.inputs.P101_RUN_FB, act.has("P101_OVERLOAD") || act.has("P101_FEEDBACK"));
+  $("t-pump").textContent = (s.inputs.P101_RUN_FB ? "RUNNING" : "STOPPED") + (s.outputs.P101_RUN ? " / cmd ON" : " / cmd OFF");
+  level("fill101", s.lvl101, 92, 100, 300); level("fill201", s.lvl201, 562, 120, 280);
+  $("t-lvl101").textContent = s.lvl101.toFixed(1) + " %"; $("t-lvl201").textContent = s.lvl201.toFixed(1) + " %";
+  $("t-lvl101").style.fill = act.has("LT101_FAULT") ? "var(--trip)" : act.has("T101_LOW") ? "var(--warn)" : "";
+  $("t-lvl201").style.fill = (act.has("LT201_FAULT") || act.has("LT201_NO_RISE")) ? "var(--trip)" : act.has("T201_HIGH") ? "var(--warn)" : "";
+  for (const [id, v] of [["sp-high", s.sp_high], ["sp-low", s.sp_low]]) {
+    const y = 120 + 280 - 2 - v / 100 * 276; $(id).setAttribute("y1", y); $(id).setAttribute("y2", y);
+    $(id + "-t").setAttribute("y", y + 4); $(id + "-t").textContent = (id === "sp-high" ? "stop " : "start ") + v.toFixed(0) + " %";
+  }
+  if (document.activeElement !== $("sp-l") && document.activeElement !== $("sp-h")) { $("sp-l").value = s.sp_low; $("sp-h").value = s.sp_high; }
+  $("t-estop").textContent = s.inputs.ES_OK ? "healthy" : "PRESSED";
+  $("t-estop").style.fill = s.inputs.ES_OK ? "" : "var(--trip)";
+  $("estop-box").setAttribute("stroke", s.inputs.ES_OK ? "#6d7277" : "var(--trip)");
+  $("t-step").textContent = s.state;
+  $("t-firstout").textContent = s.first_out ? "first-out: " + s.first_out : "";
+  const ils = Object.entries(s.interlocks).filter(([k, v]) => v).map(([k]) => k);
+  badge("il-T101", ils.filter(k => k === "IL1_DRY_RUN" || k === "IL4_T101_OVERFLOW").map(k => k.split("_")[0]));
+  badge("il-T201", ils.filter(k => k === "IL3_T201_OVERFLOW" || k === "IL6_T201_LOW").map(k => k.split("_")[0]));
+  $("ils").innerHTML = ils.length ? ils.map(k => `<span class="chip warn" style="margin:2px;display:inline-block">${IL_TEXT[k]}</span>`).join("")
+                                  : '<span class="small">No interlock active</span>';
+  document.querySelectorAll("#manual button").forEach(b => { b.disabled = s.auto; b.classList.toggle("on", manualSet.has(b.dataset.out) && !s.auto); });
+  if (s.auto) manualSet.clear();
+  $("alarms").innerHTML = s.alarms.length ? s.alarms.map(a => `<tr class="${a.trip ? "trip" : "warn"} ${a.unack ? "unack" : ""}">
+      <td>${a.name}${s.first_out === a.name ? " (first-out)" : ""}</td><td>${a.trip ? "TRIP" : "WARNING"}</td>
+      <td class="${a.unack ? "blink" : ""}">${a.active ? "ACTIVE" : "CLEARED"}${a.unack ? ", UNACK" : ""}</td>
+      <td>${a.trip && a.active ? "reset after repair" : ""}</td></tr>`).join("") : '<tr><td colspan="4" class="small">No alarm</td></tr>';
+  $("journal").innerHTML = s.journal.map(j => `<tr><td>${j.time}</td><td>${j.alarm}</td><td>${j.event}</td></tr>`).join("");
+  $("stats").textContent = `starts ${s.p101_starts}, run time ${s.p101_run_s} s, horn ${s.outputs.HORN ? "ON" : "off"}, beacon ${s.outputs.BEACON ? "ON" : "off"}`;
+}
+async function tick() {
+  try { render(await (await fetch("/api/status")).json()); } catch (e) { render({stale: true}); }
+}
+setInterval(tick, 500); tick();
+</script>
+</body>
+</html>

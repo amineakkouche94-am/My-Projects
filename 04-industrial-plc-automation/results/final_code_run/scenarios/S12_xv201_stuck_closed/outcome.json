@@ -1,0 +1,47 @@
+{
+ "name": "S12_xv201_stuck_closed",
+ "title": "Consumer valve fails to open (warning)",
+ "checks": [
+  {
+   "cid": "S12_xv201_stuck_closed.01",
+   "req": "REQ-11",
+   "text": "consumer valve failure raises the XV201_DISCREPANCY warning",
+   "passed": true,
+   "observed": "warning at 7.79 s"
+  },
+  {
+   "cid": "S12_xv201_stuck_closed.02",
+   "req": "REQ-11",
+   "text": "a warning does not trip the unit (still running, IDLE)",
+   "passed": true,
+   "observed": "STATE 1, MODE 15"
+  },
+  {
+   "cid": "S12_xv201_stuck_closed.03",
+   "req": "REQ-14",
+   "text": "the warning clears by itself once the valve works (warnings are not latched)",
+   "passed": true,
+   "observed": "cleared at 9.75 s"
+  },
+  {
+   "cid": "S12_xv201_stuck_closed.04",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S12_xv201_stuck_closed.05",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 50.0
+ },
+ "duration_s": 10.3,
+ "error": ""
+}

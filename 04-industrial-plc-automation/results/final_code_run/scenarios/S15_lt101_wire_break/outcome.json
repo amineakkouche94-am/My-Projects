@@ -1,0 +1,62 @@
+{
+ "name": "S15_lt101_wire_break",
+ "title": "T-101 transmitter loop broken",
+ "checks": [
+  {
+   "cid": "S15_lt101_wire_break.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S15_lt101_wire_break.02",
+   "req": "REQ-12",
+   "text": "LT-101 loop break (0 mA < 3.6 mA) trips LT101_FAULT within 0.5 s",
+   "passed": true,
+   "observed": "0.11 s"
+  },
+  {
+   "cid": "S15_lt101_wire_break.03",
+   "req": "REQ-12",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 7.53 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S15_lt101_wire_break.04",
+   "req": "REQ-12",
+   "text": "the HMI keeps the last good T-101 value instead of a false 0 %",
+   "passed": true,
+   "observed": "HMI 68.3 %, true 68.0 %"
+  },
+  {
+   "cid": "S15_lt101_wire_break.05",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 10.39"
+  },
+  {
+   "cid": "S15_lt101_wire_break.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S15_lt101_wire_break.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "lt_fault_detect_s": 0.11,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 23.02
+ },
+ "duration_s": 10.9,
+ "error": ""
+}

@@ -1,0 +1,48 @@
+{
+ "name": "S17_pump_welded",
+ "title": "Pump contactor welded (detection and its limit)",
+ "checks": [
+  {
+   "cid": "S17_pump_welded.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S17_pump_welded.02",
+   "req": "REQ-11",
+   "text": "welded contactor (feedback without command) trips P101_FEEDBACK about 2 s after STOP",
+   "passed": true,
+   "observed": "2.08 s"
+  },
+  {
+   "cid": "S17_pump_welded.03",
+   "req": "REQ-11",
+   "text": "the trip closes XV-102: the still-running pump is isolated, no transfer, no overflow",
+   "passed": true,
+   "observed": "XV-102 pos 0.00, pump running 1 (LIMITATION L-4)"
+  },
+  {
+   "cid": "S17_pump_welded.04",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S17_pump_welded.05",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "welded_detect_s": 2.08,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 29.01
+ },
+ "duration_s": 11.8,
+ "error": ""
+}

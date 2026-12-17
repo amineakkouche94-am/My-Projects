@@ -1,0 +1,42 @@
+{
+ "rig": [
+  [
+   2.18,
+   "PLC runtime started"
+  ],
+  [
+   7.23,
+   "I/O station link down"
+  ],
+  [
+   11.24,
+   "I/O station link restored"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   7.23,
+   "link down (station unreachable)"
+  ],
+  [
+   8.2,
+   "module watchdog: outputs de-energised"
+  ],
+  [
+   11.24,
+   "link up"
+  ],
+  [
+   11.4,
+   "module watchdog: master writes resumed"
+  ]
+ ]
+}

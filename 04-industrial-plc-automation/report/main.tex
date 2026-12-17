@@ -1,0 +1,468 @@
+\documentclass{eng-report}
+\reporttitle{Virtual Commissioning of a Two-Tank Transfer Unit}
+\reportsubtitle{An IEC 61131-3 program (Structured Text and SFC) in the OpenPLC v3 runtime, a Modbus TCP remote I/O station with a process model, an HMI, and 18 acceptance scenarios run against the live runtime}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report \textbullet\ commissioning style}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{18/18 scenarios \textbullet\ 136/136 checks \textbullet\ three complete runs \textbullet\ Modbus capture}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/04-industrial-plc-automation}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{04-industrial-plc-automation}}}
+\shorttitle{Virtual commissioning of a two-tank unit}
+\input{generated_numbers.tex}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\usetikzlibrary{arrows.meta,positioning,fit}
+\urlstyle{tt}
+\newcommand{\file}{\path}
+\let\oldtexttt\texttt\renewcommand{\texttt}[1]{\oldtexttt{\hyphenchar\font=-1 #1}}
+\setcounter{tocdepth}{1}
+\lstdefinelanguage{IECST}{morekeywords={PROGRAM,END_PROGRAM,VAR,VAR_EXTERNAL,END_VAR,IF,THEN,ELSE,ELSIF,END_IF,AND,OR,NOT,
+  INITIAL_STEP,STEP,END_STEP,TRANSITION,FROM,TO,END_TRANSITION,TRUE,FALSE,BOOL,REAL,WORD,UINT,TASK,WITH,INTERVAL,
+  PRIORITY},sensitive=true,comment=[s]{(*}{*)},morestring=[b]'}
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+The control program is written in IEC 61131-3 Structured Text and SFC, compiled by MatIEC and executed by the
+OpenPLC v3 runtime (commit \texttt{\NCommitShort}) at 50 scans per second. It talks Modbus TCP to a remote I/O station
+that carries the process model (tanks, pump, valves, transmitters, switches, the hardwired E-stop chain and nine
+fault types) and to an HMI client; the traffic is captured with tcpdump. Eighteen acceptance scenarios run against
+the live runtime, in three complete runs.
+\end{notebox}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Source}\\
+\midrule
+Acceptance scenarios & \NScenariosPassed{} of \NScenarios{} scenarios, \NChecksPassed{} of \NChecks{} checks pass;
+  two complete repeat runs: \NRepChecksPassed{} and \NFinChecksPassed{} checks & live runtime\\
+Process oracles & dry-run time 0\,s and spilled volume 0\,L in every scenario & model truth\\
+E-stop & PLC trip \NEstopTrip\,s, pump power off \NEstopPump\,s; on the wire \NWireMs\,ms from input frame to
+  outputs-off frame & tcpdump\\
+I/O link lost & PLC COMM trip \NCommDetect\,s; station watchdog \NStationWd\,s (bound 1.5\,s) & live runtime\\
+Device and sensor faults & overload \NOlDetect\,s, loop break \NLtDetect\,s, no feedback \NFbDetect\,s, valve
+  \NXvDetect\,s, welded contactor \NWelded\,s, frozen transmitter \NNoRise\,s & live runtime\\
+Modbus capture & \NFrames{} frames, 0 exceptions, \NUnmatched{} unmatched responses & tcpdump\\
+Test software & \NTests{} pytest tests pass; ruff clean & pytest\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{4mm}
+\tableofcontents
+\newpage
+
+\section{Purpose and scope}
+A commissioning report records that a control system does what its specification says, on the installed equipment,
+with every protective function tested and every open point listed. This report follows that structure for a small
+training unit, TT-100. The difference is that the equipment is virtual. The program runs in a real IEC 61131-3
+runtime and communicates through a real fieldbus protocol, but the field devices and the process are a model.
+
+The work covers the documents and steps of a PLC project:
+\begin{itemize}
+  \item a functional specification with 17 testable requirements, an I/O list, a tag list, an alarm list, an
+    interlock matrix, a cause-and-effect table and a GRAFCET (\texttt{docs/});
+  \item a structured program: function blocks, three programs, a cyclic task and a request/grant architecture;
+  \item a communication setup: the PLC is a Modbus TCP master of a remote I/O station and a Modbus TCP server
+    for the HMI;
+  \item an HMI with a process mimic, alarm summary, interlock status and a stale-data indication;
+  \item a virtual site acceptance test: 18 scenarios with \NChecks{} automatic checks, each traced to a
+    requirement, run against the live runtime in real time, then repeated.
+\end{itemize}
+What a virtual commissioning cannot replace is listed in \cref{sec:limits}.
+
+\section{The TT-100 unit}
+\subsection{Process}
+Mains water refills the feed tank T-101 (60\,L) through the valve XV-101. The pump P-101 transfers water through
+XV-102 into the day tank T-201 (40\,L). A consumer draws from T-201 through XV-201. The levels are measured by two
+4--20\,mA transmitters (LT-101, LT-201). Two independent switches back them up: LSL-101, low level at 10\,\%, and
+LSHH-201, high-high level at 95\,\%, normally closed. The pump has a run feedback contact and a thermal overload
+relay. The emergency stop chain and the overload relay open the contactor coil directly, without the PLC. All
+sizes are assumptions chosen for a training rig (\texttt{docs/process.md}).
+
+\begin{table}[H]
+\centering\small
+\caption{Field devices and their model behaviour.}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\headrow \thead{Tag} & \thead{Device} & \thead{Model behaviour}\\
+\midrule
+P-101 & transfer pump, 1.0\,L/s & flow proportional to XV-102 opening; 0.4\,s to run feedback; no flow below 5\,\%
+  in T-101 (counted as dry running)\\
+XV-101/102/201 & on/off valves, spring return & 1\,s full stroke, open limit switch only\\
+LT-101, LT-201 & level transmitters & loop current in µA; 0\,mA on wire break; can be frozen\\
+LSL-101, LSHH-201 & level switches & 10\,\% and 95\,\%; LSHH normally closed (broken wire reads tripped)\\
+E-stop, OL & safety chain, overload relay & normally closed, open the pump contactor directly\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Operating philosophy}
+The unit has two modes. In AUTO, after START, the sequence keeps T-201 between SP\_LOW (30\,\%) and SP\_HIGH
+(80\,\%), T-101 is refilled with hysteresis (40\,\% to 80\,\%) and the operator can enable the consumer. In MANUAL,
+the operator commands each output individually, and every interlock stays active. Trips latch. Recovery always
+needs four steps: repair the cause, acknowledge, RESET, then START. After a controller restart the unit comes up
+in MANUAL and STOPPED with all outputs off.
+
+\section{Control system architecture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  blk/.style={draw=lineGrey,fill=lightBlue!60,rounded corners=2pt,align=center,minimum height=12mm,text width=34mm},
+  sim/.style={blk,fill=paleYellow},
+  lnk/.style={-{Stealth[length=2mm]},draw=ink,thick}]
+\node[blk] (hmi) {HMI page (browser)};
+\node[blk,right=10mm of hmi] (hsrv) {\texttt{hmi/server.py}\\Modbus client, HTTP server};
+\node[blk,right=21mm of hsrv,fill=lightBlue] (plc) {\textbf{OpenPLC v3 runtime}\\\texttt{tt100.st}, task 20\,ms\\Modbus server :5020\\Modbus master};
+\node[sim,below=12mm of plc] (rio) {remote I/O station :5502\\6 coils, 8 DI, 3 IR\\process model, watchdog};
+\node[sim,left=21mm of rio,text width=44mm] (rig) {test rig (\texttt{tools/})\\fault injection, model truth,\\10\,Hz recorder, tcpdump};
+\draw[lnk,<->] (hmi) -- node[above]{HTTP} (hsrv);
+\draw[lnk,<->] (hsrv) -- node[above,align=center]{FC03/06/16\\every 250\,ms} (plc);
+\draw[lnk,<->] (plc) -- node[right,align=left]{FC02, FC15, FC04\\every 100\,ms} (rio);
+\draw[lnk] (rig) -- (rio);
+\end{tikzpicture}
+\caption{Processes and links. Blue: control system. Yellow: simulated field and test equipment. All links are
+TCP on the loopback interface of one host.}
+\end{figure}
+
+\subsection{Runtime}
+The CODESYS Development System is a Windows application and the work environment was a Linux container, so
+CODESYS was not attempted. OpenPLC v3 is free, runs headless on Linux, and translates IEC 61131-3 to C with MatIEC
+(\enquote{\NMatiec}), the compiler that Beremiz also uses. It was built from source at commit
+\texttt{\NCommit} with its own install script and used unmodified. Its runtime is GPL-3.0 and is not included in
+the repository; a script fetches and builds it.
+
+\subsection{Communication setup}
+\begin{table}[H]
+\centering\small
+\caption{Modbus TCP links (\texttt{plc/mbconfig.cfg}, \texttt{docs/io-list.md}).}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\headrow \thead{Link} & \thead{Endpoint} & \thead{Content}\\
+\midrule
+PLC $\to$ remote I/O & 127.0.0.1:5502, unit 1, poll 100\,ms, timeout 1\,s & FC02 8 discrete inputs (\%IX100.0--7),
+  FC15 6 coils (\%QX100.0--5), FC04 3 input registers (\%IW100--102: two loop currents in µA, heartbeat)\\
+HMI $\to$ PLC & 0.0.0.0:5020 (OpenPLC server) & holding register 1024\,+\,$n$ = \%MW$n$: commands
+  (\%MW0), manual requests (\%MW1), setpoints (\%MW2--3, FC16); 16 status words \%MW10--25 read with FC03\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two details matter for the protective logic. First, the OpenPLC master keeps the last input values when a slave
+stops answering, and the program gets no quality bit. The station therefore publishes a heartbeat counter, and the
+program trips on COMM if it does not change for 1\,s (finding F-6). Second, the station has its own watchdog: if
+no coil write arrives for 1\,s, it de-energises every output. The field then reaches the safe state even when the
+controller has died.
+
+\section{Program structure}
+\begin{table}[H]
+\centering\small
+\caption{Program organisation units in \texttt{plc/tt100.st} (560 lines), executed in this order by task
+\texttt{Main} every 20\,ms.}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\headrow \thead{POU} & \thead{Language} & \thead{Role}\\
+\midrule
+\texttt{FB\_AnalogIn} & ST & scales 4--20\,mA to \%; NAMUR NE 43 fault below 3.6\,mA or above 21\,mA; holds the last good value\\
+\texttt{FB\_Discrepancy} & ST & command versus feedback with two on-delays (to on, to off)\\
+\texttt{PRG\_Supervision} & ST & communication watchdog, operator commands and result codes, modes, setpoint
+  validation, 16 alarms with latching, acknowledgement and first-out\\
+\texttt{PRG\_Sequence} & SFC (textual) & GRAFCET G1: STOPPED, IDLE, OPEN VALVE, TRANSFER, STOP PUMP, CLOSE VALVE\\
+\texttt{PRG\_Outputs} & ST & interlocks IL1--IL6, requests from the sequence or the operator, grant, safe state,
+  horn and beacon, pump statistics, status words\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Request and grant}
+The sequence and the HMI never write outputs. They only \emph{request} them. \texttt{PRG\_Outputs} grants each
+request through the interlocks, and forces every output off on a trip or without communication. The protective
+logic is therefore in one place, active in every mode, and neither the sequence nor the HMI can bypass it.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=IECST,firstnumber=452]
+  IF trip OR NOT comm_ok THEN
+    cmd_p101 := FALSE;  cmd_xv101 := FALSE;  cmd_xv102 := FALSE;  cmd_xv201 := FALSE;
+  ELSE
+    cmd_xv102 := req_xv102 AND NOT il3 AND NOT il5;
+    cmd_p101 := req_p101 AND NOT il1 AND NOT il2 AND NOT il3 AND NOT il5;
+    cmd_xv101 := req_xv101 AND NOT il4 AND NOT il5;
+    cmd_xv201 := req_xv201 AND NOT il6 AND NOT il5;
+  END_IF;
+\end{lstlisting}
+\end{minipage}\par
+
+
+\begin{table}[H]
+\centering\small
+\caption{Interlock matrix (X = output inhibited), active in AUTO and MANUAL.}
+\begin{tabularx}{\linewidth}{@{}l Y c c c c@{}}
+\toprule
+\headrow \thead{ID} & \thead{Condition} & \thead{P-101} & \thead{XV-101} & \thead{XV-102} & \thead{XV-201}\\
+\midrule
+IL1 & LSL-101 lost or LT-101 $\le$ 8\,\% (dry running) & X & & & \\
+IL2 & XV-102 not confirmed open (no dead-heading) & X & & & \\
+IL3 & LSHH-201 lost or LT-201 $\ge$ 95\,\% (overflow) & X & & X & \\
+IL4 & LT-101 $\ge$ 95\,\% (overflow) & & X & & \\
+IL5 & E-stop pressed (in addition to the hardwired chain) & X & X & X & X\\
+IL6 & LT-201 $<$ 10\,\% (do not drain) & & & & X\\
+trip & any latched trip, or I/O communication lost & X & X & X & X\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sequence}
+The automatic transfer is written in the textual form of SFC defined by IEC 61131-3 and is compiled like the ST
+code. Step times (\texttt{S4\_StopPump.T}) give the shutdown dwell. The step S5 had a design error, found by the
+tests: it originally ended as soon as the open limit switch dropped (F-2).
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=IECST,firstnumber=349]
+  TRANSITION FROM S4_StopPump TO S5_CloseValve
+    := (NOT P101_RUN_FB) AND (S4_StopPump.T >= T#1s);
+  END_TRANSITION
+  STEP S5_CloseValve:
+    seq_close_valve(N);
+  END_STEP
+  (* XV-102 has an open limit switch only: "closed" = open switch lost AND the
+     full stroke time (1 s) plus margin has elapsed (docs/findings.md F-2) *)
+  TRANSITION FROM S5_CloseValve TO S1_Idle
+    := (NOT ZSO102) AND (S5_CloseValve.T >= T#2s) AND auto_run;
+  END_TRANSITION
+\end{lstlisting}
+\end{minipage}\par
+
+The listing is shortened: the blank line and the transition to S0 are omitted. The graphical GRAFCET, the state
+diagram and the request table per step are in \texttt{docs/grafcet.md}. They are documentation views of the same
+chart. The sequence is written in textual SFC; ladder and FBD views are listed in L-6.
+
+\subsection{Alarms and operator commands}
+Sixteen alarms are latched in \%MW12 (active) and \%MW13 (unacknowledged). Nine are trips: E-stop, COMM, either
+transmitter outside 3.6--21\,mA, overload, pump feedback discrepancy, XV-102 discrepancy, no level rise during
+transfer, and disagreement between LT-201 and LSHH-201. Seven are warnings. A RESET while a trip cause is present
+is refused. The first trip since the last reset is kept as first-out (\%MW23). Field alarms are suppressed while
+communication is lost, because the inputs are then stale.
+
+Operator commands are one bit word (\%MW0), consumed every scan. Every command returns a result code in \%MW20,
+for example 3 (START refused: trip latched) or 8 (START and STOP in the same write: STOP executed). Setpoints are
+validated in the PLC and restored if invalid, because any Modbus client can write them.
+
+\section{Test method}
+\subsection{Rig}
+Each scenario starts a fresh remote I/O station and a fresh runtime, then connects the HMI-side client. It
+injects faults and operator commands while the system runs in real time; no time scaling is used. A recorder
+samples the PLC status words and the model truth at 10\,Hz. Checks are evaluated on that timeline, on the
+runtime log and on the station's event list. Two quantities come from the model, not from the PLC, and must be
+exactly zero in every scenario: the time the pump ran dry and the spilled volume.
+
+\subsection{Acceptance bounds}
+Timing bounds were derived from the configured cycle times before the measurements were taken, not fitted to
+them. The contributions are a station tick of 100\,ms, a master poll of 100\,ms, a PLC scan of 20\,ms, one HMI
+poll and the 10\,Hz sample. The derivation of each bound is in \texttt{docs/verification-plan.md}. When a check
+failed during development, the cause was found. Three causes were in the test (findings F-3, F-4 and the shutdown
+gap quantisation, B-2) and two were in the program (F-2, F-5). No bound was relaxed to make a check pass.
+
+\section{Results}
+\subsection{Scenario summary}
+The primary run started on \NStarted{} and took \NTotalDur{} minutes of real time. The repeat run used the same
+code. A third complete run used the final code, after a shutdown fix in the simulated I/O station (F-8): again
+\NFinScenariosPassed{} scenarios and \NFinChecksPassed{} checks passed (\file{results/final_code_run/}). Every check of the primary run is listed in \cref{app:checks}.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Scenarios, primary and repeat run.}
+\begin{tabularx}{\linewidth}{@{}l Y r l l r@{}}
+\toprule
+\headrow \thead{ID} & \thead{Scenario} & \thead{Checks} & \thead{Result} & \thead{Repeat} & \thead{Time (s)}\\
+\midrule
+\inputrows{scenario_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Automatic operation}
+In S01 the unit started in AUTO, opened XV-102, started the pump once the valve was confirmed open, and stopped
+the transfer at \NFillStop\,\% for a setpoint of 80\,\%. XV-102 closed \NGapOne\,s after the pump stopped (PLC dwell
+1\,s) and the sequence reported IDLE only with the valve position at 0.00. The T-101 refill, the consumer and a
+second cycle followed, then an operator STOP. The HMI level words matched the model within \NHmiErr\,\%, and the PLC
+heartbeat counted \NScanRate{} scans per second.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{../docs/figures/fig_auto_cycle.png}
+\caption{S01: levels, active SFC step and field outputs, from the scenario's \texttt{timeline.csv}.}
+\end{figure}
+
+\subsection{Protective functions and fault reactions}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Measured reaction times (s) against the acceptance bounds. Resolution 0.1\,s (10\,Hz timeline).}
+\begin{tabularx}{\linewidth}{@{}l Y l l r r@{}}
+\toprule
+\headrow \thead{ID} & \thead{Reaction} & \thead{Bound} & \thead{Limit} & \thead{Run 1} & \thead{Repeat}\\
+\midrule
+\inputrows{timing_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+The largest difference between the two runs is \NSpread\,s, one timeline sample. The level-based protections
+stopped the pump at the expected points. The overflow interlock IL3 stopped it at \NILThree\,\% in T-201 (MANUAL,
+S02). The dry-run interlock IL1 stopped it at \NILOne\,\% in T-101 (S03). The sequence ended a transfer at
+\NLowEnd\,\% when T-101 could not be refilled (S04).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../docs/figures/fig_estop.png}
+\caption{S06: E-stop during transfer. The hardwired chain removes pump power, the PLC trips and latches, and
+nothing restarts until RESET and START.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../docs/figures/fig_comm_loss.png}
+\caption{S07: loss of the PLC to remote I/O link. Both watchdogs act in about 1\,s; the COMM trip stays latched
+after the link returns.}
+\end{figure}
+
+S14 tests the backup of a frozen transmitter: LT-201 freezes at 72\,\% while the pump runs. The PLC sees a constant
+level, so neither the sequence nor IL3 stops the pump. The independent switch LSHH-201 does: the true level
+peaked at \NLshhPeak\,\% and nothing spilled. The disagreement between switch and transmitter then latched a trip.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_lshh_backup.png}
+\caption{S14: a frozen transmitter near the top, caught by the independent high-high switch.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/fig_latency.png}
+\caption{Detection and reaction times, primary run, with the configured timer and the acceptance bound.}
+\end{figure}
+
+\subsection{Controller restart}
+In S08 the runtime process was killed with SIGKILL during a transfer, which is the closest equivalent to a power
+loss. The station watchdog stopped the pump \NPowerOff\,s later. After the restart, the unit came up in MANUAL and
+STOPPED with every output off, and it did not restart on its own. After AUTO and START from the HMI, the transfer
+resumed \NRestartTransfer\,s later.
+
+\subsection{Modbus traffic during the E-stop}
+\begin{table}[H]
+\centering\small
+\caption{Packet capture during S06: \NFrames{} frames over \NCapDur\,s.}
+\begin{tabularx}{\linewidth}{@{}l Y r r@{}}
+\toprule
+\headrow \thead{Server} & \thead{Requests} & \thead{Median (ms)} & \thead{Max (ms)}\\
+\midrule
+remote I/O :5502 & FC02, FC04, FC15 $\times$ \NPollEach{} each; 0 exceptions & \NStMedian & \NStMax\\
+OpenPLC :5020 & FC03 $\times$ \NSrvN{} (HMI-side client); 0 exceptions & \NSrvMedian & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+The capture (\file{results/evidence/modbus_estop.pcap}) was decoded by \file{tools/pcap_modbus.py}.
+The E-stop first appears at 2.041\,s, in a discrete-input response whose E-stop bit has dropped. The first coil write
+with all process outputs off follows at 2.143\,s: a reaction of \NWireMs\,ms on the wire. That is about one
+master poll period, as expected from a 100\,ms poll and a 20\,ms scan. The pcap also shows the poll order (FC02,
+FC15, FC04) and how fast the station answers (median \NStMedian\,ms on the loopback interface). These response
+times say nothing about a real network.
+
+In a separate check, the libmodbus client \texttt{mbpoll} read the 16 status words from the OpenPLC server
+(\file{results/evidence/mbpoll_plc_server.txt}). The station server was checked with mbpoll in the unit tests.
+
+\subsection{HMI}
+The HMI follows the spirit of high-performance HMI guidance: grey graphics, colour only for abnormal states, the
+alarm summary and the interlocks always visible. Six screenshots were taken in headless Chromium, with Playwright
+clicking the real buttons while the runtime ran. \Cref{fig:hmi} shows two of them. The page marks every value
+stale when the PLC heartbeat stops changing or a poll fails for 2\,s; this was tested by killing the runtime
+(screenshot \texttt{hmi\_06\_plc\_stale.png}).
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../results/hmi/hmi_02_auto_transfer.png}\\[2mm]
+\includegraphics[width=0.8\linewidth]{../results/hmi/hmi_05_manual_interlock.png}
+\caption{HMI screenshots. Top: AUTO, transfer running, consumer on. Bottom: MANUAL, pump requested alone and
+refused by IL2 (no confirmed open path).}\label{fig:hmi}
+\end{figure}
+
+\section{Findings}\label{sec:findings}
+\subsection{F-1: accept race in the OpenPLC runtime (upstream)}
+In the first live test the HMI client got two answers, then an answer with the wrong transaction context, then
+none. In \texttt{server.cpp} and \texttt{interactive\_server.cpp}, the runtime passes the address of a block-scoped
+array to \texttt{pthread\_create}. When two connections are accepted in the same 100\,ms poll, the second
+\texttt{accept} overwrites the array before the first thread has copied it. Both threads then serve the second
+socket, and the first client is never served. A script reproduces it. With no gap between a probe connection and
+the client, the second connection got \NRaceNoGap{} answers in three trials. With a gap of 0.35\,s it got
+\NRaceGap. The rig keeps that gap and one persistent connection per client. The runtime was not patched. An
+upstream fix would pass the arguments per thread. On a plant, this would matter when several SCADA clients
+reconnect at once after a network outage.
+
+\subsection{F-2: IDLE reported with the transfer valve still open (own design, fixed)}
+The S01 timeline showed IDLE one sample after the close command, with XV-102 still at 0.9 of its stroke. XV-102
+has only an open limit switch, and \enquote{not open} had been taken to mean \enquote{closed}. S5 now also waits
+for the stroke time plus margin. Checks S01.06 and S01.12 verify that the valve position is 0.00 when IDLE and
+STOPPED are reported. On real equipment the better fix is a closed-position switch.
+
+\subsection{F-5: commands without feedback (own design, fixed)}
+ACK and the two consumer commands changed state but left the result word unchanged, so the HMI could not
+confirm them. They now return code 1.
+
+\subsection{F-6 and F-7: stale inputs and a welded contactor}
+The OpenPLC master keeps stale inputs when a slave is lost, which the heartbeat watchdog handles (S07). A welded
+contactor is detected 2\,s after STOP (S17: \NWelded\,s), and the trip closes XV-102. The PLC cannot stop the motor,
+which keeps running against the closed valve. Only a hardware measure can solve this (\cref{sec:punch}).
+
+F-3 (log buffering), F-4 (checks that read the timeline before the recorder had the sample) and F-8 (a socket
+left open when the simulated I/O station stopped, found by running the tests with resource warnings as errors)
+were defects of the test rig. They are described in \texttt{docs/findings.md}.
+
+\section{Punch list}\label{sec:punch}
+A commissioning report ends with a punch list. For TT-100 it lists the actions for an installation on real equipment:
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Item} & \thead{Action}\\
+\midrule
+P-1 & Add a closed-position switch ZSC-102 and use it in S5 and in the discrepancy monitor (F-2).\\
+P-2 & Two contactors in series, or a drive with safe torque off, monitored by the E-stop circuit (F-7, L-4).\\
+P-3 & XV-101 stuck open would overflow T-101: add an upstream isolation valve or a mains shut-off on high-high level (L-5).\\
+P-4 & Hazard and risk analysis; decide which functions need a safety rating and implement those in a safety PLC with rated devices (L-3).\\
+P-5 & Network segmentation and access control for Modbus TCP, which has no authentication; bind the PLC server to one interface (L-7).\\
+P-6 & Report F-1 upstream with the reproduction script, or use a runtime version without the defect.\\
+P-7 & Repeat the acceptance tests on the target PLC and real I/O, with real wiring and loop checks (L-1, L-2).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design limits}\label{sec:limits}
+\begin{itemize}
+  \item \textbf{Runtime.} OpenPLC runs on Linux with real-time priority, without a real-time kernel; the scan rate is
+    50 scans/s. A Siemens S7 or CODESYS target would use SCL, GRAPH or a CASE-based sequence and PROFINET I/O.
+  \item \textbf{Process model.} Linear valves, constant pump flow, no hydraulics; real wiring adds loop checks (P-7).
+  \item \textbf{Protection.} The E-stop chain and interlocks are in the standard PLC program; functions that need a
+    safety rating move to a safety PLC after a hazard analysis (P-4).
+  \item \textbf{Languages.} ST and textual SFC; LD and FBD versions of the interlocks are the next exercise.
+  \item \textbf{Timing.} One host, three complete runs, 0.1\,s timeline resolution.
+\end{itemize}
+The full list (L-1 to L-12) is in \texttt{docs/limitations.md}.
+
+\section{Reproduce}
+Linux, Python 3.10 or later with pymodbus \NPymodbus, pytest and Matplotlib. \texttt{tools/build\_openplc.sh}
+fetches OpenPLC at the pinned commit and builds it (its install script needs root). Then \texttt{./reproduce.sh}
+runs lint, the \NTests{} tests, the 18 scenarios with the packet capture, the F-1 reproduction, the mbpoll check,
+the HMI screenshots (Node.js and Playwright, optional), the figures, the manifest and this report.
+\file{results/MANIFEST.json} lists the SHA-256 of every result file. Python \NPython{} was used.
+
+\appendix
+\section{All acceptance checks (primary run)}\label{app:checks}
+Check identifiers match \file{results/scenario_summary.md}. \enquote{Req.} is the requirement number in
+\file{docs/requirements.md}. Observed values are copied from the scenario's \file{outcome.json}. The repeat run
+has the same checks (\file{results/repeat_run/}).
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l l >{\raggedright\arraybackslash}p{62mm} >{\raggedright\arraybackslash}p{55mm} l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Req.} & \thead{Check} & \thead{Observed} & \thead{Result}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inputrows{check_rows.tex}
+\end{longtable}}
+\end{document}

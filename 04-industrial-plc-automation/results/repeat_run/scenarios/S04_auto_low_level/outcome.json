@@ -1,0 +1,62 @@
+{
+ "name": "S04_auto_low_level",
+ "title": "T-101 low level in AUTO with refill valve failed closed",
+ "checks": [
+  {
+   "cid": "S04_auto_low_level.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S04_auto_low_level.02",
+   "req": "REQ-01",
+   "text": "transfer ends when T-101 falls to 15 % (low-level end of transfer)",
+   "passed": true,
+   "observed": "STOP_PUMP at 15.31 s, T-101 14.82 %"
+  },
+  {
+   "cid": "S04_auto_low_level.03",
+   "req": "REQ-01",
+   "text": "the sequence waits in IDLE while T-101 <= 20 % (no restart)",
+   "passed": true,
+   "observed": "STATE 1"
+  },
+  {
+   "cid": "S04_auto_low_level.04",
+   "req": "REQ-11",
+   "text": "refill valve failure gives the XV-101 discrepancy warning, not a trip",
+   "passed": true,
+   "observed": "XV101_DISCREPANCY, T101_LOW"
+  },
+  {
+   "cid": "S04_auto_low_level.05",
+   "req": "REQ-14",
+   "text": "T-101 low warning raised",
+   "passed": true,
+   "observed": "0x0A00"
+  },
+  {
+   "cid": "S04_auto_low_level.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S04_auto_low_level.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "low_end_lvl101_pct": 14.82,
+  "peak_lvl101_pct": 30.0,
+  "peak_lvl201_pct": 42.77
+ },
+ "duration_s": 22.9,
+ "error": ""
+}

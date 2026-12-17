@@ -1,0 +1,138 @@
+{
+ "name": "S01_auto_cycle",
+ "title": "Automatic cycle, refill, consumer, orderly stop",
+ "checks": [
+  {
+   "cid": "S01_auto_cycle.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S01_auto_cycle.02",
+   "req": "REQ-01",
+   "text": "P-101 is energised only after XV-102 is confirmed open (ZSO-102)",
+   "passed": true,
+   "observed": "0 samples with pump commanded and valve not open"
+  },
+  {
+   "cid": "S01_auto_cycle.03",
+   "req": "REQ-01",
+   "text": "transfer stops when T-201 reaches SP_HIGH = 80 %",
+   "passed": true,
+   "observed": "STOP_PUMP at 30.31 s, T-201 80.28 %"
+  },
+  {
+   "cid": "S01_auto_cycle.04",
+   "req": "REQ-01",
+   "text": "T-201 overshoot after the stop is below 1.5 % (pump stop latency)",
+   "passed": true,
+   "observed": "peak 80.28 %"
+  },
+  {
+   "cid": "S01_auto_cycle.05",
+   "req": "REQ-02",
+   "text": "XV-102 closes after P-101 stopped, observable gap >= 0.8 s (1 s PLC dwell)",
+   "passed": true,
+   "observed": "gap 1.00 s"
+  },
+  {
+   "cid": "S01_auto_cycle.06",
+   "req": "REQ-01",
+   "text": "sequence returns to IDLE only once XV-102 is fully closed",
+   "passed": true,
+   "observed": "IDLE at 33.34 s, XV-102 position 0.00"
+  },
+  {
+   "cid": "S01_auto_cycle.07",
+   "req": "REQ-03",
+   "text": "T-101 refill (XV-101) opens when T-101 < 40 % while running",
+   "passed": true,
+   "observed": "opened at T-101 39.66 %"
+  },
+  {
+   "cid": "S01_auto_cycle.08",
+   "req": "REQ-04",
+   "text": "CONSUMER_ON opens XV-201 while running",
+   "passed": true,
+   "observed": "result 1, open at 33.93"
+  },
+  {
+   "cid": "S01_auto_cycle.09",
+   "req": "REQ-01",
+   "text": "a new cycle starts when T-201 falls to SP_LOW = 30 % (second pump start counted)",
+   "passed": true,
+   "observed": "transfer at 61.15 s, starts 2"
+  },
+  {
+   "cid": "S01_auto_cycle.10",
+   "req": "REQ-02",
+   "text": "STOP in TRANSFER: pump stops first, XV-102 closes >= 0.8 s later, unit ends STOPPED",
+   "passed": true,
+   "observed": "result 1, STOPPED at 66.23 s, gap 1.00 s"
+  },
+  {
+   "cid": "S01_auto_cycle.11",
+   "req": "REQ-02",
+   "text": "XV-102 is never commanded closed while P-101 is running (no dead-heading)",
+   "passed": true,
+   "observed": "0 samples"
+  },
+  {
+   "cid": "S01_auto_cycle.12",
+   "req": "REQ-02",
+   "text": "after STOP the unit reports STOPPED only once XV-102 is fully closed",
+   "passed": true,
+   "observed": "XV-102 position 0.00 at STOPPED"
+  },
+  {
+   "cid": "S01_auto_cycle.13",
+   "req": "REQ-03",
+   "text": "refill and consumer valves close when the unit is stopped",
+   "passed": true,
+   "observed": "closed 0.22 s after STOP"
+  },
+  {
+   "cid": "S01_auto_cycle.14",
+   "req": "REQ-16",
+   "text": "HMI level values track the process within 1.0 % (includes 100 ms poll age)",
+   "passed": true,
+   "observed": "max |HMI - true| = 0.28 %"
+  },
+  {
+   "cid": "S01_auto_cycle.15",
+   "req": "REQ-17",
+   "text": "PLC task runs at 50 scans/s (20 ms interval), from the PLC heartbeat word",
+   "passed": true,
+   "observed": "50.00 scans/s over 64.0 s"
+  },
+  {
+   "cid": "S01_auto_cycle.16",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S01_auto_cycle.17",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "transfer_at_s": 6.22,
+  "open_valve_at_s": 4.77,
+  "fill_stop_lvl201_pct": 80.28,
+  "shutdown_gap_s": 1.0,
+  "shutdown_gap2_s": 1.0,
+  "hmi_level_max_err_pct": 0.275,
+  "scan_rate_hz": 50.0,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 80.28
+ },
+ "duration_s": 67.2,
+ "error": ""
+}

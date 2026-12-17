@@ -1,0 +1,267 @@
+{
+ "started": "2026-12-07T06:49:36",
+ "scenarios": 18,
+ "scenarios_passed": 18,
+ "checks": 136,
+ "checks_passed": 136,
+ "outcomes": [
+  {
+   "name": "S01_auto_cycle",
+   "title": "Automatic cycle, refill, consumer, orderly stop",
+   "passed": true,
+   "duration_s": 67.4,
+   "checks": 17,
+   "checks_passed": 17,
+   "measurements": {
+    "transfer_at_s": 6.21,
+    "open_valve_at_s": 4.77,
+    "fill_stop_lvl201_pct": 80.28,
+    "shutdown_gap_s": 1.0,
+    "shutdown_gap2_s": 1.1,
+    "hmi_level_max_err_pct": 0.275,
+    "scan_rate_hz": 50.0,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 80.28
+   },
+   "error": ""
+  },
+  {
+   "name": "S02_manual_high_level",
+   "title": "Manual mode, IL2 and T-201 overflow interlock IL3",
+   "passed": true,
+   "duration_s": 17.4,
+   "checks": 8,
+   "checks_passed": 8,
+   "measurements": {
+    "il3_stop_lvl201_pct": 95.27,
+    "peak_lvl101_pct": 71.0,
+    "peak_lvl201_pct": 95.28
+   },
+   "error": ""
+  },
+  {
+   "name": "S03_manual_low_level",
+   "title": "Manual mode, dry-run interlock IL1",
+   "passed": true,
+   "duration_s": 14.5,
+   "checks": 5,
+   "checks_passed": 5,
+   "measurements": {
+    "il1_stop_lvl101_pct": 9.82,
+    "peak_lvl101_pct": 16.0,
+    "peak_lvl201_pct": 39.27
+   },
+   "error": ""
+  },
+  {
+   "name": "S04_auto_low_level",
+   "title": "T-101 low level in AUTO with refill valve failed closed",
+   "passed": true,
+   "duration_s": 22.9,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "low_end_lvl101_pct": 14.82,
+    "peak_lvl101_pct": 30.0,
+    "peak_lvl201_pct": 42.77
+   },
+   "error": ""
+  },
+  {
+   "name": "S05_operator_commands",
+   "title": "Conflicting and invalid operator commands",
+   "passed": true,
+   "duration_s": 6.2,
+   "checks": 12,
+   "checks_passed": 12,
+   "measurements": {
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 20.0
+   },
+   "error": ""
+  },
+  {
+   "name": "S06_estop",
+   "title": "Emergency stop during transfer, latched trip, recovery",
+   "passed": true,
+   "duration_s": 14.9,
+   "checks": 11,
+   "checks_passed": 11,
+   "measurements": {
+    "estop_to_pump_off_s": 0.15,
+    "estop_to_plc_trip_s": 0.1,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 27.52
+   },
+   "error": ""
+  },
+  {
+   "name": "S07_comm_loss_io",
+   "title": "PLC to remote I/O communication loss and return",
+   "passed": true,
+   "duration_s": 15.5,
+   "checks": 8,
+   "checks_passed": 8,
+   "measurements": {
+    "comm_loss_detect_s": 1.02,
+    "station_watchdog_s": 1.05,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 24.77
+   },
+   "error": ""
+  },
+  {
+   "name": "S08_restart",
+   "title": "Controller power loss and restart",
+   "passed": true,
+   "duration_s": 18.4,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "powerloss_to_pump_off_s": 1.04,
+    "restart_to_transfer_s": 7.57,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 24.77
+   },
+   "error": ""
+  },
+  {
+   "name": "S09_pump_no_start",
+   "title": "Pump fails to start (no run feedback)",
+   "passed": true,
+   "duration_s": 11.4,
+   "checks": 6,
+   "checks_passed": 6,
+   "measurements": {
+    "pump_feedback_detect_s": 2.02,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 20.0
+   },
+   "error": ""
+  },
+  {
+   "name": "S10_pump_overload",
+   "title": "Pump thermal overload during transfer",
+   "passed": true,
+   "duration_s": 10.9,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "overload_detect_s": 0.11,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 22.52
+   },
+   "error": ""
+  },
+  {
+   "name": "S11_xv102_stuck_closed",
+   "title": "Transfer valve fails to open",
+   "passed": true,
+   "duration_s": 10.3,
+   "checks": 6,
+   "checks_passed": 6,
+   "measurements": {
+    "xv102_detect_s": 3.03,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 20.0
+   },
+   "error": ""
+  },
+  {
+   "name": "S12_xv201_stuck_closed",
+   "title": "Consumer valve fails to open (warning)",
+   "passed": true,
+   "duration_s": 10.3,
+   "checks": 5,
+   "checks_passed": 5,
+   "measurements": {
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 50.0
+   },
+   "error": ""
+  },
+  {
+   "name": "S13_lt201_stuck",
+   "title": "T-201 transmitter frozen during transfer",
+   "passed": true,
+   "duration_s": 22.6,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "norise_detect_s": 15.05,
+    "transfer_at_s": 6.21,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 57.77
+   },
+   "error": ""
+  },
+  {
+   "name": "S14_lt201_stuck_lshh",
+   "title": "Frozen transmitter near the top: independent switch backup",
+   "passed": true,
+   "duration_s": 19.5,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "lshh_backup_peak_lvl201_pct": 95.28,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 95.28
+   },
+   "error": ""
+  },
+  {
+   "name": "S15_lt101_wire_break",
+   "title": "T-101 transmitter loop broken",
+   "passed": true,
+   "duration_s": 11.0,
+   "checks": 7,
+   "checks_passed": 7,
+   "measurements": {
+    "lt_fault_detect_s": 0.2,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 23.02
+   },
+   "error": ""
+  },
+  {
+   "name": "S16_lshh_wire_break",
+   "title": "High-high switch wire broken",
+   "passed": true,
+   "duration_s": 9.0,
+   "checks": 5,
+   "checks_passed": 5,
+   "measurements": {
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 50.0
+   },
+   "error": ""
+  },
+  {
+   "name": "S17_pump_welded",
+   "title": "Pump contactor welded (detection and its limit)",
+   "passed": true,
+   "duration_s": 11.8,
+   "checks": 5,
+   "checks_passed": 5,
+   "measurements": {
+    "welded_detect_s": 2.06,
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 29.01
+   },
+   "error": ""
+  },
+  {
+   "name": "S18_hmi_comm_loss",
+   "title": "HMI connection lost during transfer",
+   "passed": true,
+   "duration_s": 12.0,
+   "checks": 6,
+   "checks_passed": 6,
+   "measurements": {
+    "peak_lvl101_pct": 70.0,
+    "peak_lvl201_pct": 33.27
+   },
+   "error": ""
+  }
+ ]
+}

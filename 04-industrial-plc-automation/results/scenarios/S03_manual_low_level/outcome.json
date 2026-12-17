@@ -1,0 +1,48 @@
+{
+ "name": "S03_manual_low_level",
+ "title": "Manual mode, dry-run interlock IL1",
+ "checks": [
+  {
+   "cid": "S03_manual_low_level.01",
+   "req": "REQ-07",
+   "text": "IL1 stops P-101 on T-101 low-low (LSL-101) before the pump runs dry",
+   "passed": true,
+   "observed": "stopped at 10.03 s with T-101 9.82 %"
+  },
+  {
+   "cid": "S03_manual_low_level.02",
+   "req": "REQ-07",
+   "text": "a new manual start request is refused while IL1 is active",
+   "passed": true,
+   "observed": "pump coil 0"
+  },
+  {
+   "cid": "S03_manual_low_level.03",
+   "req": "REQ-14",
+   "text": "T-101 low and low-low warnings are raised",
+   "passed": true,
+   "observed": "T101_LOW, T101_LOW_LOW"
+  },
+  {
+   "cid": "S03_manual_low_level.04",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S03_manual_low_level.05",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "il1_stop_lvl101_pct": 9.82,
+  "peak_lvl101_pct": 16.0,
+  "peak_lvl201_pct": 39.27
+ },
+ "duration_s": 14.6,
+ "error": ""
+}

@@ -1,0 +1,46 @@
+name: "04 · PLC virtual commissioning"
+on:
+  push:
+    paths: ["04-industrial-plc-automation/**", ".github/workflows/04-industrial-plc-automation.yml"]
+  pull_request:
+    paths: ["04-industrial-plc-automation/**", ".github/workflows/04-industrial-plc-automation.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: 04-industrial-plc-automation
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Python packages
+        run: pip install pymodbus==3.16.3 pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Unit and consistency tests (integration tests skip without OpenPLC)
+        run: python -m pytest -q
+  integration:
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04          # OpenPLC's "./install.sh docker" expects to run as root
+    timeout-minutes: 45
+    steps:
+      - name: Base packages
+        working-directory: /
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates sudo \
+            python3 python3-venv python3-pip build-essential coreutils
+      - uses: actions/checkout@v4
+      - name: Build OpenPLC v3 at the pinned commit and compile plc/tt100.st
+        run: |
+          python3 -m venv .venv && . .venv/bin/activate && pip install pymodbus==3.16.3 pytest matplotlib
+          PATH="$PWD/.venv/bin:$PATH" ./tools/build_openplc.sh
+      - name: Tests including MatIEC and three live scenarios
+        run: . .venv/bin/activate && python -m pytest -q
+      - name: Virtual commissioning, 18 scenarios (fails on any failed check)
+        run: . .venv/bin/activate && python scripts/run_scenarios.py --no-build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: scenario-results, path: 04-industrial-plc-automation/results/}

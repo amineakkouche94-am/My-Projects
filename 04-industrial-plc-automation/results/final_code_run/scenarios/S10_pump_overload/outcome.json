@@ -1,0 +1,62 @@
+{
+ "name": "S10_pump_overload",
+ "title": "Pump thermal overload during transfer",
+ "checks": [
+  {
+   "cid": "S10_pump_overload.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S10_pump_overload.02",
+   "req": "REQ-11",
+   "text": "overload relay opens the contactor (hardwired) and the PLC trips within 0.5 s",
+   "passed": true,
+   "observed": "trip 0.20 s, pump off 0.15 s"
+  },
+  {
+   "cid": "S10_pump_overload.03",
+   "req": "REQ-11",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 7.92 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S10_pump_overload.04",
+   "req": "REQ-14",
+   "text": "RESET refused while the overload relay is still tripped (code 7)",
+   "passed": true,
+   "observed": "7"
+  },
+  {
+   "cid": "S10_pump_overload.05",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 10.47"
+  },
+  {
+   "cid": "S10_pump_overload.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S10_pump_overload.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "overload_detect_s": 0.2,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 22.52
+ },
+ "duration_s": 10.9,
+ "error": ""
+}

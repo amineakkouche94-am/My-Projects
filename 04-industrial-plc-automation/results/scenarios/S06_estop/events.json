@@ -1,0 +1,42 @@
+{
+ "rig": [
+  [
+   2.17,
+   "PLC runtime started"
+  ],
+  [
+   8.22,
+   "packet capture started (modbus_estop.pcap)"
+  ],
+  [
+   9.22,
+   "E-stop pressed"
+  ],
+  [
+   11.66,
+   "packet capture stopped"
+  ],
+  [
+   11.74,
+   "E-stop released"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   9.22,
+   "inject estop"
+  ],
+  [
+   11.74,
+   "clear estop"
+  ]
+ ]
+}

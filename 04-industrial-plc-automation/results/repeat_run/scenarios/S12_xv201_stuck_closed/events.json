@@ -1,0 +1,26 @@
+{
+ "rig": [
+  [
+   2.16,
+   "PLC runtime started"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   4.67,
+   "inject valve_stuck_closed XV201"
+  ],
+  [
+   8.78,
+   "clear valve_stuck_closed"
+  ]
+ ]
+}

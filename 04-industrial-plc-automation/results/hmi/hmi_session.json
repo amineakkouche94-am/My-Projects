@@ -1,0 +1,56 @@
+[
+ {
+  "screen": "hmi_01_manual_stopped",
+  "note": "after power-up: MANUAL, STOPPED, all outputs off",
+  "t": 4.34,
+  "plc_state": 0,
+  "alarms_word": 0,
+  "lvl101_true": 70.0,
+  "lvl201_true": 20.0
+ },
+ {
+  "screen": "hmi_02_auto_transfer",
+  "note": "AUTO, transfer running, consumer on (all clicked on the HMI)",
+  "t": 21.89,
+  "plc_state": 3,
+  "alarms_word": 0,
+  "lvl101_true": 43.98,
+  "lvl201_true": 46.57
+ },
+ {
+  "screen": "hmi_03_estop_trip",
+  "note": "E-stop pressed during transfer: trip, first-out, IL5, horn",
+  "t": 23.76,
+  "plc_state": 9,
+  "alarms_word": 1,
+  "lvl101_true": 43.98,
+  "lvl201_true": 46.05
+ },
+ {
+  "screen": "hmi_04_remote_io_lost",
+  "note": "remote I/O link down: COMM trip, outputs de-energised by both sides",
+  "t": 51.77,
+  "plc_state": 9,
+  "alarms_word": 2,
+  "lvl101_true": 41.3,
+  "lvl201_true": 31.25
+ },
+ {
+  "screen": "hmi_05_manual_interlock",
+  "note": "MANUAL, pump requested alone: refused by interlock IL2 (no open path)",
+  "t": 57.59,
+  "plc_state": 0,
+  "alarms_word": 0,
+  "lvl101_true": 41.3,
+  "lvl201_true": 31.25
+ },
+ {
+  "screen": "hmi_06_plc_stale",
+  "note": "PLC runtime killed: the HMI marks its data stale within 2 s",
+  "t": 60.26,
+  "plc_state": null,
+  "alarms_word": null,
+  "lvl101_true": 41.3,
+  "lvl201_true": 31.25
+ }
+]

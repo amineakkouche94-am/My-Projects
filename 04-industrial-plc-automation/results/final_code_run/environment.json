@@ -1,0 +1,11 @@
+{
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "pymodbus": "3.16.3",
+ "openplc_dir_name": "OpenPLC_v3",
+ "openplc_commit": "b5d41356dab4aeadca0dd7ca64ba542f870b595d",
+ "matiec": "matiec version 0.1",
+ "plc_task_interval_ms": 20,
+ "modbus_poll_ms": 100,
+ "station_tick_ms": 100
+}

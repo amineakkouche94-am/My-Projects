@@ -1,0 +1,30 @@
+{
+ "rig": [
+  [
+   2.17,
+   "PLC runtime started"
+  ],
+  [
+   7.88,
+   "fault lshh_fail repaired"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   5.75,
+   "inject lshh_fail"
+  ],
+  [
+   7.88,
+   "clear lshh_fail"
+  ]
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "S14_lt201_stuck_lshh",
+ "title": "Frozen transmitter near the top: independent switch backup",
+ "checks": [
+  {
+   "cid": "S14_lt201_stuck_lshh.01",
+   "req": "REQ-06",
+   "text": "setpoints 75/90 % accepted",
+   "passed": true,
+   "observed": "1"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.02",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.35 s"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.03",
+   "req": "REQ-08",
+   "text": "independent LSHH-201 stops the pump through IL3 although LT-201 is frozen",
+   "passed": true,
+   "observed": "LSHH at 15.62 s, pump off at 15.72 s"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.04",
+   "req": "REQ-12",
+   "text": "LT-201 / LSHH disagreement trips the unit after 2 s",
+   "passed": true,
+   "observed": "1.98 s after LSHH"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.05",
+   "req": "REQ-08",
+   "text": "real T-201 peak stays below 100 % (no overflow)",
+   "passed": true,
+   "observed": "peak 95.28 %"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S14_lt201_stuck_lshh.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "lshh_backup_peak_lvl201_pct": 95.28,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 95.28
+ },
+ "duration_s": 19.5,
+ "error": ""
+}

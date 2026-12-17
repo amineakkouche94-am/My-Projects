@@ -1,0 +1,55 @@
+{
+ "name": "S11_xv102_stuck_closed",
+ "title": "Transfer valve fails to open",
+ "checks": [
+  {
+   "cid": "S11_xv102_stuck_closed.01",
+   "req": "REQ-11",
+   "text": "XV-102 that does not open trips XV102_DISCREPANCY 3 s after the command",
+   "passed": true,
+   "observed": "3.03 s after OPEN_VALVE"
+  },
+  {
+   "cid": "S11_xv102_stuck_closed.02",
+   "req": "REQ-01",
+   "text": "P-101 was never energised (IL2: no confirmed open path)",
+   "passed": true,
+   "observed": "pump coil never set"
+  },
+  {
+   "cid": "S11_xv102_stuck_closed.03",
+   "req": "REQ-11",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 7.83 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S11_xv102_stuck_closed.04",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 9.82"
+  },
+  {
+   "cid": "S11_xv102_stuck_closed.05",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S11_xv102_stuck_closed.06",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "xv102_detect_s": 3.03,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 20.0
+ },
+ "duration_s": 10.3,
+ "error": ""
+}

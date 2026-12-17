@@ -1,0 +1,63 @@
+{
+ "name": "S08_restart",
+ "title": "Controller power loss and restart",
+ "checks": [
+  {
+   "cid": "S08_restart.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.34 s"
+  },
+  {
+   "cid": "S08_restart.02",
+   "req": "REQ-13",
+   "text": "controller power loss: station watchdog stops the pump within 1.5 s",
+   "passed": true,
+   "observed": "1.05 s"
+  },
+  {
+   "cid": "S08_restart.03",
+   "req": "REQ-13",
+   "text": "after restart the PLC is STOPPED in MANUAL with outputs off and comm healthy",
+   "passed": true,
+   "observed": "STATE 0, MODE 8"
+  },
+  {
+   "cid": "S08_restart.04",
+   "req": "REQ-13",
+   "text": "no COMM trip is latched by a normal restart (2 s start-up window)",
+   "passed": true,
+   "observed": "none"
+  },
+  {
+   "cid": "S08_restart.05",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 17.91 s"
+  },
+  {
+   "cid": "S08_restart.06",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S08_restart.07",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "powerloss_to_pump_off_s": 1.05,
+  "restart_to_transfer_s": 7.51,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 24.77
+ },
+ "duration_s": 18.4,
+ "error": ""
+}

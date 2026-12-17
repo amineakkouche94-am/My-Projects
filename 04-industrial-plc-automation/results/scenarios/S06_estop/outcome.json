@@ -1,0 +1,91 @@
+{
+ "name": "S06_estop",
+ "title": "Emergency stop during transfer, latched trip, recovery",
+ "checks": [
+  {
+   "cid": "S06_estop.01",
+   "req": "REQ-01",
+   "text": "AUTO + START reach TRANSFER with P-101 running",
+   "passed": true,
+   "observed": "results 1/1, transfer at 6.22 s"
+  },
+  {
+   "cid": "S06_estop.02",
+   "req": "REQ-09",
+   "text": "E-stop removes pump power through the hardwired chain (within one 100 ms plant step)",
+   "passed": true,
+   "observed": "pump stopped 0.15 s after the press"
+  },
+  {
+   "cid": "S06_estop.03",
+   "req": "REQ-09",
+   "text": "PLC trips on ESTOP within 0.5 s of the press",
+   "passed": true,
+   "observed": "trip seen 0.11 s after the press"
+  },
+  {
+   "cid": "S06_estop.04",
+   "req": "REQ-09",
+   "text": "safe state: every process output de-energised, beacon on",
+   "passed": true,
+   "observed": "outputs off at 9.83 s, beacon 1, pump running 0"
+  },
+  {
+   "cid": "S06_estop.05",
+   "req": "REQ-14",
+   "text": "first-out is ESTOP (0), horn on until ACK",
+   "passed": true,
+   "observed": "first-out 0"
+  },
+  {
+   "cid": "S06_estop.06",
+   "req": "REQ-14",
+   "text": "RESET while the E-stop is still pressed is refused (code 7)",
+   "passed": true,
+   "observed": "7"
+  },
+  {
+   "cid": "S06_estop.07",
+   "req": "REQ-06",
+   "text": "START with a latched trip is refused (code 3)",
+   "passed": true,
+   "observed": "3"
+  },
+  {
+   "cid": "S06_estop.08",
+   "req": "REQ-09",
+   "text": "releasing the E-stop does not restart anything (trip stays latched)",
+   "passed": true,
+   "observed": "STATE 9"
+  },
+  {
+   "cid": "S06_estop.09",
+   "req": "REQ-14",
+   "text": "after repair: ACK, RESET and START are accepted and the unit runs again",
+   "passed": true,
+   "observed": "ACK 1, RESET 1, START 1, running at 14.37"
+  },
+  {
+   "cid": "S06_estop.10",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S06_estop.11",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "estop_to_pump_off_s": 0.15,
+  "estop_to_plc_trip_s": 0.11,
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 27.52
+ },
+ "duration_s": 14.9,
+ "error": ""
+}

@@ -1,0 +1,34 @@
+{
+ "rig": [
+  [
+   2.19,
+   "PLC runtime started"
+  ],
+  [
+   7.34,
+   "PLC runtime killed (power loss)"
+  ],
+  [
+   12.36,
+   "PLC runtime started"
+  ]
+ ],
+ "io_station": [
+  [
+   0.0,
+   "station up on port 5502"
+  ],
+  [
+   0.3,
+   "module watchdog: master writes resumed"
+  ],
+  [
+   8.3,
+   "module watchdog: outputs de-energised"
+  ],
+  [
+   10.5,
+   "module watchdog: master writes resumed"
+  ]
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "name": "S05_operator_commands",
+ "title": "Conflicting and invalid operator commands",
+ "checks": [
+  {
+   "cid": "S05_operator_commands.01",
+   "req": "REQ-06",
+   "text": "START in MANUAL is refused (code 2)",
+   "passed": true,
+   "observed": "2"
+  },
+  {
+   "cid": "S05_operator_commands.02",
+   "req": "REQ-06",
+   "text": "manual output request in AUTO is refused and cleared (code 5)",
+   "passed": true,
+   "observed": "code 5"
+  },
+  {
+   "cid": "S05_operator_commands.03",
+   "req": "REQ-06",
+   "text": "START and STOP in the same write: STOP wins (code 8), unit not running",
+   "passed": true,
+   "observed": "code 8, MODE 9"
+  },
+  {
+   "cid": "S05_operator_commands.04",
+   "req": "REQ-06",
+   "text": "setpoints 40/45 % refused (code 6) and restored to 30/80 %",
+   "passed": true,
+   "observed": "code 6, words [300, 800]"
+  },
+  {
+   "cid": "S05_operator_commands.05",
+   "req": "REQ-06",
+   "text": "setpoints 2/50 % refused (code 6) and restored to 30/80 %",
+   "passed": true,
+   "observed": "code 6, words [300, 800]"
+  },
+  {
+   "cid": "S05_operator_commands.06",
+   "req": "REQ-06",
+   "text": "setpoints 30/95 % refused (code 6) and restored to 30/80 %",
+   "passed": true,
+   "observed": "code 6, words [300, 800]"
+  },
+  {
+   "cid": "S05_operator_commands.07",
+   "req": "REQ-06",
+   "text": "valid setpoints 25/85 % accepted (code 1) and echoed",
+   "passed": true,
+   "observed": "code 1, echo 250/850"
+  },
+  {
+   "cid": "S05_operator_commands.08",
+   "req": "REQ-06",
+   "text": "AUTO and MANUAL in the same write: MANUAL wins",
+   "passed": true,
+   "observed": "MODE 8"
+  },
+  {
+   "cid": "S05_operator_commands.09",
+   "req": "REQ-14",
+   "text": "each refused command raised an unacknowledged CMD_REJECTED alarm and the horn",
+   "passed": true,
+   "observed": "UNACK 0x8000"
+  },
+  {
+   "cid": "S05_operator_commands.10",
+   "req": "REQ-14",
+   "text": "ACK clears the unacknowledged flags and silences the horn",
+   "passed": true,
+   "observed": "UNACK 0x0000"
+  },
+  {
+   "cid": "S05_operator_commands.11",
+   "req": "REQ-07",
+   "text": "P-101 never ran dry (dry-run time from the process model)",
+   "passed": true,
+   "observed": "0.00 s"
+  },
+  {
+   "cid": "S05_operator_commands.12",
+   "req": "REQ-08",
+   "text": "no tank overflowed (spilled volume from the process model)",
+   "passed": true,
+   "observed": "0.000 L"
+  }
+ ],
+ "measurements": {
+  "peak_lvl101_pct": 70.0,
+  "peak_lvl201_pct": 20.0
+ },
+ "duration_s": 6.2,
+ "error": ""
+}
