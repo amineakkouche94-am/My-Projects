@@ -1,0 +1,37 @@
+[1/9] Processing file tcu_core/src/tcu.c.
+1665 warnings generated.
+[2/9] Processing file tcu_core/src/tcu_signal.c.
+2481 warnings generated.
+[3/9] Processing file tcu_core/src/tcu_pi.c.
+3297 warnings generated.
+[4/9] Processing file tcu_core/src/tcu_protocol.c.
+4962 warnings generated.
+[5/9] Processing file app/app.c.
+5778 warnings generated.
+[6/9] Processing file app/vworld.c.
+6555 warnings generated.
+[7/9] Processing file app/scenarios.c.
+7332 warnings generated.
+[8/9] Processing file hal/host/hal_host.c.
+8703 warnings generated.
+[9/9] Processing file host/tcu_sim.c.
+10275 warnings generated.
+Checking tcu_core/src/tcu.c ...
+1/9 files checked 23% done
+Checking tcu_core/src/tcu_signal.c ...
+2/9 files checked 26% done
+Checking tcu_core/src/tcu_pi.c ...
+3/9 files checked 29% done
+Checking tcu_core/src/tcu_protocol.c ...
+4/9 files checked 52% done
+Checking app/app.c ...
+5/9 files checked 65% done
+Checking app/vworld.c ...
+6/9 files checked 75% done
+Checking app/scenarios.c ...
+7/9 files checked 90% done
+Checking hal/host/hal_host.c ...
+8/9 files checked 93% done
+Checking host/tcu_sim.c ...
+9/9 files checked 100% done
+lint: exit 0 (clang-tidy, cppcheck, gcc -fanalyzer, clang-format)

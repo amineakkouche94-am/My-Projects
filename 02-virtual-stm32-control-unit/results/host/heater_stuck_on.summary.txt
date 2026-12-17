@@ -1,0 +1,1 @@
+scenario=heater_stuck_on ticks=40000 overruns=0 steps=4000 frames=408 dropped=0 cmd_rx=2 cmd_bad=0 busy=0 script_overflow=0 temp_max=97.25

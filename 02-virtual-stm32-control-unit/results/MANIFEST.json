@@ -1,0 +1,379 @@
+{
+  "project": "virtual-stm32-control-unit",
+  "generated_utc": "2026-12-17T17:51:20Z",
+  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "tools": {
+    "python": "Python 3.13.18",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "node": "v22.23.5",
+    "pytest": "pytest 9.1.1"
+  },
+  "generated_by": "the scripts listed in README.md, run in this repository",
+  "files": [
+    {
+      "path": "results/analysis/coverage.txt",
+      "bytes": 1026,
+      "sha256": "f6f880c082fd46b7d29d0dd93fea4fe452106846b514ef0f04572073a079ceac"
+    },
+    {
+      "path": "results/analysis/coverage_lines.txt",
+      "bytes": 957,
+      "sha256": "de4fb866a8f8e307502c0cbbe47db0ce33e9c0db7b317b15fccdde5f09049e68"
+    },
+    {
+      "path": "results/analysis/coverage_summary.txt",
+      "bytes": 96,
+      "sha256": "7e68175fe256d21a85aad710db67d67dadb1eab2a02c54667509d88b9c047378"
+    },
+    {
+      "path": "results/analysis/lint.txt",
+      "bytes": 1198,
+      "sha256": "77b436a2682ef96258dc45a4df06b32dc0e92498bc5af6e2c4faa808a7e92a2c"
+    },
+    {
+      "path": "results/analysis/tool_versions.txt",
+      "bytes": 108,
+      "sha256": "bd2f70d383e557a61d787e8ec5c25c25422cd155677e0f85175c47ced6c8269e"
+    },
+    {
+      "path": "results/build/tcu_core_cm4.size.txt",
+      "bytes": 417,
+      "sha256": "887000a6e5f4df79f775a4360b3aa41d9e7713b9515fcaed67a1788d798d47f9"
+    },
+    {
+      "path": "results/build/tcu_f407.memory.txt",
+      "bytes": 224,
+      "sha256": "7ca40edbf5d70644fa6ce6560d8f3524207b4c3960f8a1221a0680a1cf0a1317"
+    },
+    {
+      "path": "results/build/tcu_f407.size.txt",
+      "bytes": 111,
+      "sha256": "da52991848a0a5ee001baef695bf47cb77800c81c86d192d5762047629ce82c0"
+    },
+    {
+      "path": "results/build/tcu_qemu.memory.txt",
+      "bytes": 224,
+      "sha256": "fc59e01971ef88937e35e6f2b68b4a7f119b02fe7d3791e7a6c4e6cca20e0e32"
+    },
+    {
+      "path": "results/build/tcu_qemu.size.txt",
+      "bytes": 111,
+      "sha256": "3cb886f9df642c93d79dd5a34ea26498d897afa3aec3d0339fd4e975d583f9b2"
+    },
+    {
+      "path": "results/build/toolchain.txt",
+      "bytes": 155,
+      "sha256": "ec4e9f776519d58f7048d3b4329b6e41f18e3f2619bf35569dee1381d496a3a7"
+    },
+    {
+      "path": "results/host/disturbance.summary.txt",
+      "bytes": 135,
+      "sha256": "24bf980441c9437be45df6edd4d3ddcd4b9979cdfbeabd5dbd20485701f535f2"
+    },
+    {
+      "path": "results/host/disturbance.truth.csv",
+      "bytes": 164519,
+      "sha256": "5c2d081f9700d63f6b2aefafcd6e4b3ca721756dc45a05f933f884cda15c8551"
+    },
+    {
+      "path": "results/host/disturbance.uart.txt",
+      "bytes": 24519,
+      "sha256": "752c1879b56d42adfd3cb8d13e959d24eb4431e31a61e55aeb973e083d2e899e"
+    },
+    {
+      "path": "results/host/heater_open.summary.txt",
+      "bytes": 135,
+      "sha256": "b14d3b92558f27db75f90e792dfd627ca4298fddd37bbd0b44e43557fc8641e4"
+    },
+    {
+      "path": "results/host/heater_open.truth.csv",
+      "bytes": 64952,
+      "sha256": "23515d23d5cbae753725ff668a5b9f21572488f5a56e46dc8987396944a6e8ec"
+    },
+    {
+      "path": "results/host/heater_open.uart.txt",
+      "bytes": 10069,
+      "sha256": "ad5779be1bf632c7fd1fb91e22ba48e26860fc4dfb82de470acb3513d05286c3"
+    },
+    {
+      "path": "results/host/heater_stuck_on.summary.txt",
+      "bytes": 139,
+      "sha256": "6108acfcb6b197020ba8754b7e22d08d02b12b39dc1345db7dae22dbcde1c75c"
+    },
+    {
+      "path": "results/host/heater_stuck_on.truth.csv",
+      "bytes": 134519,
+      "sha256": "6ca3c32564f15705bb4addd0c64aa26da2278ff3e4435c54d61686bd4c648e5a"
+    },
+    {
+      "path": "results/host/heater_stuck_on.uart.txt",
+      "bytes": 19866,
+      "sha256": "5ef58d16370ff6b6acab390e9340ea32403ad25955ba5420b6a9a06ba6a8bb86"
+    },
+    {
+      "path": "results/host/nominal.summary.txt",
+      "bytes": 131,
+      "sha256": "6aacf4927b6fe834123abc4eb571d63368cb876faf151abc75b5ea3e44424af1"
+    },
+    {
+      "path": "results/host/nominal.truth.csv",
+      "bytes": 159919,
+      "sha256": "ad06f2e33465ec2b90ac932fe8444a7d7a793e1aca96e7d1a63865f2f7ae8db7"
+    },
+    {
+      "path": "results/host/nominal.uart.txt",
+      "bytes": 23620,
+      "sha256": "c0f62b821c51d91bd277d8e6640f9473b94d1214aa4a349e6c10c1608ff633e0"
+    },
+    {
+      "path": "results/host/protocol.summary.txt",
+      "bytes": 130,
+      "sha256": "211fbddbf1d6c2a342639657ed21b862367a48f6b3dd6b2b830f6792b5bf6850"
+    },
+    {
+      "path": "results/host/protocol.truth.csv",
+      "bytes": 6381,
+      "sha256": "6f89f3d50320c69800ad9071f4cb55f7783b1983d144fbfba0968b1b41320ccd"
+    },
+    {
+      "path": "results/host/protocol.uart.txt",
+      "bytes": 1634,
+      "sha256": "d2999868822f0565da357fa58b77f32e3ef49b8b325c5daa136aa656fc0545cc"
+    },
+    {
+      "path": "results/host/sensor_open.summary.txt",
+      "bytes": 135,
+      "sha256": "c9229322eedd9d9fd2684d64d530f5cb84c2f63f0a0757ef5179a117b62bb888"
+    },
+    {
+      "path": "results/host/sensor_open.truth.csv",
+      "bytes": 98825,
+      "sha256": "c7b9c947c6011c8ff9341b21582796c5c6354a7007377a14feaa2a3d640c49c5"
+    },
+    {
+      "path": "results/host/sensor_open.uart.txt",
+      "bytes": 14977,
+      "sha256": "791b04195dfa072994a893b19602e95344ebab2ac2966ed2e282b6a04d614151"
+    },
+    {
+      "path": "results/host/sensor_short.summary.txt",
+      "bytes": 133,
+      "sha256": "62ad25dd939a99696fce2978c8038749ad33fb79bf88cccfb77223193111e72a"
+    },
+    {
+      "path": "results/host/sensor_short.truth.csv",
+      "bytes": 19433,
+      "sha256": "535b3b1dfee3ca3bd23d080be292952bbe9dc81ec04fb30d75df18288b147f2c"
+    },
+    {
+      "path": "results/host/sensor_short.uart.txt",
+      "bytes": 3087,
+      "sha256": "46c22a1979cb66de06504c71e64effa3c78dec9197e656df5c7057de495190b9"
+    },
+    {
+      "path": "results/host/sensor_stale.summary.txt",
+      "bytes": 133,
+      "sha256": "e7d9c93ad4807c0f30e16aaa27ab557ae3911719027ecead8069e3e7a46b0ee6"
+    },
+    {
+      "path": "results/host/sensor_stale.truth.csv",
+      "bytes": 19436,
+      "sha256": "c2e9586923591526a430a3b88e11274823cf1e577aa366a8cac59993b79bf917"
+    },
+    {
+      "path": "results/host/sensor_stale.uart.txt",
+      "bytes": 3087,
+      "sha256": "0c1a53d07e80e80dfa4652c6dac4f89a1f68b58847c7f88f0a8b8dc207f226b9"
+    },
+    {
+      "path": "results/host/sensor_stuck.summary.txt",
+      "bytes": 136,
+      "sha256": "71b757fc0c40ef121015bbf4291501620faafb3be8f8ae17ba24abc43958bfbf"
+    },
+    {
+      "path": "results/host/sensor_stuck.truth.csv",
+      "bytes": 65542,
+      "sha256": "5cbd810931a9fe45bbb588c3c15f932f21235b3fd468256f6974c6472639f929"
+    },
+    {
+      "path": "results/host/sensor_stuck.uart.txt",
+      "bytes": 10093,
+      "sha256": "d3256207f645707e56cc2726d93844742cd237fe4c12bc5fd763e277399e92ab"
+    },
+    {
+      "path": "results/host/warning_recover.summary.txt",
+      "bytes": 139,
+      "sha256": "2cf071bcdd2d190041eb2d70e8685405a0a48012c11cbcb386bd91d96d05855f"
+    },
+    {
+      "path": "results/host/warning_recover.truth.csv",
+      "bytes": 164519,
+      "sha256": "b07c5596114aa4e8401c40fa18753adbec2734d791638425d1a46b9c70fde450"
+    },
+    {
+      "path": "results/host/warning_recover.uart.txt",
+      "bytes": 24398,
+      "sha256": "be5bdabeb9f370544ac3ef3ea9abb8552d8440251f0a5d19be233edf51e2dab1"
+    },
+    {
+      "path": "results/pytest.txt",
+      "bytes": 6981,
+      "sha256": "f85027dc7b9b77a01320def7c94e2a82cca83dd7eb4943e84b5cc9d4e4e36ee7"
+    },
+    {
+      "path": "results/qemu/disturbance.semihost.txt",
+      "bytes": 398,
+      "sha256": "12584081d80d0414758e3b5108eec53f1be82ee3c2ce997fae5faacee4fc26f1"
+    },
+    {
+      "path": "results/qemu/disturbance.uart.txt",
+      "bytes": 24519,
+      "sha256": "752c1879b56d42adfd3cb8d13e959d24eb4431e31a61e55aeb973e083d2e899e"
+    },
+    {
+      "path": "results/qemu/heater_open.semihost.txt",
+      "bytes": 398,
+      "sha256": "7737f28afa768a4a7afe908d6e8a0febd0118ec08e7b8d0163ab8606f89d6605"
+    },
+    {
+      "path": "results/qemu/heater_open.uart.txt",
+      "bytes": 10069,
+      "sha256": "ad5779be1bf632c7fd1fb91e22ba48e26860fc4dfb82de470acb3513d05286c3"
+    },
+    {
+      "path": "results/qemu/heater_stuck_on.semihost.txt",
+      "bytes": 406,
+      "sha256": "697578179fca5c2a18b2a063a03954606b8318f3103cdc98c79d7bbfebc83897"
+    },
+    {
+      "path": "results/qemu/heater_stuck_on.uart.txt",
+      "bytes": 19866,
+      "sha256": "5ef58d16370ff6b6acab390e9340ea32403ad25955ba5420b6a9a06ba6a8bb86"
+    },
+    {
+      "path": "results/qemu/interactive_transcript.txt",
+      "bytes": 525,
+      "sha256": "fca35f1ff4978ae55ef02829610862d469c3f80e4b3484763733a859d1718aa7"
+    },
+    {
+      "path": "results/qemu/nominal.semihost.txt",
+      "bytes": 390,
+      "sha256": "eff016c2ddd9830dfa8d2ab397bd6ff17bb5857548f1e9a85fe35d4730f1cf57"
+    },
+    {
+      "path": "results/qemu/nominal.uart.txt",
+      "bytes": 23620,
+      "sha256": "c0f62b821c51d91bd277d8e6640f9473b94d1214aa4a349e6c10c1608ff633e0"
+    },
+    {
+      "path": "results/qemu/probe_adc.txt",
+      "bytes": 468,
+      "sha256": "ea32f2626eb518ffde19826a781cb545dff0312641dc874697b3420784bbfcea"
+    },
+    {
+      "path": "results/qemu/protocol.semihost.txt",
+      "bytes": 390,
+      "sha256": "45db8b37eebba91cb7b93c77a7e17720a76344a5d4b9daf936ef7605a2c0616b"
+    },
+    {
+      "path": "results/qemu/protocol.uart.txt",
+      "bytes": 1634,
+      "sha256": "d2999868822f0565da357fa58b77f32e3ef49b8b325c5daa136aa656fc0545cc"
+    },
+    {
+      "path": "results/qemu/sensor_open.semihost.txt",
+      "bytes": 398,
+      "sha256": "f4449a88a0f610943d8f4955ae89ee20aea732e7d9e2e1206cf0da4372d8d862"
+    },
+    {
+      "path": "results/qemu/sensor_open.uart.txt",
+      "bytes": 14977,
+      "sha256": "791b04195dfa072994a893b19602e95344ebab2ac2966ed2e282b6a04d614151"
+    },
+    {
+      "path": "results/qemu/sensor_short.semihost.txt",
+      "bytes": 397,
+      "sha256": "c291a85e95514fff621c6cfa29f977c2d4e5742216ba5c7476a1c79100fa252d"
+    },
+    {
+      "path": "results/qemu/sensor_short.uart.txt",
+      "bytes": 3087,
+      "sha256": "46c22a1979cb66de06504c71e64effa3c78dec9197e656df5c7057de495190b9"
+    },
+    {
+      "path": "results/qemu/sensor_stale.semihost.txt",
+      "bytes": 397,
+      "sha256": "75ddee77995bef6060c13a28b9b79c22ed187e18a451a8929811e28407f05a89"
+    },
+    {
+      "path": "results/qemu/sensor_stale.uart.txt",
+      "bytes": 3087,
+      "sha256": "0c1a53d07e80e80dfa4652c6dac4f89a1f68b58847c7f88f0a8b8dc207f226b9"
+    },
+    {
+      "path": "results/qemu/sensor_stuck.semihost.txt",
+      "bytes": 400,
+      "sha256": "4ed2434ec5d3b94a828042c9e594f85546f9c73f4dfc39e1ee87814eb628570b"
+    },
+    {
+      "path": "results/qemu/sensor_stuck.uart.txt",
+      "bytes": 10093,
+      "sha256": "d3256207f645707e56cc2726d93844742cd237fe4c12bc5fd763e277399e92ab"
+    },
+    {
+      "path": "results/qemu/warning_recover.semihost.txt",
+      "bytes": 406,
+      "sha256": "9dbaf16f3683654f2bd20b4e05219f836c63f99fd3dce9b5ce7599702006553c"
+    },
+    {
+      "path": "results/qemu/warning_recover.uart.txt",
+      "bytes": 24398,
+      "sha256": "be5bdabeb9f370544ac3ef3ea9abb8552d8440251f0a5d19be233edf51e2dab1"
+    },
+    {
+      "path": "results/scenario_summary.csv",
+      "bytes": 810,
+      "sha256": "14edfd5302490c58adaffd7b701340f9e8d458b22d344237e8c4c9510f5a84e3"
+    },
+    {
+      "path": "results/scenario_summary.md",
+      "bytes": 1701,
+      "sha256": "10cc76ae109815cddb9b4a732eee583cb8da94435b95d6ce1349e858958f5576"
+    },
+    {
+      "path": "results/stack_usage.md",
+      "bytes": 1860,
+      "sha256": "6077ba83c00cab51eb4863f72aff6e614ba97b17875433d25d3a79de4360858f"
+    },
+    {
+      "path": "results/unit_tests.txt",
+      "bytes": 2096,
+      "sha256": "9b8bbda6cb5724a97cee05815c418920983d38417cf2be22258c98c399fd618b"
+    },
+    {
+      "path": "docs/figures/fig_disturbance.png",
+      "bytes": 110237,
+      "sha256": "a57b10893c1151919320f27e633cd84c21e501818e7cc0efbdb81e93cbaea9ce"
+    },
+    {
+      "path": "docs/figures/fig_heater_stuck_on.png",
+      "bytes": 154762,
+      "sha256": "1b17c6be35c50f84a228a39ac408b797511dd77115e6f9cf97bda84c25219925"
+    },
+    {
+      "path": "docs/figures/fig_nominal.png",
+      "bytes": 114161,
+      "sha256": "ccac60160f577a4f766c8714900c5971f876654681b6b9bfca795fa03a53f73c"
+    },
+    {
+      "path": "docs/figures/fig_sensor_stuck.png",
+      "bytes": 113828,
+      "sha256": "ba19c0ca29d1cf2165e5bcd8fbf76a1686e2b19ff556d9cad01c9add07a8b0b2"
+    }
+  ]
+}

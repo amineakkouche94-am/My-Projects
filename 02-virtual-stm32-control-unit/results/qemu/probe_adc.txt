@@ -1,0 +1,10 @@
+$ qemu-system-arm -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native -icount shift=0,sleep=off -serial null -serial null -kernel build/fw/probe_adc_qemu.elf
+ADC1 conversion 7 (EOC timeout)
+ADC1 conversion 14 (EOC timeout)
+ADC1 conversion 21 (EOC timeout)
+ADC1 conversion 28 (EOC timeout)
+ADC1 conversion 35 (EOC timeout)
+ADC1 conversion 42 (EOC timeout)
+ADC1 conversion 49 (EOC timeout)
+ADC1 conversion 56 (EOC timeout)
+exit code: 0

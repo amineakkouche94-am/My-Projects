@@ -1,0 +1,33 @@
+name: "02 · STM32 firmware"
+on:
+  push:
+    paths: ["02-virtual-stm32-control-unit/**", ".github/workflows/02-virtual-stm32-control-unit.yml"]
+  pull_request:
+    paths: ["02-virtual-stm32-control-unit/**", ".github/workflows/02-virtual-stm32-control-unit.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: 02-virtual-stm32-control-unit
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain, emulator and analysers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm \
+            clang-tidy clang-format cppcheck gcovr python3-pytest python3-matplotlib
+      - name: Build host and firmware images (-Werror)
+        run: make host fw
+      - name: C unit tests
+        run: make test-unit
+      - name: QEMU scenarios, interactive UART, build checks
+        run: python3 -m pytest -q tests
+      - name: Coverage
+        run: make coverage
+      - name: Static analysis and formatting
+        run: make lint
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: 02-virtual-stm32-control-unit/results/}

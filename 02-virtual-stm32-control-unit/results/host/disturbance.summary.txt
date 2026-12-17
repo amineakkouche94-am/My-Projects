@@ -1,0 +1,1 @@
+scenario=disturbance ticks=50000 overruns=0 steps=5000 frames=504 dropped=0 cmd_rx=1 cmd_bad=0 busy=0 script_overflow=0 temp_max=46.29

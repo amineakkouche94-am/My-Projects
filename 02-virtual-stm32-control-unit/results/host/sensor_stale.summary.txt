@@ -1,0 +1,1 @@
+scenario=sensor_stale ticks=6000 overruns=0 steps=600 frames=66 dropped=0 cmd_rx=1 cmd_bad=0 busy=0 script_overflow=0 temp_max=39.83

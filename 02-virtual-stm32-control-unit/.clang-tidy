@@ -1,0 +1,26 @@
+# Static analysis profile (`make lint`). Disabled checks are listed with the reason.
+Checks: >
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-braces-around-statements,
+  readability-else-after-return,
+  readability-implicit-bool-conversion,
+  readability-inconsistent-declaration-parameter-name,
+  readability-misleading-indentation,
+  readability-non-const-parameter,
+  readability-redundant-*,
+  -bugprone-easily-swappable-parameters,
+  -misc-include-cleaner,
+  -cert-err33-c,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -bugprone-assignment-in-if-condition
+# easily-swappable-parameters: numeric APIs (kp, ki, ts, error, limits) are inherently same-typed
+# include-cleaner: reports umbrella headers (tcu.h) as unused in some translation units
+# cert-err33-c: fwrite/fclose results are irrelevant for the host simulator's stdout
+# DeprecatedOrUnsafeBufferHandling: flags every memset/memcpy (Annex K functions are not portable)
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(tcu_core|app|hal|host)/.*'

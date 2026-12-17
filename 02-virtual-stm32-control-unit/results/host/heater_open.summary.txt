@@ -1,0 +1,1 @@
+scenario=heater_open ticks=20000 overruns=0 steps=2000 frames=206 dropped=0 cmd_rx=1 cmd_bad=0 busy=0 script_overflow=0 temp_max=25.75

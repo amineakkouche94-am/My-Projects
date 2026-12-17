@@ -1,0 +1,1 @@
+scenario=sensor_stuck ticks=20000 overruns=0 steps=2000 frames=207 dropped=0 cmd_rx=2 cmd_bad=0 busy=0 script_overflow=0 temp_max=58.84

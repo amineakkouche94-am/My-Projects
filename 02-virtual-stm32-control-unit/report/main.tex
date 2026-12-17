@@ -1,0 +1,419 @@
+\documentclass{eng-report}
+\reporttitle{Virtual STM32 Thermal Control Unit}
+\reportsubtitle{Portable embedded C controller with fault supervision, executed on QEMU's STM32F405 model and verified by scripted fault scenarios}
+\reportauthor{Mohamed Amine Akkouche}
+\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reporttype{Engineering report}
+\reportversion{1.0}
+\reportdate{December 2026}
+\reportstatus{58 C unit tests \textbullet\ 10 QEMU fault scenarios \textbullet\ host/QEMU byte-identical}
+\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/02-virtual-stm32-control-unit}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{02-virtual-stm32-control-unit}}}
+\shorttitle{Virtual STM32 thermal control unit}
+\input{generated_metrics.tex}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{notebox}[Summary]
+A portable C11 control core (signal conditioning, PI control with anti-windup, a fault-latching state machine and a UART
+text protocol) drives a heater from an analogue temperature sensor. The firmware runs on QEMU~8.2.2
+\texttt{netduinoplus2}, which models an STM32F405 (Cortex-M4F, same USART2, TIM3 and SysTick registers as the F407),
+and as a host program on x86-64; both produce byte-identical UART streams. The same core is linked into an
+STM32F407VG board image (STM32F4-Discovery pin map). The heater, block, sensor and faults are a thermal model
+with the parameters of \cref{tab:params}.
+\end{notebox}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Check} & \thead{Result} & \thead{Tool}\\
+\midrule
+C unit tests & 58 tests, 7539 checks, 0 failures; one property test runs 200\,000 random steps & tinytest, gcc\\
+Coverage & 99.3\,\% lines, 100\,\% functions, 91.5\,\% branches (core and scheduler) & gcov, gcovr\\
+Static analysis & clang-tidy, cppcheck and gcc \texttt{-fanalyzer}: 0 findings; \texttt{-Werror} with \texttt{-Wconversion} & clang-tidy, cppcheck\\
+Scenarios on QEMU & 10 of 10 scenarios meet their requirements; 0 overruns, 0 dropped frames & QEMU, pytest\\
+Host vs.\ QEMU & UART streams byte-identical in all 10 scenarios & pytest\\
+Closed loop & 25$\to$45\,°C: overshoot \OvA\,K, settling \SettleA\,s; ambient $+10$\,K: peak \DistPeak\,K & plant model\\
+Whole suite & 79 pytest tests pass (scenarios, interactive UART, build checks, parser, metrics) & pytest\\
+STM32F407 board image & 6.4\,KB flash, 2.3\,KB RAM; ADC1, TIM3 PWM, USART2, LEDs, IWDG & arm-none-eabi-gcc\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Goal and scope}
+A thermal control unit (TCU) keeps a small heated block at a setpoint. A PWM signal drives the heater switch, and
+an analogue sensor read by the ADC measures the block temperature. Industrial controllers of this kind (soldering stations,
+laboratory heaters, battery-pack heaters) are not hard to regulate. Most of the engineering is in what happens when
+something fails: a broken sensor wire, a frozen reading, a heater that does not heat, or one that cannot be switched off.
+
+The project builds such a controller as a firmware engineer would on a real product:
+\begin{itemize}
+  \item a \textbf{portable C core}: conversion, filtering, PI control, supervision, state machine and protocol. It does not
+        include any MCU header, so the same object code runs on a PC, in an emulator and in the SIL harness of the
+        companion project \texttt{embedded-sil-validation};
+  \item a \textbf{hardware abstraction layer} of eight functions, with one implementation each for the host, QEMU and the STM32F407;
+  \item a \textbf{virtual world} (plant, sensor and fault injection) linked into the emulated image, so that the closed loop runs
+        deterministically inside QEMU;
+  \item \textbf{automatic verification} from unit level to the UART stream, with each requirement traced to its tests.
+\end{itemize}
+
+\section{Execution target}\label{sec:target}
+The first choice was Wokwi, a browser simulator, for an STM32F407. Wokwi's documentation lists three STM32 parts
+(STM32C031, STM32L031 and the STM32F103 ``Blue Pill''), and no STM32F4. Using an F103 would change the core
+(Cortex-M3, no FPU), so it is not used. QEMU's \texttt{netduinoplus2} machine models an STM32F405: the same Cortex-M4F core,
+FPU and SysTick as the F407, and the same USART2 and TIM3 register layout. It runs locally and deterministically with
+\texttt{-icount}. \Cref{tab:target} lists what this choice does and does not cover.
+
+\begin{table}[H]
+\centering\small
+\caption{What the emulated target covers.}\label{tab:target}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\headrow \thead{Item} & \thead{QEMU STM32F405 model} & \thead{STM32F407 board image}\\
+\midrule
+Core / FPU & Cortex-M4F with single-precision FPU, instruction-accurate but not cycle-accurate & same core\\
+USART2, TIM3, SysTick & modelled and used: telemetry, commands, PWM register, 10\,ms tick & same registers and drivers\\
+ADC & model returns 7, 14, 21, \dots{} and never sets EOC (probed, \texttt{results/qemu/probe\_adc.txt}) & ADC1 driver on PA1\\
+GPIO, RCC & not modelled & pins configured in the F407 HAL\\
+IWDG, HardFault safe state & not modelled for this SoC & implemented in the F407 image\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Because QEMU's ADC is not a usable input, the emulated image takes its samples from the virtual world. The heater power
+fed to the plant is read back from the TIM3 capture/compare register, so the PWM register path is exercised.
+
+\section{Requirements}
+Twenty requirements (REQ-TCU-01 to~20, \texttt{docs/requirements.md}) each define a value or range, an error
+behaviour and a verification method. \Cref{tab:req} groups them.
+
+\begin{table}[H]
+\centering\small
+\caption{Requirement groups (full table and traceability in the repository).}\label{tab:req}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\headrow \thead{Group} & \thead{Key values}\\
+\midrule
+Timing (01, 02, 16) & 10\,ms tick, control every 100\,ms, telemetry every 1000\,ms; overruns counted, never replayed\\
+Measurement (03, 04) & $V = n\cdot3.3/4095$, $T=(V-0.5\,\mathrm{V})/(10\,\mathrm{mV/°C})$, 1~LSB = 0.0806\,°C; EMA $\alpha = 0.3$\\
+Control (05, 06, 07, 17) & PI with anti-windup; duty $\in[0,1]$ in RUN, $\le 0.3$ in WARNING, 0 otherwise; setpoint 20--65\,°C\\
+Supervision (08--14) & sensor window 100--2300 counts (3-sample debounce), stale $>5$ periods, over-temperature 85\,°C (clears below 80\,°C),
+  rate $>5$\,K per sample, no heating response, warning 70/68\,°C, latching faults\\
+Protocol (15) & \texttt{START}, \texttt{STOP}, \texttt{RESET}, \texttt{STATUS}, \texttt{SP~<value>}; 31 characters; queue of~4\\
+Portability, resources, quality (18--20) & C11 only in the core; byte-identical host/target output; no heap or stdio; flash $\le$ 32\,KiB,
+  RAM $\le$ 8\,KiB, stack $<$ 50\,\%; warnings as errors, analysers clean, line coverage $\ge$ 95\,\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architecture}
+\subsection{Layers and data flow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, font=\sffamily\small]
+  \node[blk, minimum width=34mm] (core) {\textbf{tcu\_core} (C11)\\ \scriptsize supervision $\cdot$ FSM $\cdot$ PI\\[-1pt]\scriptsize conversion $\cdot$ protocol};
+  \node[blk, above=of core, minimum width=34mm] (app) {\textbf{app}\\ \scriptsize 10\,ms scheduler $\cdot$ command queue};
+  \node[blkY, left=14mm of app, minimum width=30mm] (hal) {\textbf{hal.h}\\ \scriptsize 8 functions};
+  \node[blkY, below=of hal, minimum width=30mm, yshift=-1mm] (hq) {\textbf{hal\_qemu}\\ \scriptsize USART2 $\cdot$ TIM3 $\cdot$ SysTick};
+  \node[blkY, below=3mm of hq, minimum width=30mm] (hf) {\textbf{hal\_f407}\\ \scriptsize ADC1 $\cdot$ TIM3 $\cdot$ USART2 $\cdot$ IWDG};
+  \node[blkY, above=3mm of hal, minimum width=30mm] (hh) {\textbf{hal\_host}\\ \scriptsize stdio};
+  \node[blkR, right=20mm of app, minimum width=34mm] (vw) {\textbf{vworld} (model)\\ \scriptsize plant $\cdot$ sensor $\cdot$ faults\\[-1pt]\scriptsize scripted commands};
+  \node[blk, below=of vw, minimum width=34mm, fill=lightGrey, draw=inkSoft] (p3) {\textbf{P3 SIL harness}\\ \scriptsize Python + ctypes};
+  \draw[arr] (app) -- node[right,font=\sffamily\scriptsize]{\texttt{tcu\_step(in, out)}} (core);
+  \draw[arr] (app) -- (hal);
+  \draw[arr,dashed] (hh.west) -- ++(-3mm,0) |- (hal.west);
+  \draw[arr,dashed] (hq.west) -- ++(-3mm,0) |- (hal.west);
+  \draw[arr,dashed] (hf.west) -- ++(-3mm,0) |- (hal.west);
+  \draw[arr] (vw) -- node[above,font=\sffamily\scriptsize]{ADC raw, bytes} (app);
+  \draw[arr] (p3) -- node[below,font=\sffamily\scriptsize,sloped]{same core} (core);
+\end{tikzpicture}
+\caption{Layers. Solid arrows are calls, dashed arrows are implementations of \texttt{hal.h}. The virtual world is
+linked into the host and QEMU images only. On the F407 it is replaced by ADC1 (PA1) and USART2 receive.}\label{fig:layers}
+\end{figure}
+
+The core has a plain-data interface. Every 100\,ms the application fills \texttt{tcu\_inputs\_t} (raw ADC value, a
+``fresh sample'' flag and at most one command) and calls \texttt{tcu\_step}. The returned \texttt{tcu\_outputs\_t} carries the duty cycle,
+the state, the fault bit fields, the temperatures, the command result and event flags. All state lives in a
+\texttt{tcu\_t} owned by the caller. There is no global variable, no allocation and no blocking call. The interface is
+versioned (\texttt{tcu\_core/VERSION} = 1.0.0), and a build test checks the version macros against that file.
+
+\subsection{Scheduling}
+A cyclic executive replaces an RTOS. SysTick wakes the loop every 10\,ms (\texttt{WFI} between ticks). The receive task
+drains up to 128 bytes from USART2 every tick. Complete lines are parsed, and accepted commands are queued (at most four).
+Grammar errors are answered at once. Every tenth tick the control task samples, steps the core and writes TIM3 CCR1, and
+every hundredth tick the telemetry task emits a frame. If the loop falls behind, missed ticks are counted as overruns,
+and a missed control step is skipped rather than replayed in a burst.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.0mm,y=1mm,font=\sffamily\scriptsize]
+  \foreach \i in {0,...,12} { \draw[lineGrey] (\i*10,0) -- (\i*10,26); }
+  \node[anchor=east] at (-1,22) {SysTick (10\,ms)};
+  \node[anchor=east] at (-1,15) {receive};
+  \node[anchor=east] at (-1,8)  {control (100\,ms)};
+  \node[anchor=east] at (-1,1)  {telemetry (1\,s)};
+  \foreach \i in {0,...,12} { \draw[midBlue,thick] (\i*10,20) -- (\i*10,24); \fill[lightBlue,draw=midBlue] (\i*10,13.5) rectangle ++(1.6,3); }
+  \fill[paleYellow,draw=paleYellow!50!ink] (0,6.5) rectangle ++(4.5,3);
+  \fill[paleYellow,draw=paleYellow!50!ink] (100,6.5) rectangle ++(4.5,3);
+  \fill[rose!35,draw=roseDeep!70] (4.5,-0.5) rectangle ++(3.5,3);
+  \node[anchor=west,text=inkSoft,fill=white,inner sep=1pt] at (21,8) {ticks 1--9: receive only};
+  \node[anchor=west,text=inkSoft,fill=white,inner sep=1pt] at (106,8) {next control step};
+  \node[anchor=north] at (0,-2) {$t=0$};
+  \node[anchor=north] at (100,-2) {100\,ms};
+\end{tikzpicture}
+\caption{Task timing within one control period (bar widths not to scale). On the tick where all three run, the order
+is receive, control, telemetry, so a frame always carries the result of the step just computed.}\label{fig:timing}
+\end{figure}
+
+\subsection{State machine}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=10mm and 23mm, font=\sffamily\small,
+  st/.style={blk,minimum width=18mm,minimum height=8mm}]
+  \node[st] (init) {INIT};
+  \node[st, right=of init] (idle) {IDLE};
+  \node[st, right=of idle] (run) {RUN};
+  \node[st, right=of run, blkY] (warn) {WARNING};
+  \node[st, below=14mm of run, blkR] (fault) {FAULT};
+  \draw[arr] (init) -- node[above,font=\sffamily\scriptsize]{5 valid samples} (idle);
+  \draw[arr] ([yshift=1.5mm]idle.east) -- node[above,font=\sffamily\scriptsize]{START} ([yshift=1.5mm]run.west);
+  \draw[arr] ([yshift=-1.5mm]run.west) -- node[below,font=\sffamily\scriptsize]{STOP} ([yshift=-1.5mm]idle.east);
+  \draw[arr] ([yshift=1.5mm]run.east) -- node[above,font=\sffamily\scriptsize]{$T\ge70$} ([yshift=1.5mm]warn.west);
+  \draw[arr] ([yshift=-1.5mm]warn.west) -- node[below,font=\sffamily\scriptsize]{$T<68$} ([yshift=-1.5mm]run.east);
+  \draw[arr] (warn.south) |- node[pos=0.25,right,font=\sffamily\scriptsize]{fault} (fault.east);
+  \draw[arr] (run) -- node[right,font=\sffamily\scriptsize]{fault} (fault);
+  \coordinate (fj) at ($(fault.west)+(0,-2.5mm)$);
+  \coordinate (fr) at ($(fault.west)+(0,2.5mm)$);
+  \draw[arr] (init.south) |- node[pos=0.75,below,font=\sffamily\scriptsize]{fault} (fj);
+  \draw[draw=inkSoft,thick] ([xshift=-5mm]idle.south) -- ([xshift=-5mm]idle.south |- fj);
+  \fill[inkSoft] ([xshift=-5mm]idle.south |- fj) circle (0.5mm);
+  \draw[arr] (fr) -| node[pos=0.25,above,font=\sffamily\scriptsize]{RESET} node[pos=0.75,right,font=\sffamily\scriptsize,align=left]{no condition\\present} ([xshift=4mm]idle.south);
+\end{tikzpicture}
+\caption{Controller states. A newly latched fault takes priority over every other transition, from any state (INIT and
+IDLE share one path). RESET moves FAULT to IDLE only if no fault condition is present in that step. The duty is 0 in INIT,
+IDLE and FAULT, and limited to 30\,\% in WARNING.}\label{fig:fsm}
+\end{figure}
+
+\section{Plant, sensor and controller design}
+\subsection{Model}
+The virtual world integrates a lumped first-order thermal model with forward Euler every 10\,ms:
+\begin{equation}
+C\,\frac{dT}{dt} = d\,P_{\max} - \frac{T - T_{\mathrm{amb}}}{R_{\mathrm{th}}}, \qquad
+\tau = R_{\mathrm{th}} C = 100\,\mathrm{s},\quad K = R_{\mathrm{th}}P_{\max} = 75\,\mathrm{K}.
+\end{equation}
+The step $\Delta t = 10$\,ms is 10\,000 times smaller than $\tau$, and a unit test compares the integration with the
+analytic solution. The sensor is a TMP36-type transfer function, $V = 0.5\,\mathrm{V} + 10\,\mathrm{mV/°C}\cdot T$, sampled by a 12-bit
+ADC with a 3.3\,V reference. The only non-ideality is quantisation (0.0806\,°C per count). Noise, offset and lag are
+deliberately left to the SIL project, where they can be varied systematically.
+
+\begin{table}[H]
+\centering\small
+\caption{Model parameters (round values for a small heated block).}\label{tab:params}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\headrow \thead{Symbol} & \thead{Value} & \thead{Meaning}\\
+\midrule
+$C$ & 40\,J/K & heat capacity of the block\\
+$R_{\mathrm{th}}$ & 2.5\,K/W & thermal resistance to ambient\\
+$P_{\max}$ & 30\,W & heater power at 100\,\% duty\\
+$T_{\mathrm{amb}}$ & 25\,°C (scripted steps) & ambient temperature\\
+ADC & 12 bit, 3.3\,V & 0.0806\,°C per count with the sensor slope\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PI tuning and anti-windup}\label{sec:control}
+The SIMC rules (Skogestad, 2003) for a first-order process with negligible delay give
+$k_p = \tau/(K\lambda)$ and $T_i = \min(\tau, 4\lambda)$. With a closed-loop time constant $\lambda = 20$\,s, this gives
+$k_p = 1/15$ per kelvin and $T_i = 80$\,s ($k_i = 1/1200$ per K\,s). A first draft used plain lambda tuning ($T_i=\tau$, $\lambda = 40$\,s).
+It cancels the plant pole, which leaves the slow plant mode in the load response: rejecting a $+10$\,K ambient step took
+250\,s. SIMC reaches 128\,s with the same overshoot. More aggressive settings were rejected because they rely more on a model that
+has not been validated (comparison table in \texttt{docs/design-decisions.md}, DD-06).
+
+Anti-windup uses conditional integration: the integral is frozen when the output is saturated and the error would push it
+further, and it is clamped to the output range. The controller also reports whether it is saturated high, which the
+no-response check uses.
+
+\section{Supervision and fault handling}
+\begin{table}[H]
+\centering\small
+\caption{Fault detection. All faults latch, force the duty to 0 in the same step and need an operator RESET.}\label{tab:faults}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\headrow \thead{Bit} & \thead{Fault} & \thead{Condition and the failure it covers}\\
+\midrule
+01 / 02 & SENSOR\_LOW / HIGH & 3 consecutive samples below 100 or above 2300 counts: open or shorted sensor wiring\\
+04 & STALE & more than 5 control periods without a fresh conversion: ADC or trigger failure\\
+08 & OVERTEMP & filtered temperature $\ge 85$\,°C; condition clears below 80\,°C: runaway heating\\
+10 & RATE & jump $>5$\,K between consecutive valid samples, impossible for $\tau = 100$\,s: intermittent contact, EMI\\
+20 & NO\_RESPONSE & output saturated high for 60\,s with less than 2\,K rise: frozen sensor, open heater, missing power\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why no ``identical samples'' detector.} A noise-free sensor, and a well-regulated plant, legitimately produce
+identical samples, so counting repeats would raise false faults. The plausibility check (heating without response) avoids
+that, but it only sees a frozen sensor while the controller is saturated. A sensor that freezes during unsaturated regulation is
+\emph{not} detected. This limitation is documented (DD-09).
+
+\paragraph{RESET rule.} A RESET is refused (\texttt{REJ\_ACTIVE}) while any fault condition is present in that step, and
+refused (\texttt{REJ\_STATE}) outside FAULT. This rule was tightened after the property test found DEF-01 (\cref{sec:defects}).
+
+\section{UART protocol}
+Commands are ASCII lines, at most 31 characters, case-insensitive. Each frame is NMEA-style:
+\texttt{\$<payload>*<XX>}, where \texttt{XX} is the XOR of the payload bytes. A telemetry frame is sent once per second:
+\begin{center}\small\texttt{\$TCU,<t\_ms>,<state>,<T\_raw>,<T\_filt>,<SP>,<duty\_\%>,<latched>,<active>*<XX>}\end{center}
+Event frames (\texttt{\$EVT}) report state changes, newly latched faults and command results in the step in which they
+happen. Numbers are formatted from integers, without \texttt{printf}. \Cref{lst:open} is copied by the build from the QEMU capture
+of the \texttt{sensor\_open} scenario.
+
+\lstinputlisting[numbers=none,linerange={1-4,153-157,175-177,196-199},
+  caption={QEMU USART2 output, \texttt{sensor\_open}: start-up, the open circuit injected at 150.0\,s and latched at 150.2\,s, a RESET refused while
+  the wire is still open (170\,s), and a RESET accepted after the repair (190\,s). Lines selected by the build, unedited.},
+  label={lst:open}]{../results/qemu/sensor_open.uart.txt}
+
+\section{Verification}
+\begin{table}[H]
+\centering\small
+\caption{Verification levels.}\label{tab:levels}
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\headrow \thead{Level} & \thead{Content} & \thead{Tool}\\
+\midrule
+Unit (C) & 58 tests, 7539 checks: conversion, filter, PI, every fault rule, FSM, protocol parser and formatter, plant model, scheduler.
+  The property test applies 200\,000 random inputs and checks after every step that the duty is 0 outside RUN/WARNING, at most 0.3 in WARNING,
+  and that FAULT and the latched bits agree & tinytest\\
+Coverage & gcov/gcovr on core and scheduler: 99.3\,\% of 600 lines, 100\,\% of 50 functions, 91.5\,\% of 355 branches & gcovr\\
+Static & clang-tidy~18 (bugprone, cert, clang-analyzer, misc, performance), cppcheck, gcc \texttt{-fanalyzer}, clang-format;
+  host and Arm builds with \texttt{-Werror -Wconversion -Wsign-conversion -Wdouble-promotion -Wshadow -Wfloat-equal} and more & clang-tidy, gcc\\
+Emulation & 10 scripted scenarios on QEMU, checked from the UART stream: state sequence, fault bits and time, duty limits per state,
+  frame checksums and spacing; plus typed commands on the emulated USART2 & QEMU, pytest\\
+Equivalence & host and QEMU produce byte-identical UART streams in all 10 scenarios & pytest\\
+Build & no heap or stdio symbols, single precision only, vector table, memory budget, vendored-file hashes, API version & pytest, nm\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The equivalence test is strong because of one compiler option. By default, the Arm compiler may fuse $a\cdot b + c$
+into a single \texttt{vfma} instruction, which rounds once instead of twice, while the x86-64 build does not. After
+hundreds of steps the two streams then differ in the last printed digit. With \texttt{-ffp-contract=off} on every target and
+single-precision arithmetic only (\texttt{-Wdouble-promotion} as an error), the results are bit-identical, so any
+behavioural difference between host and target would appear as a byte difference.
+
+\subsection{Defects found by the verification}\label{sec:defects}
+\begin{warnbox}[Two real defects found and fixed]
+\textbf{DEF-01.} The property test found a state that should be impossible: IDLE with an active fault. A RATE fault detected in
+the same step as a RESET was latched and then cleared by that RESET. Fix: RESET is refused while any condition is
+present in that step. The regression test was confirmed to fail against the old logic.\\[2pt]
+\textbf{DEF-02.} In \texttt{sensor\_open}, the first valid sample after a 30\,s outage was compared with the last one before it.
+The model had cooled by 5.2\,K, so a false RATE fault followed the real one. Fix: the rate check restarts after any
+invalid or missing sample. The scenario test now requires exactly one FAULT event.
+\end{warnbox}
+
+\section{Results}
+\subsection{Scenarios}
+\begin{table}[H]
+\centering\small
+\caption{Scenario outcomes on QEMU (generated from the captures by \texttt{scripts/compute\_metrics.py}). Latency is measured
+from the scripted injection to the FAULT event. The last column is the maximum temperature of the simulated block.}\label{tab:scen}
+\begin{tabularx}{\linewidth}{@{}l Y l r r@{}}
+\toprule
+\headrow \thead{Scenario} & \thead{State sequence} & \thead{First fault} & \thead{Lat.\ [s]} & \thead{$T_{\max}$ [°C]}\\
+\midrule
+\inputrows{scenario_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Detection latency follows directly from the design: two control periods for the range faults (the debounce counter
+reaches three on the third bad sample), five periods for STALE, about 60\,s for NO\_RESPONSE, and the time to heat to 85\,°C
+for OVERTEMP. \texttt{protocol} sends 18 lines: unknown words, syntax errors, out-of-range setpoints, a 36-character line,
+commands in the wrong state and five commands in one burst (the fifth is answered \texttt{BUSY}). Each receives the expected
+answer, and none disturbs control.
+
+\subsection{Closed loop on the model}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_nominal.png}
+\caption{Scenario \texttt{nominal} on QEMU: the thick line is the simulated block, the thin line the firmware's filtered reading
+from telemetry. Step 25$\to$45\,°C: overshoot \OvA\,K, rise (10--90\,\%) \RiseA\,s, settling within $\pm0.5$\,K in \SettleA\,s.
+Step 45$\to$55\,°C: \OvB\,K, \RiseB\,s, \SettleB\,s (1\,s telemetry resolution).}\label{fig:nominal}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_disturbance.png}
+\caption{Ambient step of $+10$\,K at 250\,s while regulating at 45\,°C: peak deviation \DistPeak\,K, back within $\pm0.5$\,K after
+\DistSettle\,s. The duty falls from about 27\,\% to 13\,\% to compensate for the smaller loss to ambient.}\label{fig:dist}
+\end{figure}
+
+\subsection{Faults that software alone cannot handle}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_heater_stuck_on.png}
+\caption{Shorted heater switch from 100\,s. The firmware enters WARNING at 70\,°C (30\,\% limit), then latches OVERTEMP at
+85\,°C and commands 0\,\%. The simulated heater keeps receiving full power, and the block reaches 97.2\,°C. Software can only
+remove its command; a real product needs an independent hardware cut-out.}\label{fig:stuck}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../docs/figures/fig_sensor_stuck.png}
+\caption{Sensor output frozen at 2.5\,s during heating to 60\,°C. The reading stays at 25\,°C, the controller saturates, and after
+60\,s with less than 2\,K of measured rise NO\_RESPONSE latches and the heater is switched off at 58.8\,°C. Without this check
+nothing would stop the heater: the over-temperature rule sees the frozen 25\,°C reading, and at full power the block would
+settle at 100\,°C.}\label{fig:sstuck}
+\end{figure}
+
+\subsection{Resources}
+\begin{table}[H]
+\centering\small
+\caption{Memory and stack (\texttt{arm-none-eabi-size}, \texttt{-fstack-usage}, and stack painting in QEMU).}\label{tab:mem}
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+\headrow \thead{Image} & \thead{Flash [B]} & \thead{RAM [B]} & \thead{Note}\\
+\midrule
+\texttt{tcu\_qemu.elf} & 10\,126 & 2\,692 & includes the virtual world and scenarios\\
+\texttt{tcu\_f407.elf} & 6\,394 & 2\,352 & board image (ADC1, LEDs, IWDG)\\
+\texttt{tcu\_core\_cm4.a} & 4\,281 & 0 & the portable core alone\\
+Stack high-water & \multicolumn{2}{r}{540 of 2048} & every scenario; deepest static frame 168\,B\\
+\bottomrule
+\end{tabular}
+\end{table}
+Flash is text plus initialised data; RAM is data plus bss, including the 2\,KB stack. No heap and no C library are linked:
+\texttt{memcpy}, \texttt{memset} and \texttt{memmove} come from a 43-line local file.
+
+\section{Design limits and next steps}\label{sec:next}
+\begin{itemize}
+  \item \textbf{Timing on silicon.} QEMU is instruction-accurate, not cycle-accurate, so 0~overruns shows that the logical
+        schedule holds. On the board, the control task is timed with the DWT cycle counter.
+  \item \textbf{Plant model.} Real heaters add gradients, transport delay and nonlinear losses. On a new heater the plant is
+        identified with a step test and the SIMC tuning of \cref{sec:control} is repeated.
+  \item \textbf{Stuck-sensor coverage.} A sensor that freezes during unsaturated regulation is not detected (see supervision);
+        an observer or a second sensor would close that gap. A shorted switch needs an independent hardware cut-out.
+  \item \textbf{Bench protocol.} The UART protocol has no authentication or sequence numbers.
+  \item \textbf{Coding standard.} The code follows a restricted style (no heap, no recursion, fixed-width types, warnings as
+        errors); a MISRA checker is the next step for a safety-related product.
+\end{itemize}
+The board bring-up procedure (ADC check against a reference thermometer, PWM on an oscilloscope, watchdog reset test,
+step-test identification) is in \texttt{docs/hardware-bring-up.md}.
+
+\section{Reproduce}
+\begin{lstlisting}[language=bash,numbers=none]
+sudo apt-get install gcc gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm \
+     clang-tidy clang-format cppcheck gcovr python3-pytest python3-matplotlib
+make host fw test             # builds, 58 C unit tests, 79 pytest tests (about 30 s)
+./scripts/collect_results.sh  # clean rebuild, regenerate results/, figures and report inputs
+make report
+\end{lstlisting}
+Tools: gcc~13.3, arm-none-eabi-gcc~13.2.1, QEMU~8.2.2, clang-tidy~18.1.3, cppcheck, gcovr, Python~3, Ubuntu~24.04.
+Vendored CMSIS headers are unmodified Apache-2.0 files, checked by SHA-256.
+
+\paragraph{Reference.} S.~Skogestad, ``Simple analytic rules for model reduction and PID controller tuning'',
+\emph{Journal of Process Control} 13 (2003) 291--309.
+\end{document}

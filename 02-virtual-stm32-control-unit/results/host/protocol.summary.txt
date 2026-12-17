@@ -1,0 +1,1 @@
+scenario=protocol ticks=2000 overruns=0 steps=200 frames=43 dropped=0 cmd_rx=13 cmd_bad=4 busy=1 script_overflow=0 temp_max=27.94

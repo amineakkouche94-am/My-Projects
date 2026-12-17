@@ -1,0 +1,3 @@
+$ qemu-system-arm -M netduinoplus2 -nographic -monitor none -semihosting-config enable=on,target=native,arg=tcu,arg=heater_open -icount shift=0,sleep=off -serial null -serial stdio -kernel build/fw/tcu_qemu.elf
+SUMMARY scenario=heater_open ticks=20000 overruns=0 steps=2000 frames=206 dropped=0 cmd_rx=1 cmd_bad=0 busy=0 uart_overruns=0 stack_used=540 stack_size=2048 temp_max_cC=2575
+exit code: 0

@@ -1,0 +1,13 @@
+Frames received while START, SP 50.5, SP 99, hello, STATUS, STOP were typed on QEMU's USART2.
+Timestamps are virtual and depend on when the host delivered the bytes (not deterministic).
+$EVT,0,BOOT,1.0.0,interactive*38
+$EVT,500,STATE,INIT,IDLE*3B
+$EVT,600,CMD,START,OK*7F
+$EVT,600,STATE,IDLE,RUN*6B
+$EVT,700,CMD,SP,OK*3D
+$EVT,800,CMD,SP,REJ_RANGE*6B
+$EVT,900,CMD,LINE,UNKNOWN*72
+$EVT,1000,CMD,STATUS,OK*1C
+$TCU,1000,RUN,25.27,25.16,50.50,100.0,00,00*09
+$TCU,1000,RUN,25.27,25.16,50.50,100.0,00,00*09
+$EVT,1100,CMD,STOP,OK*11
