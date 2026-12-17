@@ -37,6 +37,8 @@ jobs:
         run: |
           python3 -m venv .venv && . .venv/bin/activate && pip install pymodbus==3.16.3 pytest matplotlib
           PATH="$PWD/.venv/bin:$PATH" ./tools/build_openplc.sh
+      - name: Restore the project's Python packages (OpenPLC's installer pins an older pymodbus)
+        run: .venv/bin/pip install pymodbus==3.16.3 pytest matplotlib && .venv/bin/python -c "import pymodbus; assert pymodbus.__version__ == '3.16.3'"
       - name: Tests including MatIEC and three live scenarios
         run: . .venv/bin/activate && python -m pytest -q
       - name: Virtual commissioning, 18 scenarios (fails on any failed check)
