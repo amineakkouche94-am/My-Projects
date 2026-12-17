@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software-in-the-loop validation of the controller | Mohamed Amine Akkouche</title>
+<meta name="description" content="Does the unchanged controller C code from the previous project meet its requirements against a richer plant, noise, faults and parameter uncertainty? A test bench that answers with numbers, and finds what unit tests missed.">
+<meta name="author" content="Mohamed Amine Akkouche">
+<meta property="og:title" content="Software-in-the-loop validation of the controller | Mohamed Amine Akkouche">
+<meta property="og:description" content="Does the unchanged controller C code from the previous project meet its requirements against a richer plant, noise, faults and parameter uncertainty? A test bench that answers with numbers, and finds what unit tests missed.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-chip" aria-hidden="true"></span>Mohamed Amine Akkouche</a>
+    <nav aria-label="Main"><ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="wrap project">
+  <p class="crumbs"><a href="../index.html#projects">Projects</a> / <span class="ref">U3</span> Verification and validation</p>
+  <h1>Software-in-the-loop validation of the controller</h1>
+  <p class="period">2026</p>
+  <p class="lead">Does the unchanged controller C code from the previous project meet its requirements against a richer plant, noise, faults and parameter uncertainty? A test bench that answers with numbers, and finds what unit tests missed.</p>
+  <div class="result result-wide"><p>18 scenarios, 55 checks: 48 of 52 requirement checks pass; 4 deviations traced to two design weaknesses</p></div>
+  <p class="project-links"><a class="btn" href="../reports/embedded-sil-validation.pdf">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation">Source code on GitHub</a></p>
+  <figure><a class="fig-link" href="../assets/img/embedded-sil-validation/fig_tracking.png"><img src="../assets/img/embedded-sil-validation/fig_tracking.png" alt="Setpoint profile with temperature response showing a slow approach after a cooling step" loading="lazy"></a><figcaption>Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after a cooling step is slow. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>The controller sources are vendored by tag and checked by SHA-256, compiled for the host and driven at 10 Hz by a three-node thermal model, an N-bit ADC sensor model, a PWM heater and scripted disturbances and faults.</p></section>
+  <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Requirement-traced scenarios, Monte Carlo over 200 plants, sensitivity (tornado) and noise studies.</li><li>Cross-check: with the previous project&#x27;s model, the bench reproduces its logs row for row.</li></ul></section>
+  <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Monte Carlo: 73 % of plants meet the closed-loop limits; settling time is the binding constraint.</li><li>Mean time to a false rate trip at 10 mV RMS noise: theory 246 s, simulation 259 ± 46 s (20 seeds).</li><li>90 pytest tests pass; static analysis 0 findings.</li></ul></section>
+  
+  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Processor-in-the-loop on the STM32, then hardware-in-the-loop with a real-time plant.</li><li>Feed-forward and a bumpless start in a new core version to fix findings F-1 and F-2.</li></ul></section>
+  <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
+    <ul class="chips"><li>C via ctypes</li><li>Python</li><li>pytest</li><li>NumPy</li><li>Monte Carlo</li><li>ruff</li><li>cppcheck</li></ul></section>
+  <nav class="pager" aria-label="Other projects">
+    <a href="virtual-stm32-control-unit.html"><span class="ref">U2</span> Thermal control unit firmware for STM32 (Cortex-M4F)</a>
+    <a href="industrial-plc-automation.html"><span class="ref">U4</span> Virtual commissioning of a PLC-controlled transfer unit</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
+    <p class="footer-links"><a href="mailto:amineakkouche94@gmail.com">Email</a> · <a href="https://github.com/amineakkouche94-am">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

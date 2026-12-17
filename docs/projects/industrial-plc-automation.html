@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual commissioning of a PLC-controlled transfer unit | Mohamed Amine Akkouche</title>
+<meta name="description" content="A two-tank transfer unit taken from a functional specification to a recorded acceptance test: an IEC 61131-3 program running in a real PLC runtime, talking Modbus TCP to a simulated remote I/O station and an HMI.">
+<meta name="author" content="Mohamed Amine Akkouche">
+<meta property="og:title" content="Virtual commissioning of a PLC-controlled transfer unit | Mohamed Amine Akkouche">
+<meta property="og:description" content="A two-tank transfer unit taken from a functional specification to a recorded acceptance test: an IEC 61131-3 program running in a real PLC runtime, talking Modbus TCP to a simulated remote I/O station and an HMI.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-chip" aria-hidden="true"></span>Mohamed Amine Akkouche</a>
+    <nav aria-label="Main"><ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="wrap project">
+  <p class="crumbs"><a href="../index.html#projects">Projects</a> / <span class="ref">U4</span> Industrial automation</p>
+  <h1>Virtual commissioning of a PLC-controlled transfer unit</h1>
+  <p class="period">2026</p>
+  <p class="lead">A two-tank transfer unit taken from a functional specification to a recorded acceptance test: an IEC 61131-3 program running in a real PLC runtime, talking Modbus TCP to a simulated remote I/O station and an HMI.</p>
+  <div class="result result-wide"><p>18/18 scenarios and 136/136 checks pass in three complete runs; E-stop to outputs-off 101.9 ms on the wire</p></div>
+  <p class="project-links"><a class="btn" href="../reports/industrial-plc-automation.pdf">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/04-industrial-plc-automation">Source code on GitHub</a></p>
+  <figure><a class="fig-link" href="../assets/img/industrial-plc-automation/fig_estop.png"><img src="../assets/img/industrial-plc-automation/fig_estop.png" alt="Timeline of an emergency stop during a transfer: levels, pump and valve states, the latched trip and the recovery" loading="lazy"></a><figcaption>Scenario S06: E-stop during a transfer, latched trip and operator recovery. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>Supervision and outputs in Structured Text, the transfer sequence in SFC, compiled by MatIEC and executed by OpenPLC v3 at 50 scans/s. The PLC is Modbus TCP master of a remote I/O station that carries the process model and server for the HMI. Interlocks act in every mode through a request/grant structure.</p></section>
+  <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Requirements, I/O list, alarm list, interlock matrix and GRAFCET written first; 17 testable requirements.</li><li>18 scenarios: levels, frozen transmitter, broken wire, pump and valve failures, E-stop, comm loss, restart.</li><li>Found and reproduced an accept race in the OpenPLC runtime (finding F-1).</li></ul></section>
+  <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Loss of the remote I/O link detected in 1.01 s; station watchdog de-energises outputs in 1.05 s (bound 1.5 s).</li><li>Modbus capture during the E-stop: 324 frames, 0 exceptions.</li><li>37 pytest tests pass.</li></ul></section>
+  <figure><a class="fig-link" href="../assets/img/industrial-plc-automation/hmi_03_estop_trip.png"><img src="../assets/img/industrial-plc-automation/hmi_03_estop_trip.png" alt="Screenshot of the HMI during the E-stop trip with the alarm summary and the tripped pump" loading="lazy"></a><figcaption>The live HMI during the E-stop trip (Playwright screenshot). <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Port to a Siemens S7-1200/1500 (TIA Portal) or CODESYS target; the ST and SFC code uses standard IEC 61131-3.</li><li>Hazard analysis and a safety PLC for the protective functions; two contactors for the welded-contactor case.</li></ul></section>
+  <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
+    <ul class="chips"><li>IEC 61131-3 ST + SFC</li><li>OpenPLC v3</li><li>MatIEC</li><li>Modbus TCP</li><li>Python</li><li>tcpdump</li></ul></section>
+  <nav class="pager" aria-label="Other projects">
+    <a href="embedded-sil-validation.html"><span class="ref">U3</span> Software-in-the-loop validation of the controller</a>
+    <a href="ros2-autonomous-inspection-robot.html"><span class="ref">U5</span> Autonomous inspection robot in ROS 2 and Gazebo</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
+    <p class="footer-links"><a href="mailto:amineakkouche94@gmail.com">Email</a> · <a href="https://github.com/amineakkouche94-am">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

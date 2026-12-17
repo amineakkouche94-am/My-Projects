@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini NumPy, an array library written in pure Python | Mohamed Amine Akkouche</title>
+<meta name="description" content="A small NumPy-like library built by hand to understand what array libraries do: flat row-major storage, broadcasting, search and sort, statistics, matrix products. Documented in my 44-page companion book, with fault injection, packaging and CI.">
+<meta name="author" content="Mohamed Amine Akkouche">
+<meta property="og:title" content="Mini NumPy, an array library written in pure Python | Mohamed Amine Akkouche">
+<meta property="og:description" content="A small NumPy-like library built by hand to understand what array libraries do: flat row-major storage, broadcasting, search and sort, statistics, matrix products. Documented in my 44-page companion book, with fault injection, packaging and CI.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-chip" aria-hidden="true"></span>Mohamed Amine Akkouche</a>
+    <nav aria-label="Main"><ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="wrap project">
+  <p class="crumbs"><a href="../index.html#projects">Projects</a> / <span class="ref">U7</span> Software / numerical computing</p>
+  <h1>Mini NumPy, an array library written in pure Python</h1>
+  <p class="period">2026, M1 programming course project</p>
+  <p class="lead">A small NumPy-like library built by hand to understand what array libraries do: flat row-major storage, broadcasting, search and sort, statistics, matrix products. Documented in my 44-page companion book, with fault injection, packaging and CI.</p>
+  <div class="result result-wide"><p>73 tests pass on Python 3.10–3.13; 10/10 injected faults detected; up to 243× speed-up over the naive twin</p></div>
+  <p class="project-links"><a class="btn" href="../reports/mininumpy-pure-python.pdf">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/07-mininumpy-pure-python">Source code on GitHub</a></p>
+  <figure><a class="fig-link" href="../assets/img/mininumpy-pure-python/fig_speedups.png"><img src="../assets/img/mininumpy-pure-python/fig_speedups.png" alt="Bar chart of speed-ups of the optimised algorithms over their naive twins, from 1.8 times to 243 times" loading="lazy"></a><figcaption>Measured speed-ups of each optimised algorithm over its naive reference. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>An Array stores one flat row-major list plus a shape (invariant: length = product of the shape). Indexing, slicing and broadcasting are computed from strides. Every optimised algorithm has a naive twin used as its reference.</p></section>
+  <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Same 73 test names as the book; wheel builds and passes the suite installed in a fresh venv.</li><li>Exact reproductions of the book&#x27;s numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.</li></ul></section>
+  <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>17 checks against the numbers printed in the book match, 0 mismatch.</li><li>Benchmark: pair sum 243×, moving sum 101×, duplicates 31×, merge vs bubble sort 25×.</li></ul></section>
+  
+  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Views instead of copies, compact numeric storage and more broadcasting rules.</li><li>Complete the demo dataset to reproduce the book&#x27;s full demo statistics.</li></ul></section>
+  <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
+    <ul class="chips"><li>Python 3.10–3.13</li><li>unittest</li><li>Matplotlib</li><li>packaging</li></ul></section>
+  <nav class="pager" aria-label="Other projects">
+    <a href="arm-cortex-m4-stm32f407.html"><span class="ref">U6</span> Cortex-M4 embedded systems on the STM32F407</a>
+    <a href="fpga-fir-uart.html"><span class="ref">U1</span> Distributed-arithmetic FIR filter with UART streaming</a>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
+    <p class="footer-links"><a href="mailto:amineakkouche94@gmail.com">Email</a> · <a href="https://github.com/amineakkouche94-am">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

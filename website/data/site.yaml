@@ -1,0 +1,381 @@
+# Single source of the portfolio website. build.py renders it to docs/ (served by GitHub Pages).
+# Every key result names a file in its project repository and a quote that must appear in it (tests/test_site.py).
+
+profile:
+  name: Mohamed Amine Akkouche
+  positioning: Electronics and embedded systems engineering student
+  location: Ivry-sur-Seine, Île-de-France
+  objective: Looking for an engineering apprenticeship (alternance) from September 2027 in embedded software, electronics,
+    FPGA and digital design, industrial automation, robotics, or verification and validation.
+  email: amineakkouche94@gmail.com
+  linkedin: null
+  github: https://github.com/amineakkouche94-am
+  repository: https://github.com/amineakkouche94-am/My-Projects
+  site_url: https://amineakkouche94-am.github.io/My-Projects/
+  site_path: /My-Projects/
+  about:
+  - I am a first-year master's student in Electronics, Electrical Energy and Automation (M1 E3A, International Track in
+    Electrical Engineering) at Université d'Évry Paris-Saclay. Before that I studied electronics in the engineering cycle
+    of the École Nationale Polytechnique in Algiers, after the integrated preparatory cycle of the École Nationale Polytechnique
+    de Constantine.
+  - 'In 2025 I did a technical internship at the Ras Djinet combined-cycle power plant (Sonelgaz), working around industrial
+    instrumentation and its communication links: Modbus, Profibus, OPC UA and 4–20 mA loops. I also have hands-on experience
+    in electrical installation and fault finding.'
+  - The seven projects below cover FPGA design, embedded firmware, verification, industrial automation, robotics and software.
+    Each one is a public repository with source code, automated tests, recorded results and an engineering report.
+  education:
+  - period: 2026 – 2027
+    title: Master 1 Électronique, Énergie Électrique, Automatique (E3A), International Track
+    place: Université d'Évry Paris-Saclay
+  - period: 2025 – 2026
+    title: Engineering cycle, Electronics (Génie Électronique)
+    place: École Nationale Polytechnique, Algiers
+  - period: 2023 – 2025
+    title: Integrated preparatory cycle
+    place: École Nationale Polytechnique de Constantine
+  experience:
+  - period: '2025'
+    title: Technical intern, combined-cycle power plant
+    place: Centrale de Ras Djinet, Groupe Sonelgaz, Algeria
+    detail: 'Industrial instrumentation and communication: Modbus, Profibus, OPC UA, 4–20 mA loops; technical report presented
+      to the team.'
+  - period: 2023 – 2024
+    title: Electrician assistant
+    place: Boumerdès, Algeria
+    detail: Installation and repair of electrical equipment, fault diagnosis.
+  languages: French (B2, TCF) · English (C1, EF SET) · Arabic (native)
+skills:
+- group: Embedded C and microcontrollers
+  items: C (C11), Arm Cortex-M4F, STM32F4 registers (GPIO, timers, USART, NVIC), Thumb-2 assembly, linker scripts, start-up
+    code, QEMU, unit testing, gcov, clang-tidy, cppcheck
+  evidence:
+  - p2
+  - p6
+  - p3
+- group: Digital design and FPGA
+  items: VHDL-2008, distributed arithmetic, FSMs, UART, testbenches with golden models, GHDL, Yosys, Xilinx 7-series constraints
+  evidence:
+  - p1
+- group: Verification and validation
+  items: requirements traceability, software-in-the-loop, fault injection, Monte Carlo and sensitivity studies, mutation
+    testing, acceptance bounds
+  evidence:
+  - p3
+  - p2
+  - p4
+  - p1
+- group: Industrial automation
+  items: IEC 61131-3 (Structured Text, SFC), OpenPLC, Modbus TCP, interlocks and alarms, HMI, virtual commissioning
+  evidence:
+  - p4
+- group: Robotics
+  items: ROS 2 Jazzy (nodes, topics, actions, TF), Gazebo Sim, URDF/Xacro, Monte Carlo localisation, A*, pure pursuit
+  evidence:
+  - p5
+- group: Python and tooling
+  items: Python (pytest, NumPy, Matplotlib), Docker, Git, Linux, LaTeX, GitHub Actions
+  evidence:
+  - p7
+  - p3
+  - p5
+projects:
+- id: p1
+  ref: U1
+  slug: fpga-fir-uart
+  repo: 01-fpga-fir-uart
+  title: Distributed-arithmetic FIR filter with UART streaming
+  domain: FPGA / digital design
+  period: 2025–2026, ENP Algiers (engineering cycle)
+  problem: A 4-tap FIR filter without a single multiplier, for an Artix-7 board, with a control FSM and a UART link to a
+    PC, verified exhaustively against a bit-true golden model.
+  tech:
+  - VHDL-2008
+  - GHDL
+  - Yosys
+  - Python
+  - Basys 3 constraints
+  key_result:
+    text: All 16,777,216 tap combinations bit-exact against the golden model, 0 mismatches (GHDL)
+    evidence:
+      file: README.md
+      quote: 16,777,216
+  figure:
+    src: docs/figures/fig_wave_first_sample.png
+    alt: 'GHDL waveform of the first filtered sample: input sample, LUT address, accumulator steps and output'
+    caption: 'GHDL waveform: the first output sample after 16 clock cycles.'
+  figure2:
+    src: docs/figures/fig_freq_response.png
+    alt: Frequency response of the four-tap filter, magnitude in dB against frequency, with the 30 Hz and 400 Hz test tones
+      marked
+    caption: 'Frequency response of the original coefficients: −3.28 dB at 400 Hz relative to 30 Hz.'
+  architecture: Six-bit samples enter a shift register. Bit b of the four taps forms an address into a 16-entry table of
+    partial sums; five add/shift steps and one subtraction for the sign plane give the exact result in 16 cycles. A 7-state
+    FSM sequences manual and UART modes; outputs drive LEDs, a seven-segment display, PWM and a VGA trace.
+  implementation:
+  - VHDL-2008 core, FSM, UART receiver/transmitter, display and VGA blocks; pin constraints for the Basys 3.
+  - Python golden model of the arithmetic (19 pytest tests) used by every testbench.
+  - Seven GHDL testbenches, including an exhaustive run over a de Bruijn sequence B(64,4).
+  validation:
+  - 'DA core against the golden model: 5,248 samples in 6 sequences, 0 mismatches, latency 16 cycles.'
+  - 6 / 6 injected faults detected by the testbenches.
+  - 'Yosys: 0 multiplier cells; xc7 mapping ≈293 LUT, 278 FF, 0 DSP.'
+  next_steps:
+  - Board bring-up on the Basys 3 with a Vivado implementation and timing closure.
+  - Coefficient redesign for a stronger stop-band if the application needs it.
+  report: report/main.pdf
+- id: p2
+  ref: U2
+  slug: virtual-stm32-control-unit
+  repo: 02-virtual-stm32-control-unit
+  title: Thermal control unit firmware for STM32 (Cortex-M4F)
+  domain: Embedded firmware
+  period: '2026'
+  problem: 'Firmware for a heater temperature controller: signal conditioning, PI control with anti-windup, a fault-latching
+    state machine and a UART protocol, written so the same core runs on a PC and on a Cortex-M4F.'
+  tech:
+  - C11
+  - Arm GNU toolchain
+  - QEMU STM32F405 model
+  - Python
+  - gcov
+  - clang-tidy
+  - cppcheck
+  key_result:
+    text: Host and QEMU UART streams byte-identical in all 10 scenarios; 58 C unit tests, 99.3 % line coverage
+    evidence:
+      file: README.md
+      quote: byte-identical in all 10 scenarios
+  figure:
+    src: docs/figures/fig_heater_stuck_on.png
+    alt: 'Plot of block temperature and heater command during a shorted heater switch: the firmware trips at 85 °C and commands
+      0 percent while the block keeps heating'
+    caption: 'Shorted heater switch: the firmware trips at 85 °C and commands 0 %; a product adds an independent hardware
+      cut-out.'
+  architecture: 'A portable control core (no heap, no C library) with thin back ends: host, QEMU netduinoplus2 (STM32F405
+    model) and an STM32F407VG board image. A 100 ms scheduler runs acquisition, filtering, plausibility checks, the PI loop
+    and the state machine; a text protocol reports over USART2.'
+  implementation:
+  - 'Ten scripted scenarios: nominal, disturbance, six injected faults, warning band, protocol abuse.'
+  - Two defects found by the tests and fixed with regression tests (a RESET erasing a new fault; a false rate fault after
+    an outage).
+  validation:
+  - 58 C unit tests, 7 539 checks, including 200 000 random steps on the safety invariants.
+  - 'Coverage 99.3 % lines, 100 % functions, 91.5 % branches; clang-tidy, cppcheck, gcc -fanalyzer: 0 findings.'
+  - 'Fault detection: sensor open/short 0.2 s, stalled conversions 0.5 s.'
+  next_steps:
+  - 'Board bring-up on the STM32F4-Discovery: ADC against a reference thermometer, PWM on an oscilloscope, watchdog reset
+    (docs/hardware-bring-up.md).'
+  - Plant identification by step test and SIMC retuning on a real heater.
+  report: report/main.pdf
+- id: p3
+  ref: U3
+  slug: embedded-sil-validation
+  repo: 03-embedded-sil-validation
+  title: Software-in-the-loop validation of the controller
+  domain: Verification and validation
+  period: '2026'
+  problem: Does the unchanged controller C code from the previous project meet its requirements against a richer plant,
+    noise, faults and parameter uncertainty? A test bench that answers with numbers, and finds what unit tests missed.
+  tech:
+  - C via ctypes
+  - Python
+  - pytest
+  - NumPy
+  - Monte Carlo
+  - ruff
+  - cppcheck
+  key_result:
+    text: '18 scenarios, 55 checks: 48 of 52 requirement checks pass; 4 deviations traced to two design weaknesses'
+    evidence:
+      file: README.md
+      quote: 48 of 52 requirement checks pass
+  figure:
+    src: docs/figures/fig_tracking.png
+    alt: Setpoint profile with temperature response showing a slow approach after a cooling step
+    caption: 'Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after
+      a cooling step is slow.'
+  architecture: The controller sources are vendored by tag and checked by SHA-256, compiled for the host and driven at 10
+    Hz by a three-node thermal model, an N-bit ADC sensor model, a PWM heater and scripted disturbances and faults.
+  implementation:
+  - Requirement-traced scenarios, Monte Carlo over 200 plants, sensitivity (tornado) and noise studies.
+  - 'Cross-check: with the previous project''s model, the bench reproduces its logs row for row.'
+  validation:
+  - 'Monte Carlo: 73 % of plants meet the closed-loop limits; settling time is the binding constraint.'
+  - 'Mean time to a false rate trip at 10 mV RMS noise: theory 246 s, simulation 259 ± 46 s (20 seeds).'
+  - 90 pytest tests pass; static analysis 0 findings.
+  next_steps:
+  - Processor-in-the-loop on the STM32, then hardware-in-the-loop with a real-time plant.
+  - Feed-forward and a bumpless start in a new core version to fix findings F-1 and F-2.
+  report: report/main.pdf
+- id: p4
+  ref: U4
+  slug: industrial-plc-automation
+  repo: 04-industrial-plc-automation
+  title: Virtual commissioning of a PLC-controlled transfer unit
+  domain: Industrial automation
+  period: '2026'
+  problem: 'A two-tank transfer unit taken from a functional specification to a recorded acceptance test: an IEC 61131-3
+    program running in a real PLC runtime, talking Modbus TCP to a simulated remote I/O station and an HMI.'
+  tech:
+  - IEC 61131-3 ST + SFC
+  - OpenPLC v3
+  - MatIEC
+  - Modbus TCP
+  - Python
+  - tcpdump
+  key_result:
+    text: 18/18 scenarios and 136/136 checks pass in three complete runs; E-stop to outputs-off 101.9 ms on the wire
+    evidence:
+      file: README.md
+      quote: 101.9 ms
+  figure:
+    src: docs/figures/fig_estop.png
+    alt: 'Timeline of an emergency stop during a transfer: levels, pump and valve states, the latched trip and the recovery'
+    caption: 'Scenario S06: E-stop during a transfer, latched trip and operator recovery.'
+  figure2:
+    src: results/hmi/hmi_03_estop_trip.png
+    alt: Screenshot of the HMI during the E-stop trip with the alarm summary and the tripped pump
+    caption: The live HMI during the E-stop trip (Playwright screenshot).
+  architecture: Supervision and outputs in Structured Text, the transfer sequence in SFC, compiled by MatIEC and executed
+    by OpenPLC v3 at 50 scans/s. The PLC is Modbus TCP master of a remote I/O station that carries the process model and
+    server for the HMI. Interlocks act in every mode through a request/grant structure.
+  implementation:
+  - Requirements, I/O list, alarm list, interlock matrix and GRAFCET written first; 17 testable requirements.
+  - '18 scenarios: levels, frozen transmitter, broken wire, pump and valve failures, E-stop, comm loss, restart.'
+  - Found and reproduced an accept race in the OpenPLC runtime (finding F-1).
+  validation:
+  - Loss of the remote I/O link detected in 1.01 s; station watchdog de-energises outputs in 1.05 s (bound 1.5 s).
+  - 'Modbus capture during the E-stop: 324 frames, 0 exceptions.'
+  - 37 pytest tests pass.
+  next_steps:
+  - Port to a Siemens S7-1200/1500 (TIA Portal) or CODESYS target; the ST and SFC code uses standard IEC 61131-3.
+  - Hazard analysis and a safety PLC for the protective functions; two contactors for the welded-contactor case.
+  report: report/main.pdf
+- id: p5
+  ref: U5
+  slug: ros2-autonomous-inspection-robot
+  repo: 05-ros2-autonomous-inspection-robot
+  title: Autonomous inspection robot in ROS 2 and Gazebo
+  domain: Robotics
+  period: '2026'
+  problem: 'A differential-drive robot that inspects a warehouse on its own: it localises on a map, plans around shelves,
+    detects obstacles that are not on the map, skips a waypoint it cannot reach and records a camera image at each stop.
+    Everything is measured against simulator ground truth.'
+  tech:
+  - ROS 2 Jazzy
+  - Gazebo Sim 8
+  - Python
+  - URDF/Xacro
+  - Docker
+  - NumPy
+  key_result:
+    text: 63/63 acceptance checks and 0 contacts in 18 Gazebo runs (6 scenarios × 3 seeds), judged against ground truth
+    evidence:
+      file: README.md
+      quote: 63 of 63 acceptance checks pass and no run touched anything (18 runs)
+  figure:
+    src: docs/figures/trajectories.png
+    alt: Six warehouse maps with the robot's ground-truth path, numbered waypoints, unmapped obstacles and the obstacle
+      cells the robot marked from its LiDAR
+    caption: 'Seed 1 of each scenario: ground-truth paths, waypoints, unmapped obstacles (hatched) and LiDAR obstacle marks.'
+  figure2:
+    src: docs/figures/localisation_error.png
+    alt: 'Localisation error over time for three runs: two with map-based localisation staying low and one dead-reckoning
+      run growing'
+    caption: 'Localisation error against ground truth: map-based localisation versus dead reckoning under the same odometry
+      faults.'
+  architecture: 'Gazebo Sim runs headless in a Docker container with a URDF/Xacro robot (LiDAR, IMU, camera). Own ROS 2
+    nodes: a localiser (wheel + gyro odometry and Monte Carlo localisation, TF map→odom→base), a navigator (RunMission action,
+    A*, pure pursuit, LiDAR obstacle layer, emergency stop), a mission client and a metrics recorder that alone reads ground
+    truth.'
+  implementation:
+  - One YAML spec generates the Gazebo worlds and the occupancy map, so they agree by construction.
+  - 'Six scenarios × 3 seeds: open warehouse, blocked aisle, closed bay, odometry faults with and without map correction,
+    open-loop teleop.'
+  - Diagnosed a control-loop stall with thread stack dumps and fixed it (incremental distance field).
+  validation:
+  - Map-based localisation error 0.028 m RMS under +5 % wheel-scale and gyro-bias faults; without it the estimate drifts
+    by up to 9.8 m.
+  - The first campaign failed (shelf contacts in the closed-bay scenario); fixed by measurement (F-7 to F-11) and all 18
+    runs repeated with unchanged bounds.
+  - 26 host unit tests; colcon build and 22 tests in the container, 0 failures.
+  next_steps:
+  - 'Move the nodes to a physical differential-drive base: they use standard ROS 2 interfaces (LaserScan, Imu, Odometry,
+    Twist, TF).'
+  - Plan in a separate thread, add ray-tracing clearing and a held-out scenario set.
+  report: report/main.pdf
+- id: p6
+  ref: U6
+  slug: arm-cortex-m4-stm32f407
+  repo: 06-arm-cortex-m4-stm32f407
+  title: Cortex-M4 embedded systems on the STM32F407
+  domain: Embedded systems
+  period: 2026, M1 E3A course labs (STM32F407G-DISC1)
+  problem: The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1
+    board, then ported to the Arm GNU toolchain with every exercise checked automatically.
+  tech:
+  - Arm GNU toolchain
+  - Thumb-2 assembly
+  - C
+  - QEMU
+  - Unicorn
+  - pytest
+  key_result:
+    text: '69 tests pass: 42/42 on-target checks in QEMU and 51/51 instruction-level tests in Unicorn'
+    evidence:
+      file: README.md
+      quote: 42/42
+  figure:
+    src: SVG_P6
+    alt: 'Diagram of the three verification levels: Unicorn for instructions, QEMU STM32F405 model for peripherals and interrupts,
+      and a register model for GPIO'
+    caption: 'Three verification levels: each one covers what the others do not.'
+  architecture: A GNU start-up file and linker script reproduce the lab's memory layout (vector table, stack 0x400, heap
+    0x200). Seventeen assembly functions, register-level GPIO, TIM2, USART2, SysTick and NVIC demos run on QEMU's STM32F405
+    model, on Unicorn and on a Python register model.
+  implementation:
+  - Seven firmware images built with -Werror.
+  - Timer, USART, ADC and DMA formulas checked on the host under ASan/UBSan (22/22).
+  validation:
+  - 'Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main on QEMU.'
+  - TIM2 update interrupt, PRIMASK and NVIC behaviour checked on the STM32F405 model (7/7).
+  next_steps:
+  - Flash the GPIO image to the STM32F407G-DISC1 and measure a TIM4 PWM on PD12.
+  - HAL/CubeMX variants, then SPI, I2C and CAN.
+  report: report/main.pdf
+- id: p7
+  ref: U7
+  slug: mininumpy-pure-python
+  repo: 07-mininumpy-pure-python
+  title: Mini NumPy, an array library written in pure Python
+  domain: Software / numerical computing
+  period: 2026, M1 programming course project
+  problem: 'A small NumPy-like library built by hand to understand what array libraries do: flat row-major storage, broadcasting,
+    search and sort, statistics, matrix products. Documented in my 44-page companion book, with fault
+    injection, packaging and CI.'
+  tech:
+  - Python 3.10–3.13
+  - unittest
+  - Matplotlib
+  - packaging
+  key_result:
+    text: 73 tests pass on Python 3.10–3.13; 10/10 injected faults detected; up to 243× speed-up over the naive twin
+    evidence:
+      file: README.md
+      quote: 243×
+  figure:
+    src: docs/figures/fig_speedups.png
+    alt: Bar chart of speed-ups of the optimised algorithms over their naive twins, from 1.8 times to 243 times
+    caption: Measured speed-ups of each optimised algorithm over its naive reference.
+  architecture: 'An Array stores one flat row-major list plus a shape (invariant: length = product of the shape). Indexing,
+    slicing and broadcasting are computed from strides. Every optimised algorithm has a naive twin used as its reference.'
+  implementation:
+  - Same 73 test names as the book; wheel builds and passes the suite installed in a fresh venv.
+  - Exact reproductions of the book's numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.
+  validation:
+  - 17 checks against the numbers printed in the book match, 0 mismatch.
+  - 'Benchmark: pair sum 243×, moving sum 101×, duplicates 31×, merge vs bubble sort 25×.'
+  next_steps:
+  - Views instead of copies, compact numeric storage and more broadcasting rules.
+  - Complete the demo dataset to reproduce the book's full demo statistics.
+  report: report/main.pdf

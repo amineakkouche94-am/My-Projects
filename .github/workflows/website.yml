@@ -1,0 +1,24 @@
+name: "Website"
+on:
+  push:
+    paths: ["website/**", "docs/**", ".github/workflows/website.yml"]
+  pull_request:
+    paths: ["website/**", "docs/**", ".github/workflows/website.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: website
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml pytest
+      - name: Build the site
+        run: python build.py
+      - name: The committed docs/ folder is up to date
+        run: git diff --exit-code -- ../docs
+      - name: Links, images, headings, numbers checked against the projects
+        run: python -m pytest -q tests
