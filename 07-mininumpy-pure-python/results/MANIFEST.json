@@ -1,16 +1,10 @@
 {
   "project": "07-mininumpy-pure-python",
-  "generated_utc": "2026-12-18T02:14:13Z",
+  "generated_utc": "2026-12-18T03:16:11Z",
   "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
-    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
-    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
-    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
-    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
-    "node": "v22.23.5",
     "pytest": "pytest 9.1.1"
   },
   "generated_by": "the scripts listed in README.md, run in this repository",
@@ -97,8 +91,8 @@
     },
     {
       "path": "results/book_check.md",
-      "bytes": 2826,
-      "sha256": "6945ac7483da536bcf5bed41ce53da7d267c1ddffcf23bbec5c6e39c53cfea6d"
+      "bytes": 2819,
+      "sha256": "ca58ff5d720405ffa0ca0305b2ea5d16bcf2c1ed69f09c785fc0fe89b4ab4944"
     },
     {
       "path": "results/demo/demo_bar.png",
@@ -157,8 +151,8 @@
     },
     {
       "path": "docs/figures/fig_speedups.png",
-      "bytes": 127996,
-      "sha256": "8150d042f55c3c63932a591f55aea4adcb55239201c30372b69dedca694a02bb"
+      "bytes": 124983,
+      "sha256": "9f039df27357b765a901bee32fe7b22617a3c051be6c0f40418ff8d49ab3dc8f"
     },
     {
       "path": "docs/figures/fig_welford.png",

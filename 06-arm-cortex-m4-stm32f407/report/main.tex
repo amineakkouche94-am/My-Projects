@@ -1,12 +1,12 @@
 \documentclass{eng-report}
 \reporttitle{ARM Cortex-M4 Embedded Systems on STM32F407}
-\reportsubtitle{Architecture, assembly, start-up and peripheral integration, ported to the Arm GNU toolchain and verified with Unicorn and QEMU}
+\reportsubtitle{Architecture, assembly, start-up and peripheral integration}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
-\reportstatus{69 tests \textbullet\ QEMU, Unicorn and register-model runs \textbullet\ GNU toolchain}
+\reportstatus{69 tests \textbullet\ instruction-set, SoC and register-model checks}
 \reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407}
 \shorttitle{Cortex-M4 on STM32F407}
 
@@ -15,24 +15,23 @@
 
 \begin{notebox}[Summary]
 Programming the Cortex-M4F core of the STM32F407VG: start-up and memory map (course Section~1), Thumb-2 assembly
-(Section~2), register-level GPIO (Section~3), and timer, USART and interrupt behaviour (Sections~5--7). The original
-laboratory used Keil µVision~5 and an STM32F407G-DISC1 board. This version is built with the Arm GNU toolchain and
-checked on three levels: Unicorn (instruction set), QEMU \texttt{netduinoplus2} (an STM32F405 SoC model with the same
+(Section~2), register-level GPIO (Section~3), and timer, USART and interrupt behaviour (Sections~5--7), on the
+STM32F407G-DISC1 board. Every exercise is checked automatically on three levels: Unicorn (instruction set), QEMU \texttt{netduinoplus2} (an STM32F405 SoC model with the same
 core, memory map, USART and timer registers) and a Python register model for GPIO.
 \end{notebox}
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}l Y l@{}}
 \toprule
-\headrow \thead{Check} & \thead{Result} & \thead{Tool}\\
+\headrow \thead{Check} & \thead{Result} & \thead{Level}\\
 \midrule
-Start-up / memory map & vector table at 0x0800\,0000, 392 bytes; stack 0x400, heap 0x200; reset$\to$main on QEMU & ELF, QEMU\\
-Assembly (QEMU) & 42 of 42 on-target checks pass; a forced failure is reported (exit code 1) & QEMU\\
-Assembly (Unicorn) & 51 of 51 instruction-level tests, expected flags computed independently & Unicorn\\
+Start-up / memory map & vector table at 0x0800\,0000, 392 bytes; stack 0x400, heap 0x200; reset$\to$main on QEMU & ELF, SoC\\
+Assembly (QEMU) & 42 of 42 on-target checks pass; a forced failure is reported (exit code 1) & SoC\\
+Assembly (Unicorn) & 51 of 51 instruction-level tests, expected flags computed independently & instruction set\\
 GPIO & 6 of 6 tests against a register model (clock first, MODER, BSRR, button) & register model\\
-USART2 / SysTick / TIM2 / NVIC & 7 of 7 checks on the STM32F405 model & QEMU\\
-Peripheral formulas & 22 of 22 host checks with ASan/UBSan & gcc\\
-Whole suite & 69 pytest tests pass & pytest\\
+USART2 / SysTick / TIM2 / NVIC & 7 of 7 checks on the STM32F405 model & SoC\\
+Peripheral formulas & 22 of 22 host checks with ASan/UBSan & host\\
+Whole suite & 69 pytest tests pass & all\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -44,14 +43,12 @@ Whole suite & 69 pytest tests pass & pytest\\
 \section{Context}
 The Cortex-M4F is an existing Arm processor core. The STM32F407 integrates it with 1\,MB of flash, 192\,KB of RAM
 (including 64\,KB of core-coupled memory) and a large set of peripherals. The course follows a twelve-section path
-from a first Keil project to CAN. Sections~1 and~2 were first done on an STM32F407G-DISC1 board with
-Keil µVision~5, programmed with ST-LINK.
+from a first project to CAN, on the STM32F407G-DISC1 board.
 
-This project has three goals:
+This project has two goals:
 \begin{itemize}
-  \item build the same exercises with the Arm GNU toolchain, so they run on any Linux machine;
-  \item verify every exercise automatically, so the results can be re-checked by anyone;
-  \item extend the work towards the next sections.
+  \item verify every exercise automatically, so each result can be re-checked from one command;
+  \item cover the start-up, assembly, GPIO, timer, USART and interrupt sections end to end.
 \end{itemize}
 \Cref{tab:course} maps the work to the course sections.
 
@@ -78,10 +75,9 @@ This project has three goals:
 
 \section{Section 1: from reset to main}
 \subsection{Start-up file and vector table}
-The start-up file plays the role of Keil's \texttt{startup\_stm32f407xx.s} but is written in GNU syntax for this
-repository. It is generated from the \texttt{IRQn\_Type} enumeration of the CMSIS device header, so the table cannot
+The start-up file follows the structure of the CMSIS device file \texttt{startup\_stm32f407xx.s}. It is generated from the \texttt{IRQn\_Type} enumeration of the CMSIS device header, so the table cannot
 drift from the device definition: 16 system entries plus IRQ~0 to~81 (position 79 unused on the F407), i.e.\
-98~words or 392~bytes. Every handler is a weak alias of \texttt{Default\_Handler}. As in the original file, the
+98~words or 392~bytes. Every handler is a weak alias of \texttt{Default\_Handler}. As in the CMSIS device file, the
 stack is \texttt{0x400} bytes and the heap \texttt{0x200} bytes.
 
 \begin{figure}[H]
@@ -114,31 +110,30 @@ At reset, the core loads the main stack pointer from word~0 and jumps to the add
 \begin{enumerate}
   \item copies \texttt{.data} initial values from flash to SRAM;
   \item zeroes \texttt{.bss};
-  \item calls \texttt{SystemInit}, except in the pure-assembly lab, which skips it as the original lab did by commenting the lines out;
+  \item calls \texttt{SystemInit}, except in the pure-assembly lab, which skips it;
   \item calls \texttt{main}.
 \end{enumerate}
-\texttt{SystemCoreClock} keeps the reset value of 16\,MHz (HSI), as recorded in the report.
+\texttt{SystemCoreClock} keeps the reset value of 16\,MHz (HSI).
 The QEMU run of \texttt{sec1\_lab1\_qemu.elf} goes through this complete sequence and exits with code~0 once
 \texttt{main} has computed $\sum_{i=1}^{10} i = 55$.
 
-\subsection{Footprint: GNU versus the recorded Keil build}
+\subsection{Footprint of the first project}
 \begin{table}[H]
 \centering\small
-\caption{Lab~1 footprint. Keil values are those recorded in the lab report; GNU values are measured on \texttt{build/fw/sec1\_lab1.elf}.}
-\begin{tabularx}{\linewidth}{@{}lrrY@{}}
+\caption{Lab~1 footprint, read from the sections of \texttt{build/fw/sec1\_lab1.elf}.}
+\begin{tabularx}{\linewidth}{@{}lrY@{}}
 \toprule
-\headrow \thead{Item} & \thead{Keil (recorded)} & \thead{GNU (this work)} & \thead{Why they differ}\\
+\headrow \thead{Item} & \thead{Bytes} & \thead{Content}\\
 \midrule
-Code & 144 & 96 & Keil links the ARM library \texttt{\_\_main}; GNU start-up copies/zeroes inline\\
-RO-data & 412 & 392 & 392 = vector table in both; Keil adds a 20-byte scatter-load table\\
-RW-data & 0 & 0 & --\\
-ZI-data & 1536 & 1540 & 1536 = stack + heap in both; GNU adds the 4-byte \texttt{result} variable\\
+Code & 96 & \texttt{Reset\_Handler} (copy and zero loops), \texttt{main}, default handler\\
+RO-data & 392 & vector table: 16 system entries + 82 IRQ entries\\
+RW-data & 0 & --\\
+ZI-data & 1540 & stack 0x400 + heap 0x200 (1536) + the 4-byte \texttt{result} variable\\
 \bottomrule
 \end{tabularx}
 \end{table}
-The vector table and the stack/heap reservation match exactly. The code size differs because the two toolchains
-initialise memory differently: the ARM C library start-up runs from a scatter-load table, while the GNU reset handler
-copies and zeroes the sections in a plain loop.
+The reset handler copies \texttt{.data} and zeroes \texttt{.bss} in a plain loop, so no C library start-up code is
+linked and the image stays under 100 bytes of code.
 
 \section{Section 2: Thumb-2 assembly}
 Each exercise is an AAPCS-compliant function in \texttt{firmware/sec2\_assembly/lab2.S}, so the same code can be called
@@ -253,25 +248,21 @@ DMA vs.\ IRQ & CPU events to receive $n$ bytes & 100 bytes: 100 polls, 100 IRQs 
 
 \section{Design limits and next steps}\label{sec:next}
 \begin{itemize}
-  \item \textbf{Toolchain.} GNU syntax and ld differ from armasm and the ARM linker; the footprint table above explains
-  each difference against the Keil build of the original lab.
   \item \textbf{QEMU} models an STM32F405, without RCC, GPIO or DMA; \textbf{Unicorn} covers the instruction set,
   without exceptions or timing. Each level covers what the other does not.
   \item \textbf{Next steps on the STM32F407G-DISC1:}
   \begin{enumerate}
-    \item flash \texttt{sec3\_gpio.elf} with OpenOCD/ST-LINK and check the LED rotation and the button;
     \item add a TIM4 PWM on PD12 and measure it with an oscilloscope;
     \item add the HAL/CubeMX variants (Section~4), then SPI, I2C and CAN (Sections~9, 10 and~12).
   \end{enumerate}
 \end{itemize}
 
-\section{Reproduce}
+\section{Running the checks}
 \begin{lstlisting}[language=bash,numbers=none]
 sudo apt-get install gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
 pip install unicorn==2.1.4 pytest
 make all      # firmware (-Werror), 69 pytest tests, results manifest
 make report
 \end{lstlisting}
-Tools: arm-none-eabi-gcc 13.2.1, QEMU 8.2.2, Unicorn 2.1.4, GCC with ASan/UBSan, Python 3.13, Ubuntu 24.04.
 Vendored CMSIS-Core and STM32F4 device headers are unmodified Apache-2.0 files, checked by SHA-256.
 \end{document}

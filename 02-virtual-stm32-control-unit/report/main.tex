@@ -2,7 +2,7 @@
 \reporttitle{Virtual STM32 Thermal Control Unit}
 \reportsubtitle{Portable embedded C controller with fault supervision, executed on QEMU's STM32F405 model and verified by scripted fault scenarios}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
@@ -63,9 +63,9 @@ The project builds such a controller as a firmware engineer would on a real prod
 \end{itemize}
 
 \section{Execution target}\label{sec:target}
-The first choice was Wokwi, a browser simulator, for an STM32F407. Wokwi's documentation lists three STM32 parts
-(STM32C031, STM32L031 and the STM32F103 ``Blue Pill''), and no STM32F4. Using an F103 would change the core
-(Cortex-M3, no FPU), so it is not used. QEMU's \texttt{netduinoplus2} machine models an STM32F405: the same Cortex-M4F core,
+The scenario tests run automatically on an emulated target on every push. Wokwi lists three STM32 parts
+(STM32C031, STM32L031 and the STM32F103 ``Blue Pill''), and no STM32F4; an F103 would change the core
+(Cortex-M3, no FPU). QEMU's \texttt{netduinoplus2} machine models an STM32F405: the same Cortex-M4F core,
 FPU and SysTick as the F407, and the same USART2 and TIM3 register layout. It runs locally and deterministically with
 \texttt{-icount}. \Cref{tab:target} lists what this choice does and does not cover.
 
@@ -353,15 +353,15 @@ answer, and none disturbs control.
 \subsection{Closed loop on the model}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_nominal.png}
-\caption{Scenario \texttt{nominal} on QEMU (MATLAB/Octave plot of the UART capture): the thick line is the simulated block, the thin line the firmware's filtered reading
+\includegraphics[width=0.86\linewidth]{../docs/figures/nominal.png}
+\caption{Scenario \texttt{nominal} on QEMU (plot of the UART capture): the thick line is the simulated block, the thin line the firmware's filtered reading
 from telemetry. Step 25$\to$45\,°C: overshoot \OvA\,K, rise (10--90\,\%) \RiseA\,s, settling within $\pm0.5$\,K in \SettleA\,s.
 Step 45$\to$55\,°C: \OvB\,K, \RiseB\,s, \SettleB\,s (1\,s telemetry resolution).}\label{fig:nominal}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_disturbance.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/disturbance.png}
 \caption{Ambient step of $+10$\,K at 250\,s while regulating at 45\,°C: peak deviation \DistPeak\,K, back within $\pm0.5$\,K after
 \DistSettle\,s. The duty falls from about 27\,\% to 13\,\% to compensate for the smaller loss to ambient.}\label{fig:dist}
 \end{figure}
@@ -369,7 +369,7 @@ Step 45$\to$55\,°C: \OvB\,K, \RiseB\,s, \SettleB\,s (1\,s telemetry resolution)
 \subsection{Faults that software alone cannot handle}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_heater_stuck_on.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/heater_stuck_on.png}
 \caption{Shorted heater switch from 100\,s. The firmware enters WARNING at 70\,°C (30\,\% limit), then latches OVERTEMP at
 85\,°C and commands 0\,\%. The simulated heater keeps receiving full power, and the block reaches 97.2\,°C. Software can only
 remove its command; a real product needs an independent hardware cut-out.}\label{fig:stuck}
@@ -377,7 +377,7 @@ remove its command; a real product needs an independent hardware cut-out.}\label
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_sensor_stuck.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/sensor_stuck.png}
 \caption{Sensor output frozen at 2.5\,s during heating to 60\,°C. The reading stays at 25\,°C, the controller saturates, and after
 60\,s with less than 2\,K of measured rise NO\_RESPONSE latches and the heater is switched off at 58.8\,°C. Without this check
 nothing would stop the heater: the over-temperature rule sees the frozen 25\,°C reading, and at full power the block would
@@ -417,7 +417,7 @@ Flash is text plus initialised data; RAM is data plus bss, including the 2\,KB s
 The board bring-up procedure (ADC check against a reference thermometer, PWM on an oscilloscope, watchdog reset test,
 step-test identification) is in \texttt{docs/hardware-bring-up.md}.
 
-\section{Reproduce}
+\section{Running the checks}
 \begin{lstlisting}[language=bash,numbers=none]
 sudo apt-get install gcc gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm \
      clang-tidy clang-format cppcheck gcovr python3-pytest

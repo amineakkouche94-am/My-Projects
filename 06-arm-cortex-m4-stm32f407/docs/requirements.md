@@ -6,9 +6,9 @@ Execution in this repository: GNU toolchain + Unicorn (instruction set) + QEMU `
 | ID | Requirement | Section | Verified by |
 |---|---|---|---|
 | ARM-REQ-01 | Startup file with initial SP, 98-entry vector table (16 system + IRQ 0..81), `Reset_Handler`, weak handlers | 1 | `test_vector_table_*` |
-| ARM-REQ-02 | Stack 0x400 B, heap 0x200 B (same as the original Keil startup) | 1 | `test_stack_and_heap_sizes` |
+| ARM-REQ-02 | Stack 0x400 B, heap 0x200 B | 1 | `test_stack_and_heap_sizes` |
 | ARM-REQ-03 | Linker script with Flash 1 MB @ 0x08000000, SRAM 128 KB @ 0x20000000, CCM 64 KB @ 0x10000000 | 1 | `test_memory_regions_in_linker_script` |
-| ARM-REQ-04 | Pure-assembly build that skips `SystemInit` (as in the original lab) and reaches `main` from reset | 1 | `test_pure_asm_lab_skips_systeminit`, `test_sec1_reset_to_main` (QEMU) |
+| ARM-REQ-04 | Pure-assembly build that skips `SystemInit` and reaches `main` from reset | 1 | `test_pure_asm_lab_skips_systeminit`, `test_sec1_reset_to_main` (QEMU) |
 | ARM-REQ-05 | Assembly exercises: immediates, literal pool, little-endian loads with sign extension, offset/pre/post-indexed addressing, NZCV flags, IT blocks, leaf/non-leaf calls, nested calls, recursion and stack depth, LR after BL | 2 | `test_sec2_unicorn.py` (51 tests), QEMU runner (42 checks) |
 | ARM-REQ-06 | Every assembly function follows the AAPCS (r4–r11 preserved, SP restored, result in r0) | 2 | `CortexM.call` asserts SP restored; called from C |
 | ARM-REQ-07 | GPIO: clock enabled before configuration; PD12–15 push-pull outputs; atomic BSRR updates; PA0 input | 3 | `test_sec3_gpio_model.py` |

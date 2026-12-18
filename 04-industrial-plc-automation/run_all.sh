@@ -10,7 +10,7 @@ if $PY -m ruff --version >/dev/null 2>&1; then $PY -m ruff check .; else echo "(
 $PY -m pytest -q | tee results/pytest.txt
 $PY scripts/run_scenarios.py                     # build with OpenPLC + 18 scenarios + pcap decode
 $PY scripts/run_scenarios.py --no-build --out results/repeat_run   # repeatability run, same code
-$PY scripts/repro_openplc_accept_race.py         # finding F-1
+$PY scripts/openplc_accept_race_check.py         # finding F-1
 if command -v mbpoll >/dev/null; then $PY scripts/mbpoll_plc_check.py; fi   # libmodbus client vs PLC server
 if command -v node >/dev/null && node -e "require('playwright')" 2>/dev/null; then
   $PY scripts/hmi_screenshots.py

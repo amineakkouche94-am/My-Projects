@@ -1,6 +1,6 @@
 /* system_stm32f407_min.c -- minimal CMSIS system file (MIT, written for this repository).
  * After reset the STM32F407 runs from the 16 MHz internal HSI oscillator; SystemCoreClock keeps that
- * value (the original lab reported SystemCoreClock = 16 MHz). No PLL configuration is done here. */
+ * value (SystemCoreClock = 16 MHz, HSI). No PLL configuration is done here. */
 #include "stm32f4xx.h"
 
 uint32_t SystemCoreClock = 16000000u;   /* HSI */

@@ -32,10 +32,10 @@
   <p class="project-links"><a class="btn" href="../reports/mininumpy-pure-python.pdf" target="_blank" rel="noopener">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/07-mininumpy-pure-python" target="_blank" rel="noopener">Source code on GitHub</a></p>
   <figure><a class="fig-link" href="../assets/img/mininumpy-pure-python/fig_speedups.png" target="_blank" rel="noopener"><img src="../assets/img/mininumpy-pure-python/fig_speedups.png" alt="Bar chart of speed-ups of the optimised algorithms over their naive twins, from 1.8 times to 243 times" loading="lazy"></a><figcaption>Measured speed-ups of each optimised algorithm over its naive reference. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
   <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>An Array stores one flat row-major list plus a shape (invariant: length = product of the shape). Indexing, slicing and broadcasting are computed from strides. Every optimised algorithm has a naive twin used as its reference.</p></section>
-  <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Same 73 test names as the book; wheel builds and passes the suite installed in a fresh venv.</li><li>Exact reproductions of the book&#x27;s numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.</li></ul></section>
+  <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Same 73 test names as the book; wheel builds and passes the suite installed in a fresh venv.</li><li>Exact match with the book&#x27;s numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.</li></ul></section>
   <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>17 checks against the numbers printed in the book match, 0 mismatch.</li><li>Benchmark: pair sum 243×, moving sum 101×, duplicates 31×, merge vs bubble sort 25×.</li></ul></section>
   
-  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Views instead of copies, compact numeric storage and more broadcasting rules.</li><li>Complete the demo dataset to reproduce the book&#x27;s full demo statistics.</li></ul></section>
+  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Views instead of copies, compact numeric storage and more broadcasting rules.</li><li>Boolean and fancy indexing.</li></ul></section>
   <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
     <ul class="chips"><li>Python 3.10–3.13</li><li>unittest</li><li>Matplotlib</li><li>packaging</li></ul></section>
   <nav class="pager" aria-label="Other projects">
@@ -47,7 +47,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
-    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a></p>
+    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/akkouche-mohamed-amine-46067b306" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </footer>
 </body>

@@ -11,7 +11,7 @@ infrastructure. All were found by running the real runtime, not by review alone.
   nothing. Raw socket tests showed the same: answers stopped after the second request.
 - **Evidence.** The runtime log of that run (`results/evidence/openplc_accept_race_first_observation.log`) prints
   `Server: Thread created for client ID: 7` twice and never a thread for client 5; the same happens on the
-  interactive server. `scripts/repro_openplc_accept_race.py` reproduces it on demand
+  interactive server. `scripts/openplc_accept_race_check.py` reproduces it on demand
   (`results/evidence/accept_race_repro.txt`).
 - **Root cause.** `webserver/core/server.cpp` (`startServer`) and `interactive_server.cpp` pass the address of
   a block-scoped stack array (`int arguments[2]`) to `pthread_create`. The accept loop polls every 100 ms; when

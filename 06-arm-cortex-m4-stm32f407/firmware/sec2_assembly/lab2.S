@@ -1,6 +1,5 @@
 /* lab2.S -- Section 2 (ARM architecture) exercises as AAPCS-callable Thumb-2 functions.
- * Topics of the original lab report (Keil, armasm syntax) and re-implemented here in GNU
- * syntax: immediate and literal-pool loads, little-endian memory, LDR/LDRB/LDRH/LDRSH/LDRSB,
+ * Topics: immediate and literal-pool loads, little-endian memory, LDR/LDRB/LDRH/LDRSH/LDRSB,
  * offset / pre-indexed / post-indexed addressing, APSR flags, conditional execution (IT blocks),
  * BL and LR, leaf and non-leaf subroutines, PUSH/POP, nested calls and stack depth.
  * Every function is called by firmware/sec2_assembly/main.c (QEMU) and by tests/test_sec2_unicorn.py

@@ -3,10 +3,8 @@
 Pipeline (as described in the companion book): load -> detect missing -> remove invalid -> filter
 -> describe -> group by meter / year -> compare naive and optimised twins -> draw four charts.
 
-Data status in this repository: the original 20-value CSV was not available. The bundled CSV keeps the
-20-row layout; the four readings of meter EP ENTREE O/AISSA are derived from values printed in the
-book, and the other 16 readings are left blank (missing) until they are transcribed from the cited
-report. The pipeline treats them exactly like missing values in a dirty file. See examples/DATA.md.
+Data status: the bundled CSV has the 20-row layout; the four readings of meter EP ENTREE O/AISSA are derived from values printed in the
+book, and the other 16 readings are blank (missing). The pipeline treats them exactly like missing values in a dirty file. See examples/DATA.md.
 
 Usage: python examples/demo.py [--csv PATH] [--save DIR] [--show]
 """

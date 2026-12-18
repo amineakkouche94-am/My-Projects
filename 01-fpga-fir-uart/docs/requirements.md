@@ -1,7 +1,7 @@
 # Requirements — fpga-fir-uart
 
-Source of each requirement: **H** = stated in the first version (2025), **R** = added or made precise in
-the 2026 version (see `design-decisions.md`).
+Source of each requirement: **H** = stated in the project specification (2025), **R** = added or made precise
+during the design (see `design-decisions.md`).
 
 | ID | Requirement | Src | Verified by |
 |---|---|---|---|
@@ -18,6 +18,6 @@ the 2026 version (see `design-decisions.md`).
 | FR-11 | VGA 640×480 @ 60 Hz timing (800 × 525 at 25 MHz pixel enable) with a 160-sample trace | H + R | `tb_peripherals` (sync timing, trace position) |
 | NFR-01 | Single clock domain (100 MHz); no derived clocks; asynchronous inputs synchronised | R (DD-05, DD-06) | code review, `synth.sh` (`check -assert`) |
 | NFR-02 | Every pin assignment matches the Digilent Basys 3 master constraints | R | `check_xdc.py` |
-| NFR-03 | All verification reproducible with open-source tools only (GHDL, Yosys, Python) | R | `reproduce.sh`, CI workflow |
+| NFR-03 | All verification runs from one script and in CI on every push | R | `run_all.sh`, CI workflow |
 
-Out of scope of this version: analogue quality of the PWM reconstruction filter and a coefficient re-design.
+Out of scope: analogue quality of the PWM reconstruction filter and a coefficient re-design.

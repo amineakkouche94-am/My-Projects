@@ -24,7 +24,7 @@ subplot(8,1,[6 7 8]); gantt_rows(S.t, {S.pump_running, S.coil_XV102_OPEN, S.coil
   {'P-101 running', 'XV-102 cmd', 'XV-101 cmd', 'XV-201 cmd'}, 0, blue);
 title('Field outputs at the remote I/O station'); xlabel('Time since the I/O station started (s)');
 ax = findobj(fig, 'type', 'axes', '-not', 'tag', 'legend'); linkaxes(ax, 'x'); xlim(ax(1), [S.t(1) S.t(end)]);
-print(fig, '-dpng', '-r110', [out '/octave_auto_cycle.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/auto_cycle.png']); close(fig);
 
 % S06 emergency stop
 [S, ev] = read_timeline('S06_estop'); t0 = event_time(ev, 'E-stop pressed');
@@ -38,7 +38,7 @@ subplot(3,1,[2 3]); gantt_rows(T, {estop, S.pump_running(m), S.coil_P101_RUN(m),
   {'E-stop input', 'P-101 running', 'P-101 cmd', 'XV-102 cmd', 'beacon'}, t0, blue);
 plot([0 0], ylim(), 'Color', orange, 'LineWidth', 1.2); xlabel('Time relative to the E-stop press (s), 100 ms samples');
 ax = findobj(fig, 'type', 'axes', '-not', 'tag', 'legend'); linkaxes(ax, 'x'); xlim(ax(1), [-1 3]);
-print(fig, '-dpng', '-r110', [out '/octave_estop.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/estop.png']); close(fig);
 
 % S07 remote I/O link lost
 [S, ev] = read_timeline('S07_comm_loss_io'); td = event_time(ev, 'link down'); tu = event_time(ev, 'link restored');
@@ -49,7 +49,7 @@ gantt_rows(T, {double(T < td | T >= tu), double(bitand(S.MODE(m), 8) > 0), S.wat
 plot([0 0], ylim(), 'Color', orange, 'LineWidth', 1.2); plot([tu - td, tu - td], ylim(), 'Color', green, 'LineWidth', 1.2);
 xlim([-2, tu - td + 4]); title(sprintf('S07 remote I/O link lost at t = 0, restored at t = %.1f s', tu - td));
 xlabel('Time relative to the link loss (s); the trip stays latched until RESET');
-print(fig, '-dpng', '-r110', [out '/octave_comm_loss.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/comm_loss.png']); close(fig);
 
 % S14 frozen level transmitter, independent high-high switch
 [S, ev] = read_timeline('S14_lt201_stuck_lshh'); ti = event_time(ev, 'inject lt_stuck');
@@ -63,7 +63,7 @@ title('S14 frozen transmitter near the top: the independent switch stops the pum
 subplot(3,1,3); gantt_rows(S.t(m), {S.pump_running(m), double(S.STATE(m) == 9)}, {'P-101 running', 'PLC trip latched'}, ti, blue);
 xlabel('Time since LT-201 froze (s)');
 ax = findobj(fig, 'type', 'axes', '-not', 'tag', 'legend'); linkaxes(ax, 'x'); xlim(ax(1), [T(1) T(end)]);
-print(fig, '-dpng', '-r110', [out '/octave_lshh_backup.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/lshh_backup.png']); close(fig);
 
 % detection and reaction times
 J = jsondecode(fileread('results/scenario_summary.json')); M = struct();
@@ -89,5 +89,5 @@ set(gca, 'YTick', 1:n, 'YTickLabel', it(:,1), 'YDir', 'reverse'); xlim([0 4]); y
 xlabel('Time from the fault at the plant to the reaction (s)');
 title('Detection and reaction times measured in the scenarios');
 legend({'measured', 'configured timer', 'acceptance bound'}, 'location', 'northeast');
-print(fig, '-dpng', '-r110', [out '/octave_latency.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/latency.png']); close(fig);
 disp('figures written to docs/figures');

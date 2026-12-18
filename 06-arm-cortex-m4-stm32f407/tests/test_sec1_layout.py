@@ -23,7 +23,7 @@ def test_vector_table_size_matches_device():
 
 def test_stack_and_heap_sizes():
     secs = sections(ELF)
-    assert secs[".stack"][1] == 0x400 and secs[".heap"][1] == 0x200   # same as the original Keil startup
+    assert secs[".stack"][1] == 0x400 and secs[".heap"][1] == 0x200
     syms = symbols(ELF)
     assert syms["__initial_sp"] - syms["__stack_limit"] == 0x400 if "__stack_limit" in syms else True
 
@@ -50,6 +50,5 @@ def test_footprint_record():
     (ROOT / "results" / "sec1_footprint.txt").write_text(
         "GNU build of sec1_lab1.elf (arm-none-eabi-gcc 13.2)\n"
         f"code(.text)={code} ro(.isr_vector+.rodata)={ro} rw(.data)={secs.get('.data', (0, 0))[1]} zi(.bss+.heap+.stack)={zi}\n"
-        "Original Keil uVision 5 Lab1 values (as recorded in the lab report):\n"
-        "code=144 ro-data=412 rw-data=0 zi-data=1536\n")
+        "zi = stack 0x400 + heap 0x200 + .bss\n")
     assert zi == 1536 + secs[".bss"][1] and ro == 392

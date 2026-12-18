@@ -10,5 +10,5 @@ rtl/output_reg.vhd rtl/datapath.vhd rtl/control_unit.vhd rtl/da_processor.vhd"
 mkdir -p build/synth build/schem
 yosys -m "$PLUGIN" -q -p "ghdl --std=08 --workdir=build/synth $CORE -e da_processor; hierarchy -top da_processor; \
   proc; opt -purge; show -format dot -prefix build/schem/datapath -stretch datapath" >/dev/null 2>&1
-dot -Tpng -Gdpi=90 build/schem/datapath.dot -o docs/figures/yosys_datapath_schematic.png
-echo "docs/figures/yosys_datapath_schematic.png"
+dot -Tpng -Gdpi=90 build/schem/datapath.dot -o docs/figures/rtl_datapath_schematic.png
+echo "docs/figures/rtl_datapath_schematic.png"

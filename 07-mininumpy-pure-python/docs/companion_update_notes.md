@@ -1,7 +1,6 @@
-# Companion-book update notes (book → this edition)
+# Companion-book notes: where the code differs from the book
 
-The book stays valid as an explanation of the design, the algorithms and the costs. When reading it beside **this**
-repository, note the following.
+The book explains the design, the algorithms and the costs. When reading it beside the code, note the following.
 
 ## Line counts
 | File | Book | Here | Note |
@@ -32,5 +31,5 @@ Because the line numbers differ, the book's "lines 12–20" references point to 
 | benchmark outputs | next to `benchmark.py` | default unchanged; `make benchmark` writes to `results/benchmark/` |
 
 ## Numbers in Part III
-The speed-up bars (p. 39) and the demo results (p. 40–41) come from the original machine and the original data.
+The speed-up bars (p. 39) and the demo results (p. 40–41) were measured on another machine with the complete dataset.
 This repository's own measurements are in `results/` and in the report; compare ratios, not seconds.

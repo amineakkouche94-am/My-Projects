@@ -1,5 +1,5 @@
 /* stm32f407vg.ld -- GNU ld script for STM32F407VGTx (memory map from RM0090 / DS8626).
- * Written for this repository (MIT). Same target memory as the original Keil project:
+ * Written for this repository (MIT). Target memory:
  *   Flash 1 MB @ 0x08000000, SRAM 128 KB @ 0x20000000 (SRAM1 112 KB + SRAM2 16 KB, contiguous),
  *   CCM data RAM 64 KB @ 0x10000000 (data only, not reachable by DMA). */
 ENTRY(Reset_Handler)

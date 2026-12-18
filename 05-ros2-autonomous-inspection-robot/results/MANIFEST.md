@@ -1,6 +1,6 @@
 # Results manifest — 05-ros2-autonomous-inspection-robot
 
-Generated (UTC): 2026-12-18T02:14:14Z  
+Generated (UTC): 2026-12-18T03:14:28Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
@@ -471,7 +471,7 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/summary.json` | 48763 | `3f4b8057e5d4b4a1` |
 | `results/summary.md` | 10012 | `dc9e90a487870efa` |
 | `docs/figures/gazebo_s2_mission.png` | 151445 | `8e1290fbdab5a543` |
-| `docs/figures/octave_localisation_error.png` | 80249 | `673e16058f3a7e1c` |
-| `docs/figures/octave_teleop_baseline.png` | 50579 | `370cb845271ec5a7` |
-| `docs/figures/octave_trajectories.png` | 128388 | `bff921c9c929bc82` |
+| `docs/figures/localisation_error.png` | 80249 | `673e16058f3a7e1c` |
 | `docs/figures/rviz_s2_mission.png` | 90786 | `559962ac72b0f326` |
+| `docs/figures/teleop_baseline.png` | 50579 | `370cb845271ec5a7` |
+| `docs/figures/trajectories.png` | 128388 | `bff921c9c929bc82` |

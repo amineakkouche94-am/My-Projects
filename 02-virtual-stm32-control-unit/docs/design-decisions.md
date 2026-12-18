@@ -2,7 +2,7 @@
 
 | ID | Decision | Alternatives considered | Reason |
 |---|---|---|---|
-| DD-01 | QEMU `netduinoplus2` (STM32F405 model) as the emulated target; separate STM32F407 board image | Wokwi (no F407, needs an account token), Renode (not installed) | Only executable Cortex-M4F STM32 model available. The F405/F407 difference is stated everywhere (`docs/simulator-selection.md`). |
+| DD-01 | QEMU `netduinoplus2` (STM32F405 model) as the emulated target; separate STM32F407 board image | Wokwi (no STM32F4 part), Renode (heavier set-up) | Cortex-M4F STM32 model that runs in CI. The F405/F407 difference is stated everywhere (`docs/simulator-selection.md`). |
 | DD-02 | Portable core with the plain-data interface `tcu_step(inputs) -> outputs` | Core calling the HAL directly | The same object code can be tested on the host, run in QEMU and vendored by P3 without stubs. |
 | DD-03 | Plant and sensor model inside the QEMU image (`vworld`), heater power read back from TIM3 CCR1 | Plant on the host behind a serial link | Deterministic virtual time with `-icount`. The PWM register path is still exercised. A serial loop would make results depend on host timing. |
 | DD-04 | Scripted operator commands delivered as UART bytes through the same receive path | Calling `tcu_step` with commands directly | The scenario tests exercise the line buffer, the parser and the queue, not only the core. |

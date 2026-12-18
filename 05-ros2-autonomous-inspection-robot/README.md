@@ -49,12 +49,12 @@ Bounds and how they were fixed: [docs/requirements.md](docs/requirements.md).
 ![Gazebo Sim during the same run: warehouse, shelves, unmapped pallet and robot](docs/figures/gazebo_s2_mission.png)
 *Gazebo Sim 8 at the same moment: the pallet (orange) across aisle 1 exists only in the simulator, not in the map.*
 
-![Seed 1 of each scenario: ground-truth paths, waypoints, unmapped boxes and LiDAR obstacle marks](docs/figures/octave_trajectories.png)
+![Seed 1 of each scenario: ground-truth paths, waypoints, unmapped boxes and LiDAR obstacle marks](docs/figures/trajectories.png)
 *Ground-truth paths of seed 1 of every scenario with the waypoints, the unmapped boxes (copper) and the cells the
 robot marked from its LiDAR (black). S5 also shows the robot's own belief (orange, dashed). Plotted by
 [`matlab/robot_figures.m`](matlab/robot_figures.m) from `results/runs/`.*
 
-![Localisation error against ground truth: map-based localisation versus dead reckoning under the same faults](docs/figures/octave_localisation_error.png)
+![Localisation error against ground truth: map-based localisation versus dead reckoning under the same faults](docs/figures/localisation_error.png)
 
 ## Findings during development ([details](docs/findings.md))
 
@@ -100,7 +100,7 @@ scenario set is the next validation step (L-12).
 Architecture, topics, TF tree: [docs/architecture.md](docs/architecture.md). Design decisions D-1 to D-16:
 [docs/design-decisions.md](docs/design-decisions.md).
 
-## Reproduce
+## How to run
 
 Needs Docker; the host needs Python 3 with NumPy, PyYAML, pytest and Matplotlib.
 
@@ -109,10 +109,10 @@ docker pull osrf/ros:jazzy-desktop-full
 ```
 
 ```bash
-./reproduce.sh
+./run_all.sh
 ```
 
-`reproduce.sh` runs lint and the host unit tests, builds and tests the workspace in a container, runs the 18
+`run_all.sh` runs lint and the host unit tests, builds and tests the workspace in a container, runs the 18
 scenario runs (about 70 minutes on 4 vCPUs), the analysis, the figures, the manifest and the report. One run only:
 
 ```bash

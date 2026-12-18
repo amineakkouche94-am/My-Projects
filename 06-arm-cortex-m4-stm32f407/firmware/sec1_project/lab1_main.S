@@ -1,6 +1,6 @@
-/* lab1_main.S -- Section 1 "first project": a pure-assembly main. It follows the flow of the original
+/* lab1_main.S -- Section 1 "first project": a pure-assembly main. It follows the flow of
  * Lab 1: reset -> Reset_Handler -> main, registers, a store to SRAM and an endless loop. Built with -DPURE_ASM_LAB, so Reset_Handler does not
- * call SystemInit (the original lab commented those lines out). With -DQEMU_EXIT the program ends with a
+ * call SystemInit. With -DQEMU_EXIT the program ends with a
  * semihosting exit so that the emulator run terminates and reports the result. */
     .syntax unified
     .cpu cortex-m4

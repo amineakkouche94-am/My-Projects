@@ -1,11 +1,9 @@
 {
   "project": "02-virtual-stm32-control-unit",
-  "generated_utc": "2026-12-18T02:14:12Z",
+  "generated_utc": "2026-12-18T03:14:44Z",
   "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
-    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
-    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
     "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
     "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
     "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
@@ -227,8 +225,8 @@
     },
     {
       "path": "results/qemu/interactive_transcript.txt",
-      "bytes": 525,
-      "sha256": "d99154df514f2680b64d5b141ba82332261793ef5662c09724cdf35eb9b10a63"
+      "bytes": 476,
+      "sha256": "cc6d966cb63d1e3121777de43de412b922b673778030818ae4d6561b3c07609d"
     },
     {
       "path": "results/qemu/nominal.semihost.txt",
@@ -326,34 +324,34 @@
       "sha256": "9b8bbda6cb5724a97cee05815c418920983d38417cf2be22258c98c399fd618b"
     },
     {
+      "path": "docs/figures/disturbance.png",
+      "bytes": 57939,
+      "sha256": "6e034107993901241e196ed5370e49a088705e7847c2bee8ed151434b0dbc340"
+    },
+    {
       "path": "docs/figures/gcovr_coverage.png",
       "bytes": 92574,
       "sha256": "e31d478b46e667f7bd4756abae32c72083fea400baa67ef9f9203e62f30f30f8"
     },
     {
-      "path": "docs/figures/octave_disturbance.png",
-      "bytes": 57939,
-      "sha256": "6e034107993901241e196ed5370e49a088705e7847c2bee8ed151434b0dbc340"
-    },
-    {
-      "path": "docs/figures/octave_heater_stuck_on.png",
+      "path": "docs/figures/heater_stuck_on.png",
       "bytes": 60620,
       "sha256": "2d7fd3c269e6007136bbf35d0e7e7c5c5a9b91a2f56938c9e8f8023cc8c30c21"
     },
     {
-      "path": "docs/figures/octave_nominal.png",
+      "path": "docs/figures/nominal.png",
       "bytes": 55523,
       "sha256": "37da671eb062e439f06059ed0ae3fe882af406df7cbbe42471e8a9f29f3d514f"
-    },
-    {
-      "path": "docs/figures/octave_sensor_stuck.png",
-      "bytes": 55824,
-      "sha256": "114cd9a2076ff687cb79658ec629fc3e4c7b95ef3dbdf235b0f1efda5ccdc295"
     },
     {
       "path": "docs/figures/qemu_gdb_session.png",
       "bytes": 276987,
       "sha256": "2bcabde5753674266a3d2d25314707ddef8bcde6731711b9892d11b585aeb61d"
+    },
+    {
+      "path": "docs/figures/sensor_stuck.png",
+      "bytes": 55824,
+      "sha256": "114cd9a2076ff687cb79658ec629fc3e4c7b95ef3dbdf235b0f1efda5ccdc295"
     }
   ]
 }

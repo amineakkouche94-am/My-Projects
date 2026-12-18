@@ -1,4 +1,4 @@
-# fpga-fir-uart — reproducible build of every verification artefact (GNU/Linux)
+# fpga-fir-uart — build of every verification artefact (GNU/Linux)
 # Requirements: GHDL >= 4 (VHDL-2008), Python >= 3.10 + pytest + matplotlib,
 #               Yosys + ghdl-yosys-plugin (synth target), XeLaTeX + latexmk (report target)
 .PHONY: all vectors test sim sim-full mutation synth xdc figures report clean-build help

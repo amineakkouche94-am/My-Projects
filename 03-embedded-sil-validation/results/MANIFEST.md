@@ -1,18 +1,13 @@
 # Results manifest — 03-embedded-sil-validation
 
-Generated (UTC): 2026-12-18T02:14:13Z  
+Generated (UTC): 2026-12-18T03:14:44Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
 - python: `Python 3.13.18`
-- ghdl: `GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]`
-- yosys: `Yosys 0.33 (git sha1 2584903a060)`
-- arm-none-eabi-gcc: `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009`
-- qemu-system-arm: `QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)`
 - gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
 - xelatex: `XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)`
-- node: `v22.23.5`
 - pytest: `pytest 9.1.1`
 
 ## Files
@@ -70,9 +65,9 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/sensitivity/numerical_study.csv` | 348 | `e2375b5e95a5f680` |
 | `results/sensitivity/oat.csv` | 863 | `849d0305417cb8b0` |
 | `results/toolchain.txt` | 97 | `a43f0317c36b67b1` |
-| `docs/figures/octave_faults.png` | 99536 | `c500855592490146` |
-| `docs/figures/octave_monte_carlo.png` | 48228 | `a574160dc1cd4807` |
-| `docs/figures/octave_noise_alarm.png` | 39785 | `c8069f948a513938` |
-| `docs/figures/octave_stuck_regulating.png` | 40203 | `4c94467fdc33e1cc` |
-| `docs/figures/octave_tornado.png` | 30368 | `26430828f5b58691` |
-| `docs/figures/octave_tracking.png` | 65734 | `d76a7fbb7e92f89e` |
+| `docs/figures/faults.png` | 99536 | `c500855592490146` |
+| `docs/figures/monte_carlo.png` | 48228 | `a574160dc1cd4807` |
+| `docs/figures/noise_alarm.png` | 39785 | `c8069f948a513938` |
+| `docs/figures/stuck_regulating.png` | 40203 | `4c94467fdc33e1cc` |
+| `docs/figures/tornado.png` | 30368 | `26430828f5b58691` |
+| `docs/figures/tracking.png` | 65734 | `d76a7fbb7e92f89e` |

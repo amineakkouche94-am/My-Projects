@@ -2,7 +2,7 @@
 \reporttitle{Software-in-the-Loop Validation of an Embedded Temperature Controller}
 \reportsubtitle{The unchanged C control core of an STM32 thermal unit, driven by a Python plant, sensor and fault model; 18 scenarios, sensitivity studies and two design findings}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
@@ -235,7 +235,7 @@ gives a peak of \NAmbPeak\,K and recovery in \NAmbRec\,s. A 10\,\% supply drop g
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_tracking.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/tracking.png}
 \caption{Setpoint profile. The heating steps from 25 and 45\,°C settle in \NTrackA\,s and \NTrackB\,s. After the cooling
 step to 40\,°C (shaded) and the following 20\,K step the block approaches slowly: \NTrackC\,s and \NTrackD\,s. The lower
 panel shows why: the integral term stays near its old value while the output is clamped (F-1).}\label{fig:tracking}
@@ -243,7 +243,7 @@ panel shows why: the integral term stays near its old value while the output is 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_faults.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/faults.png}
 \caption{Four fault scenarios. Thick line: true block temperature (model); thin line: the controller's filtered
 reading. Bottom right: RESET is refused while the sensor is still open, accepted after the repair, and START resumes
 regulation.}\label{fig:faults}
@@ -276,7 +276,7 @@ passes. The proposed fix is a bumpless start (integral initialised to the feed-f
 \subsection{One parameter at a time}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{../docs/figures/octave_tornado.png}
+\includegraphics[width=0.9\linewidth]{../docs/figures/tornado.png}
 \caption{Each parameter is varied alone (labels show the factor). Settling time reacts most to the loss resistance
 $R_{ba}$, the heat capacity and the supply. The disturbance peak stays within its 2\,K limit in every case.}\label{fig:tornado}
 \end{figure}
@@ -292,7 +292,7 @@ The worst overshoot is 0.27\,K, and no fault was raised in 400 runs.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/octave_monte_carlo.png}
+\includegraphics[width=0.8\linewidth]{../docs/figures/monte_carlo.png}
 \caption{Monte Carlo: settling time against the loss resistance. The misses cluster at low $R_{ba}$.}\label{fig:mc}
 \end{figure}
 
@@ -318,7 +318,7 @@ therefore $p = \operatorname{erfc}(L/(2\sigma_T))$, and the mean time to a false
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\linewidth]{../docs/figures/octave_noise_alarm.png}
+\includegraphics[width=0.78\linewidth]{../docs/figures/noise_alarm.png}
 \caption{False-trip time: theory against 20 seeded runs per noise level. At 10\,mV: \NNoiseTenTheory\,s predicted,
 \NNoiseTenSim\,$\pm$\,\NNoiseTenSem\,s simulated.}\label{fig:noise}
 \end{figure}
@@ -332,7 +332,7 @@ occurs in 30 minutes.
 \section{Behaviour that firmware alone cannot make safe}\label{sec:unsafe}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.84\linewidth]{../docs/figures/octave_stuck_regulating.png}
+\includegraphics[width=0.84\linewidth]{../docs/figures/stuck_regulating.png}
 \caption{The reading freezes while the block is at the setpoint. When the ambient then drops, the true temperature
 drifts \NStuckRegDrift\,K below the setpoint and nothing is detected.}\label{fig:stuckreg}
 \end{figure}
@@ -378,11 +378,11 @@ Static & ruff (Python); cppcheck and \texttt{gcc -Wall -Wextra -Wpedantic -Wconv
         with its own regression run.
 \end{itemize}
 
-\section{Reproduce}
+\section{Running the checks}
 \begin{lstlisting}[language=bash,numbers=none]
 sudo apt-get install gcc make cppcheck python3-numpy python3-pytest
 pipx install ruff
-./reproduce.sh       # clean build, campaign, studies, tests, lint, figures, numbers, manifest
+./run_all.sh       # clean build, campaign, studies, tests, lint, figures, numbers, manifest
 make report          # this PDF (XeLaTeX)
 \end{lstlisting}
 Every number in this report is read from a generated file, \texttt{generated\_numbers.tex}, which the script

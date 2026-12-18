@@ -49,7 +49,7 @@ h = 0.36
 ax.barh([v + h / 2 for v in y], [r["measured_speedup"] for r in table], height=h - 0.04, color=ps.SERIES[0],
         label="measured here (median of 5)")
 ax.barh([v - h / 2 for v in y], [r["book_speedup"] for r in table], height=h - 0.04, color=ps.SERIES[1],
-        label="printed in the book (original code, other machine)")
+        label="printed in the book (other machine)")
 for v, r in zip(y, table):
     ax.text(r["measured_speedup"] * 1.08, v + h / 2, f"{r['measured_speedup']:g}×", va="center", fontsize=7.5, color=ps.INK)
     ax.text(r["book_speedup"] * 1.08, v - h / 2, f"{r['book_speedup']:g}×", va="center", fontsize=7.5, color=ps.INK_SOFT)

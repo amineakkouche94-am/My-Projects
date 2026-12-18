@@ -34,9 +34,9 @@ The timeline is sampled at 10 Hz, so times are ±0.1 s. Each acceptance bound an
 *The operator HMI during the E-stop trip: the trip is latched, the pump and XV-102 are off and the first-out alarm is
 shown until RESET.*
 
-| E-stop timing (100 ms samples, MATLAB/Octave) | Modbus TCP traffic of the same run (Wireshark) |
+| E-stop timing (100 ms samples) | Modbus TCP traffic of the same run (Wireshark) |
 |---|---|
-| ![S06 timing](docs/figures/octave_estop.png) | ![Wireshark](docs/figures/wireshark_estop.png) |
+| ![S06 timing](docs/figures/estop.png) | ![Wireshark](docs/figures/wireshark_estop.png) |
 
 ![OpenPLC runtime dashboard](docs/figures/openplc_dashboard.png)
 *OpenPLC v3 running `plc/tt100.st`: the runtime log shows the link to the remote I/O station (RIO1) and the
@@ -89,7 +89,7 @@ Modbus TCP server for the HMI.*
   requirements. Output per scenario: `timeline.csv`, `events.json`, `runtime.log`, `io_station.csv`,
   `outcome.json`.
 
-## Reproduce
+## How to run
 
 Needs Linux, Python ≥ 3.10 with pymodbus 3.16.3, pytest and Matplotlib, and the OpenPLC v3 runtime built at the
 pinned commit (`tools/build_openplc.sh` clones and builds it; the install script needs root). tcpdump, Node.js
@@ -101,7 +101,7 @@ tools/build_openplc.sh
 ```
 
 ```bash
-./reproduce.sh
+./run_all.sh
 ```
 
 That runs lint, the tests, the 18 scenarios (about 6 minutes, real time), the packet capture, the HMI

@@ -2,7 +2,7 @@
 
 Valid readings in the file: 4 of 20.
 
-LIBRARY rows reproduce measurements the book reports for the original code; DATA rows for the selected meter are consistency checks of values derived from the book (not independent).
+LIBRARY rows compare the library with measurements the book reports; DATA rows for the selected meter are consistency checks of values derived from the book (not independent).
 
 | Kind | Quantity | Book | This run | Status |
 |---|---|---|---|---|

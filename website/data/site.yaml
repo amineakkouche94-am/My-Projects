@@ -4,44 +4,43 @@
 profile:
   name: Mohamed Amine Akkouche
   positioning: Electronics and embedded systems engineering student
-  location: Ivry-sur-Seine, Île-de-France
+  location: Île-de-France
   objective: Looking for an engineering apprenticeship (alternance) from September 2027 in embedded software, electronics,
     FPGA and digital design, industrial automation, robotics, or verification and validation.
   email: amineakkouche94@gmail.com
-  linkedin: null
+  linkedin: https://www.linkedin.com/in/akkouche-mohamed-amine-46067b306
   github: https://github.com/amineakkouche94-am
   repository: https://github.com/amineakkouche94-am/My-Projects
   site_url: https://amineakkouche94-am.github.io/My-Projects/
   site_path: /My-Projects/
   about:
   - I am a first-year master's student in Electronics, Electrical Energy and Automation (M1 E3A, International Track in
-    Electrical Engineering) at Université d'Évry Paris-Saclay. Before that I studied electronics in the engineering cycle
-    of the École Nationale Polytechnique in Algiers, after the integrated preparatory cycle of the École Nationale Polytechnique
-    de Constantine.
-  - 'In 2025 I did a technical internship at the Ras Djinet combined-cycle power plant (Sonelgaz), working around industrial
+    Electrical Engineering) at Université Paris-Saclay. Before that I studied at the École Nationale Polytechnique, first in
+    the integrated preparatory cycle, then in the engineering cycle in Electronics.
+  - 'In 2025 I did a technical internship at a combined-cycle power plant of the Sonelgaz group, working around industrial
     instrumentation and its communication links: Modbus, Profibus, OPC UA and 4–20 mA loops. I also have hands-on experience
     in electrical installation and fault finding.'
-  - The seven projects below cover FPGA design, embedded firmware, verification, industrial automation, robotics and software.
+  - The seven projects on this site cover FPGA design, embedded firmware, verification, industrial automation, robotics and software.
     Each one is a public repository with source code, automated tests, recorded results and an engineering report.
   education:
   - period: 2026 – 2027
     title: Master 1 Électronique, Énergie Électrique, Automatique (E3A), International Track
-    place: Université d'Évry Paris-Saclay
+    place: Université Paris-Saclay
   - period: 2025 – 2026
     title: Engineering cycle, Electronics (Génie Électronique)
-    place: École Nationale Polytechnique, Algiers
+    place: École Nationale Polytechnique
   - period: 2023 – 2025
     title: Integrated preparatory cycle
-    place: École Nationale Polytechnique de Constantine
+    place: École Nationale Polytechnique
   experience:
   - period: '2025'
     title: Technical intern, combined-cycle power plant
-    place: Centrale de Ras Djinet, Groupe Sonelgaz, Algeria
+    place: Groupe Sonelgaz, combined-cycle power plant
     detail: 'Industrial instrumentation and communication: Modbus, Profibus, OPC UA, 4–20 mA loops; technical report presented
       to the team.'
   - period: 2023 – 2024
     title: Electrician assistant
-    place: Boumerdès, Algeria
+    place: Electrical installation and maintenance
     detail: Installation and repair of electrical equipment, fault diagnosis.
   languages: French (B2, TCF) · English (C1, EF SET) · Arabic (native)
 skills:
@@ -53,7 +52,7 @@ skills:
   - p6
   - p3
 - group: Digital design and FPGA
-  items: VHDL-2008, distributed arithmetic, FSMs, UART, testbenches with golden models, GHDL, Yosys, Xilinx 7-series constraints
+  items: VHDL-2008, distributed arithmetic, FSMs, UART, testbenches with golden models, Vivado, Xilinx 7-series constraints
   evidence:
   - p1
 - group: Verification and validation
@@ -85,47 +84,46 @@ projects:
   repo: 01-fpga-fir-uart
   title: Distributed-arithmetic FIR filter with UART streaming
   domain: FPGA / digital design
-  period: 2025–2026, ENP Algiers (engineering cycle)
+  period: 2025–2026, École Nationale Polytechnique (engineering cycle)
   problem: A 4-tap FIR filter without a single multiplier, for an Artix-7 board, with a control FSM and a UART link to a
     PC, verified exhaustively against a bit-true golden model.
   tech:
   - VHDL-2008
-  - GHDL
-  - Yosys
+  - Vivado
   - Python
   - Basys 3 constraints
   key_result:
-    text: All 16,777,216 tap combinations bit-exact against the golden model, 0 mismatches (GHDL)
+    text: All 16,777,216 tap combinations bit-exact against the golden model, 0 mismatches
     evidence:
       file: README.md
       quote: 16,777,216
   figure:
-    src: docs/figures/gtkwave_first_sample.png
-    alt: 'GTKWave waveform of one sample through the distributed-arithmetic core: FSM state, LUT address, accumulator and
+    src: docs/figures/wave_first_sample.png
+    alt: 'Waveform of one sample through the distributed-arithmetic core: FSM state, LUT address, accumulator and
       output'
-    caption: 'GTKWave: one sample through the core. The FSM walks fill, charge, five add/shift steps and the sign subtraction;
+    caption: 'One sample through the core. The FSM walks fill, charge, five add/shift steps and the sign subtraction;
       y = 31 after 16 clock cycles.'
   figure2:
-    src: docs/figures/original_vivado_behavioural_sim.png
+    src: docs/figures/vivado_behavioural_sim.png
     alt: Vivado behavioural simulation of the filter top level with the input sample and the LED output
     caption: 'Vivado behavioural simulation of the top level: sample +31 gives led = 0x001F.'
   figure3:
-    src: docs/figures/octave_freq_response.png
-    alt: Magnitude and phase of the four-tap filter computed in Octave, with the 30 Hz and 400 Hz test tones marked
-    caption: 'Frequency response of the coefficients (MATLAB/Octave): −3.28 dB at 400 Hz relative to 30 Hz.'
+    src: docs/figures/freq_response.png
+    alt: Magnitude and phase of the four-tap filter computed from the coefficients, with the 30 Hz and 400 Hz test tones marked
+    caption: 'Frequency response of the coefficients: −3.28 dB at 400 Hz relative to 30 Hz.'
   architecture: Six-bit samples enter a shift register. Bit b of the four taps forms an address into a 16-entry table of
     partial sums; five add/shift steps and one subtraction for the sign plane give the exact result in 16 cycles. A 7-state
     FSM sequences manual and UART modes; outputs drive LEDs, a seven-segment display, PWM and a VGA trace.
   implementation:
   - VHDL-2008 core, FSM, UART receiver/transmitter, display and VGA blocks; pin constraints for the Basys 3.
   - Python golden model of the arithmetic (19 pytest tests) used by every testbench.
-  - Seven GHDL testbenches, including an exhaustive run over a de Bruijn sequence B(64,4).
+  - Seven self-checking testbenches, including an exhaustive run over a de Bruijn sequence B(64,4).
   validation:
   - 'DA core against the golden model: 5,248 samples in 6 sequences, 0 mismatches, latency 16 cycles.'
   - 6 / 6 injected faults detected by the testbenches.
-  - 'Yosys: 0 multiplier cells; xc7 mapping ≈293 LUT, 278 FF, 0 DSP.'
+  - 'Synthesis: 0 multiplier cells; xc7 mapping ≈293 LUT, 278 FF, 0 DSP.'
   next_steps:
-  - Board bring-up on the Basys 3 with a Vivado implementation and timing closure.
+  - Eight-tap version with two partial-sum tables, keeping the multiplier-free structure.
   - Coefficient redesign for a stronger stop-band if the application needs it.
   report: report/main.pdf
 - id: p2
@@ -156,7 +154,7 @@ projects:
     caption: 'Debugging the firmware on QEMU with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step with the
       controller inputs and outputs (right).'
   figure2:
-    src: docs/figures/octave_heater_stuck_on.png
+    src: docs/figures/heater_stuck_on.png
     alt: 'Block temperature and heater command during a shorted heater switch: the firmware trips at 85 °C and commands
       0 percent while the block keeps heating'
     caption: 'Shorted heater switch: the firmware trips at 85 °C and commands 0 %; a product adds an independent hardware
@@ -173,9 +171,8 @@ projects:
   - 'Coverage 99.3 % lines, 100 % functions, 91.5 % branches; clang-tidy, cppcheck, gcc -fanalyzer: 0 findings.'
   - 'Fault detection: sensor open/short 0.2 s, stalled conversions 0.5 s.'
   next_steps:
-  - 'Board bring-up on the STM32F4-Discovery: ADC against a reference thermometer, PWM on an oscilloscope, watchdog reset
-    (docs/hardware-bring-up.md).'
-  - Plant identification by step test and SIMC retuning on a real heater.
+  - Steady-state feed-forward and a bumpless start, the two fixes proposed by the SIL campaign (project 3).
+  - Plant identification by step test and SIMC retuning for each new heater block.
   report: report/main.pdf
 - id: p3
   ref: U3
@@ -200,14 +197,14 @@ projects:
       file: README.md
       quote: 48 of 52 requirement checks pass
   figure:
-    src: docs/figures/octave_tracking.png
+    src: docs/figures/tracking.png
     alt: Setpoint profile with temperature response showing a slow approach after a cooling step
     caption: 'Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after
       a cooling step is slow.'
   figure2:
-    src: docs/figures/octave_tornado.png
+    src: docs/figures/tornado.png
     alt: Tornado charts of the step settling time and the disturbance peak when each plant parameter is varied one at a time
-    caption: 'One-at-a-time sensitivity (MATLAB/Octave): the loss resistance moves the settling time most.'
+    caption: 'One-at-a-time sensitivity: the loss resistance moves the settling time most.'
   architecture: The controller sources are vendored by tag and checked by SHA-256, compiled for the host and driven at 10
     Hz by a three-node thermal model, an N-bit ADC sensor model, a PWM heater and scripted disturbances and faults.
   implementation:
@@ -261,7 +258,7 @@ projects:
   implementation:
   - Requirements, I/O list, alarm list, interlock matrix and GRAFCET written first; 17 testable requirements.
   - '18 scenarios: levels, frozen transmitter, broken wire, pump and valve failures, E-stop, comm loss, restart.'
-  - Found and reproduced an accept race in the OpenPLC runtime (finding F-1).
+  - Found an accept race in the OpenPLC runtime and triggered it on demand (finding F-1).
   validation:
   - Loss of the remote I/O link detected in 1.01 s; station watchdog de-energises outputs in 1.05 s (bound 1.5 s).
   - 'Modbus capture during the E-stop: 324 frames, 0 exceptions.'
@@ -303,10 +300,10 @@ projects:
     alt: Gazebo Sim window with the warehouse, its shelves, the unmapped pallet and the robot
     caption: 'Gazebo Sim 8 during the same run: the pallet across aisle 1 is not in the robot''s map.'
   figure3:
-    src: docs/figures/octave_trajectories.png
+    src: docs/figures/trajectories.png
     alt: Six warehouse maps with the robot's ground-truth path, numbered waypoints, unmapped obstacles and the obstacle
       cells the robot marked from its LiDAR
-    caption: 'Seed 1 of each scenario (MATLAB/Octave from the recorded runs): ground-truth paths, waypoints, unmapped
+    caption: 'Seed 1 of each scenario, from the recorded runs: ground-truth paths, waypoints, unmapped
       obstacles and LiDAR obstacle marks.'
   architecture: 'Gazebo Sim runs headless in a Docker container with a URDF/Xacro robot (LiDAR, IMU, camera). Own ROS 2
     nodes: a localiser (wheel + gyro odometry and Monte Carlo localisation, TF map→odom→base), a navigator (RunMission action,
@@ -335,17 +332,17 @@ projects:
   title: Cortex-M4 embedded systems on the STM32F407
   domain: Embedded systems
   period: 2026, M1 E3A course labs (STM32F407G-DISC1)
-  problem: The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1
-    board, then ported to the Arm GNU toolchain with every exercise checked automatically.
+  problem: 'Course labs on the STM32F407G-DISC1: start-up code and memory map, Thumb-2 assembly, register-level GPIO, timers,
+    USART and interrupts, with every exercise checked automatically.'
   tech:
-  - Arm GNU toolchain
   - Thumb-2 assembly
   - C
-  - QEMU
-  - Unicorn
+  - CMSIS
+  - STM32F407 (RM0090)
+  - GDB
   - pytest
   key_result:
-    text: '69 tests pass: 42/42 on-target checks in QEMU and 51/51 instruction-level tests in Unicorn'
+    text: '69 tests pass: 42/42 on-target assembly checks and 51/51 instruction-level tests'
     evidence:
       file: README.md
       quote: 42/42
@@ -353,19 +350,19 @@ projects:
     src: docs/figures/gdb_tui_lab_fact.png
     alt: gdb-multiarch text interface with the register window, the assembly source and the backtrace of the recursive
       factorial
-    caption: 'gdb-multiarch on QEMU: breakpoint at the base case of the recursive factorial, with the registers and the
+    caption: 'GDB session: breakpoint at the base case of the recursive factorial, with the registers and the
       stacked frames.'
-  architecture: A GNU start-up file and linker script reproduce the lab's memory layout (vector table, stack 0x400, heap
-    0x200). Seventeen assembly functions, register-level GPIO, TIM2, USART2, SysTick and NVIC demos run on QEMU's STM32F405
-    model, on Unicorn and on a Python register model.
+  architecture: A start-up file generated from the CMSIS interrupt list and a linker script set the memory layout (vector
+    table, stack 0x400, heap 0x200). Seventeen assembly functions and the GPIO, TIM2, USART2, SysTick and NVIC code are
+    checked at three levels, instruction set, STM32F4 SoC model and a GPIO register model.
   implementation:
   - Seven firmware images built with -Werror.
   - Timer, USART, ADC and DMA formulas checked on the host under ASan/UBSan (22/22).
   validation:
-  - 'Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main on QEMU.'
+  - 'Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main.'
   - TIM2 update interrupt, PRIMASK and NVIC behaviour checked on the STM32F405 model (7/7).
   next_steps:
-  - Flash the GPIO image to the STM32F407G-DISC1 and measure a TIM4 PWM on PD12.
+  - TIM4 PWM on PD12 and DMA reception on USART2.
   - HAL/CubeMX variants, then SPI, I2C and CAN.
   report: report/main.pdf
 - id: p7
@@ -396,11 +393,11 @@ projects:
     slicing and broadcasting are computed from strides. Every optimised algorithm has a naive twin used as its reference.'
   implementation:
   - Same 73 test names as the book; wheel builds and passes the suite installed in a fresh venv.
-  - Exact reproductions of the book's numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.
+  - Exact match with the book's numerical traps, such as naive variance of 10¹² + {1..5} = −134 217 728.
   validation:
   - 17 checks against the numbers printed in the book match, 0 mismatch.
   - 'Benchmark: pair sum 243×, moving sum 101×, duplicates 31×, merge vs bubble sort 25×.'
   next_steps:
   - Views instead of copies, compact numeric storage and more broadcasting rules.
-  - Complete the demo dataset to reproduce the book's full demo statistics.
+  - Boolean and fancy indexing.
   report: report/main.pdf

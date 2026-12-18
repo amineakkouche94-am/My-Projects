@@ -1,13 +1,11 @@
 # Results manifest — 02-virtual-stm32-control-unit
 
-Generated (UTC): 2026-12-18T02:14:12Z  
+Generated (UTC): 2026-12-18T03:14:44Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
 - python: `Python 3.13.18`
-- ghdl: `GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]`
-- yosys: `Yosys 0.33 (git sha1 2584903a060)`
 - arm-none-eabi-gcc: `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009`
 - qemu-system-arm: `QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)`
 - gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
@@ -61,7 +59,7 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/qemu/heater_open.uart.txt` | 10069 | `ad5779be1bf632c7` |
 | `results/qemu/heater_stuck_on.semihost.txt` | 406 | `697578179fca5c2a` |
 | `results/qemu/heater_stuck_on.uart.txt` | 19866 | `5ef58d16370ff6b6` |
-| `results/qemu/interactive_transcript.txt` | 525 | `d99154df514f2680` |
+| `results/qemu/interactive_transcript.txt` | 476 | `cc6d966cb63d1e31` |
 | `results/qemu/nominal.semihost.txt` | 390 | `eff016c2ddd9830d` |
 | `results/qemu/nominal.uart.txt` | 23620 | `c0f62b821c51d91b` |
 | `results/qemu/probe_adc.txt` | 468 | `ea32f2626eb518ff` |
@@ -81,9 +79,9 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/scenario_summary.md` | 1701 | `10cc76ae109815cd` |
 | `results/stack_usage.md` | 1860 | `6077ba83c00cab51` |
 | `results/unit_tests.txt` | 2096 | `9b8bbda6cb5724a9` |
+| `docs/figures/disturbance.png` | 57939 | `6e03410799390124` |
 | `docs/figures/gcovr_coverage.png` | 92574 | `e31d478b46e667f7` |
-| `docs/figures/octave_disturbance.png` | 57939 | `6e03410799390124` |
-| `docs/figures/octave_heater_stuck_on.png` | 60620 | `2d7fd3c269e60071` |
-| `docs/figures/octave_nominal.png` | 55523 | `37da671eb062e439` |
-| `docs/figures/octave_sensor_stuck.png` | 55824 | `114cd9a2076ff687` |
+| `docs/figures/heater_stuck_on.png` | 60620 | `2d7fd3c269e60071` |
+| `docs/figures/nominal.png` | 55523 | `37da671eb062e439` |
 | `docs/figures/qemu_gdb_session.png` | 276987 | `2bcabde575367426` |
+| `docs/figures/sensor_stuck.png` | 55824 | `114cd9a2076ff687` |

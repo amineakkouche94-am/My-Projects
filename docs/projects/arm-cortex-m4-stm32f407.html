@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cortex-M4 embedded systems on the STM32F407 | Mohamed Amine Akkouche</title>
-<meta name="description" content="The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1 board, then ported to the Arm GNU toolchain with every exercise checked automatically.">
+<meta name="description" content="Course labs on the STM32F407G-DISC1: start-up code and memory map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts, with every exercise checked automatically.">
 <meta name="author" content="Mohamed Amine Akkouche">
 <meta property="og:title" content="Cortex-M4 embedded systems on the STM32F407 | Mohamed Amine Akkouche">
-<meta property="og:description" content="The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1 board, then ported to the Arm GNU toolchain with every exercise checked automatically.">
+<meta property="og:description" content="Course labs on the STM32F407G-DISC1: start-up code and memory map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts, with every exercise checked automatically.">
 <meta property="og:type" content="website">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
@@ -27,17 +27,17 @@
   <p class="crumbs"><a href="../index.html#projects">Projects</a> / <span class="ref">U6</span> Embedded systems</p>
   <h1>Cortex-M4 embedded systems on the STM32F407</h1>
   <p class="period">2026, M1 E3A course labs (STM32F407G-DISC1)</p>
-  <p class="lead">The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1 board, then ported to the Arm GNU toolchain with every exercise checked automatically.</p>
-  <div class="result result-wide"><p>69 tests pass: 42/42 on-target checks in QEMU and 51/51 instruction-level tests in Unicorn</p></div>
+  <p class="lead">Course labs on the STM32F407G-DISC1: start-up code and memory map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts, with every exercise checked automatically.</p>
+  <div class="result result-wide"><p>69 tests pass: 42/42 on-target assembly checks and 51/51 instruction-level tests</p></div>
   <p class="project-links"><a class="btn" href="../reports/arm-cortex-m4-stm32f407.pdf" target="_blank" rel="noopener">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407" target="_blank" rel="noopener">Source code on GitHub</a></p>
-  <figure><a class="fig-link" href="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" target="_blank" rel="noopener"><img src="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" alt="gdb-multiarch text interface with the register window, the assembly source and the backtrace of the recursive factorial" loading="lazy"></a><figcaption>gdb-multiarch on QEMU: breakpoint at the base case of the recursive factorial, with the registers and the stacked frames. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
-  <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>A GNU start-up file and linker script reproduce the lab&#x27;s memory layout (vector table, stack 0x400, heap 0x200). Seventeen assembly functions, register-level GPIO, TIM2, USART2, SysTick and NVIC demos run on QEMU&#x27;s STM32F405 model, on Unicorn and on a Python register model.</p></section>
+  <figure><a class="fig-link" href="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" target="_blank" rel="noopener"><img src="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" alt="gdb-multiarch text interface with the register window, the assembly source and the backtrace of the recursive factorial" loading="lazy"></a><figcaption>GDB session: breakpoint at the base case of the recursive factorial, with the registers and the stacked frames. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>A start-up file generated from the CMSIS interrupt list and a linker script set the memory layout (vector table, stack 0x400, heap 0x200). Seventeen assembly functions and the GPIO, TIM2, USART2, SysTick and NVIC code are checked at three levels, instruction set, STM32F4 SoC model and a GPIO register model.</p></section>
   <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Seven firmware images built with -Werror.</li><li>Timer, USART, ADC and DMA formulas checked on the host under ASan/UBSan (22/22).</li></ul></section>
-  <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main on QEMU.</li><li>TIM2 update interrupt, PRIMASK and NVIC behaviour checked on the STM32F405 model (7/7).</li></ul></section>
+  <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main.</li><li>TIM2 update interrupt, PRIMASK and NVIC behaviour checked on the STM32F405 model (7/7).</li></ul></section>
   
-  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Flash the GPIO image to the STM32F407G-DISC1 and measure a TIM4 PWM on PD12.</li><li>HAL/CubeMX variants, then SPI, I2C and CAN.</li></ul></section>
+  <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>TIM4 PWM on PD12 and DMA reception on USART2.</li><li>HAL/CubeMX variants, then SPI, I2C and CAN.</li></ul></section>
   <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
-    <ul class="chips"><li>Arm GNU toolchain</li><li>Thumb-2 assembly</li><li>C</li><li>QEMU</li><li>Unicorn</li><li>pytest</li></ul></section>
+    <ul class="chips"><li>Thumb-2 assembly</li><li>C</li><li>CMSIS</li><li>STM32F407 (RM0090)</li><li>GDB</li><li>pytest</li></ul></section>
   <nav class="pager" aria-label="Other projects">
     <a href="ros2-autonomous-inspection-robot.html"><span class="ref">U5</span> Autonomous inspection robot in ROS 2 and Gazebo</a>
     <a href="mininumpy-pure-python.html"><span class="ref">U7</span> Mini NumPy, an array library written in pure Python</a>
@@ -47,7 +47,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
-    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a></p>
+    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/akkouche-mohamed-amine-46067b306" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </footer>
 </body>

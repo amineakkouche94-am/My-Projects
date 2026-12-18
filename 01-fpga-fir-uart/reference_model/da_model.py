@@ -4,7 +4,7 @@ Pure Python (standard library only) so the golden model never depends on a
 third-party numeric package. The model mirrors the hardware algorithm step by
 step and is checked against an independent direct-form convolution.
 
-Filter (original coefficients, as stated on the project report (ENP)):
+Filter (coefficients as stated in the project report (ENP)):
     A = [33, 85, -11, -19]      (integer coefficients, nominal scale 1/128)
     K = 4 taps, B = 6 input bits (two's complement, -32..31)
 
@@ -102,7 +102,7 @@ def frequency_response(f_norm: float, coeffs: Sequence[int] = A, scale: float = 
 
 
 def to_offset_binary(x: int) -> int:
-    """Host-side UART coding used by the original script: byte = x + 32 (0..63)."""
+    """Host-side UART coding used by the host script: byte = x + 32 (0..63)."""
     return check_sample(x) + (1 << (B - 1))
 
 

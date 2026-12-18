@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command reproduction of all results (Linux/macOS/WSL). See README "Reproduce".
+# Runs every check and regenerates all results (Linux/macOS/WSL). See README "How to run".
 set -euo pipefail
 cd "$(dirname "$0")"
 for t in ghdl python3; do command -v $t >/dev/null || { echo "missing tool: $t"; exit 2; }; done

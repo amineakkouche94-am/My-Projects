@@ -12,6 +12,6 @@
 | MNP-T-08 | Agreement with the book | `scripts/check_against_book.py`: book self-consistency, library reproductions, data checks | `results/book_check.md` | 17 match, 0 mismatch |
 | MNP-T-09 | Performance comparison | `benchmarks/benchmark.py` standard and `--full`: warm-up, median of 5, tracemalloc peak in a separate run, seeds 2026+ | `results/benchmark/`, `results/benchmark_full/` | pass (ratios compared) |
 
-Counting rule (V4 instruction): the reported test count is the number of `test_` methods discovered by
+Counting rule: the reported test count is the number of `test_` methods discovered by
 `python -m unittest discover -s tests`. Assertions are counted separately (`self.assert…` calls: 268).
 No test was written only to reach a target number; every method checks the behaviour its book description names.

@@ -1,6 +1,6 @@
 {
   "project": "05-ros2-autonomous-inspection-robot",
-  "generated_utc": "2026-12-18T02:14:14Z",
+  "generated_utc": "2026-12-18T03:14:28Z",
   "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
@@ -2292,24 +2292,24 @@
       "sha256": "8e1290fbdab5a543f529beaee78c96eb14f9620ffb3892179364c3a8b443bc00"
     },
     {
-      "path": "docs/figures/octave_localisation_error.png",
+      "path": "docs/figures/localisation_error.png",
       "bytes": 80249,
       "sha256": "673e16058f3a7e1c339f9b9adf5e0242c380b740d69b8fdd9153f54a3bb85112"
-    },
-    {
-      "path": "docs/figures/octave_teleop_baseline.png",
-      "bytes": 50579,
-      "sha256": "370cb845271ec5a752c48c356475c6b164e0e630dac4cb6fa50af79141de32e6"
-    },
-    {
-      "path": "docs/figures/octave_trajectories.png",
-      "bytes": 128388,
-      "sha256": "bff921c9c929bc821a62779c8049e5ff5f554d5160c6ca5ab30c55597faf4fbb"
     },
     {
       "path": "docs/figures/rviz_s2_mission.png",
       "bytes": 90786,
       "sha256": "559962ac72b0f3261be23adfe3565f5f1f385f88062aa2c195c871652693173a"
+    },
+    {
+      "path": "docs/figures/teleop_baseline.png",
+      "bytes": 50579,
+      "sha256": "370cb845271ec5a752c48c356475c6b164e0e630dac4cb6fa50af79141de32e6"
+    },
+    {
+      "path": "docs/figures/trajectories.png",
+      "bytes": 128388,
+      "sha256": "bff921c9c929bc821a62779c8049e5ff5f554d5160c6ca5ab30c55597faf4fbb"
     }
   ]
 }

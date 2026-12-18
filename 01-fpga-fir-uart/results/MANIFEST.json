@@ -1,16 +1,12 @@
 {
   "project": "01-fpga-fir-uart",
-  "generated_utc": "2026-12-18T02:14:12Z",
+  "generated_utc": "2026-12-18T03:16:10Z",
   "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
     "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
     "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-    "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
-    "qemu-system-arm": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
-    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
-    "node": "v22.23.5",
     "pytest": "pytest 9.1.1"
   },
   "generated_by": "the scripts listed in README.md, run in this repository",
@@ -116,29 +112,29 @@
       "sha256": "8fff32abd6411279ebd57a8a993021fac37200c32b83dd5a3ce6e66ff79bc9cd"
     },
     {
-      "path": "docs/figures/gtkwave_first_sample.png",
-      "bytes": 53712,
-      "sha256": "f3ccf9a2124d682b8b231a52b45278786638164196ae4c69b7a138c1e32d0a9f"
-    },
-    {
-      "path": "docs/figures/gtkwave_two_tone.png",
-      "bytes": 29066,
-      "sha256": "79d4bd41edd3e8ff4b847d3408cd60384bb2d2c59e3e851ca602e59a4c12d9a5"
-    },
-    {
-      "path": "docs/figures/octave_freq_response.png",
+      "path": "docs/figures/freq_response.png",
       "bytes": 60903,
       "sha256": "3c8ace0aa7826a8109c369aa240ef79a36a8bd98d77fe4c79365ec9fad1eec4d"
     },
     {
-      "path": "docs/figures/original_vivado_behavioural_sim.png",
+      "path": "docs/figures/rtl_datapath_schematic.png",
+      "bytes": 325754,
+      "sha256": "5468d2117cbe4b08da062a16302e6d795730d099163a36be63bca2866f410d26"
+    },
+    {
+      "path": "docs/figures/vivado_behavioural_sim.png",
       "bytes": 241546,
       "sha256": "653a4823d51c31bcadb4ca86b0a18e78e491e90577fcca87282bb5c9eeccb3cb"
     },
     {
-      "path": "docs/figures/yosys_datapath_schematic.png",
-      "bytes": 325754,
-      "sha256": "5468d2117cbe4b08da062a16302e6d795730d099163a36be63bca2866f410d26"
+      "path": "docs/figures/wave_first_sample.png",
+      "bytes": 53712,
+      "sha256": "f3ccf9a2124d682b8b231a52b45278786638164196ae4c69b7a138c1e32d0a9f"
+    },
+    {
+      "path": "docs/figures/wave_two_tone.png",
+      "bytes": 29066,
+      "sha256": "79d4bd41edd3e8ff4b847d3408cd60384bb2d2c59e3e851ca602e59a4c12d9a5"
     }
   ]
 }

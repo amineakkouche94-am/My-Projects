@@ -2,7 +2,7 @@
 \reporttitle{Autonomous Inspection Robot in ROS 2 and Gazebo}
 \reportsubtitle{A differential-drive robot with my own localisation, planning and path following, given inspection missions through a ROS 2 action and evaluated against ground truth in six scenarios with three seeds each}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
@@ -277,7 +277,7 @@ truly came within 0.30\,m of (ground truth). Contacts are summed over the three 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/octave_trajectories.png}
+\includegraphics[width=\linewidth]{../docs/figures/trajectories.png}
 \caption{Seed 1 of each scenario: ground-truth path (blue), waypoints, unmapped boxes (copper) and the obstacle cells
 the navigator marked from its LiDAR (black); for S5 the robot's own belief is dashed
 (\protect\file{matlab/robot_figures.m}).}
@@ -345,7 +345,7 @@ two S1 and two S2 runs, during long replans (\file{results/summary.md}). The rob
 that time (L-14).
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{../docs/figures/octave_localisation_error.png}
+\includegraphics[width=0.9\linewidth]{../docs/figures/localisation_error.png}
 \caption{Position error of the robot's own estimate against ground truth, seed 1, on a logarithmic scale: S1 (no
 fault), S4 (faults, with map-based localisation) and S5 (same faults, dead reckoning only).}
 \end{figure}
@@ -358,7 +358,7 @@ not use. Under the navigator the same robot returned to the start within 0.16--0
 S1--S4 run.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.62\linewidth]{../docs/figures/octave_teleop_baseline.png}
+\includegraphics[width=0.62\linewidth]{../docs/figures/teleop_baseline.png}
 \caption{S6: ground-truth path of the open-loop command replay against the nominal square.}
 \end{figure}
 
@@ -462,10 +462,10 @@ fresh command arrives (L-14).
 final campaign; a held-out scenario set is the next validation round (L-12).
 \end{itemize}
 
-\section{Reproduce}
+\section{Running the checks}
 You need Docker and about 8\,GB of disk. The script \file{tools/run_campaign.sh} needs only the image
 \texttt{osrf/ros:jazzy-desktop-full}. It builds the workspace in a container, runs the tests, the
-\NRunsTotal{} scenario runs (about one hour on 4 vCPU), the analysis and the figures. \texttt{./reproduce.sh} also
+\NRunsTotal{} scenario runs (about one hour on 4 vCPU), the analysis and the figures. \texttt{./run\_all.sh} also
 runs the host unit tests and lint, writes the manifest and compiles this report. A single run, inside the image
 with the repository mounted at \texttt{/repo}:
 \begin{center}\footnotesize\texttt{/repo/docker/run\_in\_container.sh scenario S2\_blocked\_aisle 1}\end{center}

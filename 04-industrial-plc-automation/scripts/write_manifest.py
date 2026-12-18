@@ -15,11 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {   # tool -> version command (only the ones installed are recorded)
-    "python": [sys.executable, "--version"], "ghdl": ["ghdl", "--version"], "yosys": ["yosys", "-V"],
-    "arm-none-eabi-gcc": ["arm-none-eabi-gcc", "--version"], "qemu-system-arm": ["qemu-system-arm", "--version"],
-    "gcc": ["gcc", "--version"], "xelatex": ["xelatex", "--version"], "node": ["node", "--version"],
+    "python": [sys.executable, "--version"],
+    "xelatex": ["xelatex", "--version"],
+    "node": ["node", "--version"],
     "pytest": [sys.executable, "-m", "pytest", "--version"],
-    "tcpdump": ["tcpdump", "--version"], "mbpoll": ["mbpoll", "-V"],
 }
 SKIP_SUFFIX = {".pyc"}
 SKIP_DIRS = {"scenarios_hmi"}   # git-ignored working output of scripts/hmi_screenshots.py

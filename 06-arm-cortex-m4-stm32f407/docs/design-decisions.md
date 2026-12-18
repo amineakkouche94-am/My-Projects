@@ -2,9 +2,9 @@
 
 | ID | Decision | Alternatives | Reason |
 |---|---|---|---|
-| AD-01 | GNU toolchain (arm-none-eabi-gcc 13.2) instead of Keil MDK | Keil µVision 5 (original lab) | The GNU toolchain is free, runs on Linux and in CI, and makes every build scriptable. The footprint differences against the Keil build are explained in the report. |
+| AD-01 | Command-line build (Makefile) for every exercise | IDE project only | Every image is rebuilt and tested on each push; build flags (`-Werror`, map files, listings) are visible in one file. |
 | AD-02 | Own startup file generated from the CMSIS `IRQn_Type` enum | Copy ST's startup template | Shows understanding of the vector table; the generated table cannot drift from the device header. |
-| AD-03 | Vendor only CMSIS headers (Apache-2.0) with hashes | Vendor the HAL / Keil packs | Redistribution is clearly permitted for the headers; nothing else is needed. |
+| AD-03 | Vendor only CMSIS headers (Apache-2.0) with hashes | Vendor the HAL / device packs | Redistribution is clearly permitted for the headers; nothing else is needed. |
 | AD-04 | Assembly exercises as AAPCS functions | One monolithic assembly program | Each exercise can be called from C (QEMU) and from Python (Unicorn) with independent expected values. |
 | AD-05 | Two independent engines (QEMU + Unicorn) | One emulator | A bug in one emulator or in the C runner would not hide a wrong result. |
 | AD-06 | GPIO checked against a register model | Claim QEMU GPIO | QEMU 8.2 does not model STM32F4 GPIO; a model with stated behaviours is honest. |

@@ -1,21 +1,14 @@
 # Results manifest — 04-industrial-plc-automation
 
-Generated (UTC): 2026-12-18T02:14:13Z  
+Generated (UTC): 2026-12-18T03:14:44Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
 - python: `Python 3.13.18`
-- ghdl: `GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]`
-- yosys: `Yosys 0.33 (git sha1 2584903a060)`
-- arm-none-eabi-gcc: `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009`
-- qemu-system-arm: `QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)`
-- gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
 - xelatex: `XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)`
 - node: `v22.23.5`
 - pytest: `pytest 9.1.1`
-- tcpdump: `tcpdump version 4.99.4`
-- mbpoll: `1.0-0`
 
 ## Files
 
@@ -323,10 +316,10 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/scenarios/S18_hmi_comm_loss/outcome.json` | 1351 | `4a6a815266fdfd05` |
 | `results/scenarios/S18_hmi_comm_loss/runtime.log` | 2182 | `8a7ccf5f386de830` |
 | `results/scenarios/S18_hmi_comm_loss/timeline.csv` | 8739 | `39efbd36a36a322f` |
-| `docs/figures/octave_auto_cycle.png` | 74240 | `ed13c4a11fb1fc09` |
-| `docs/figures/octave_comm_loss.png` | 21087 | `0009b58df444ae01` |
-| `docs/figures/octave_estop.png` | 23826 | `329c34482063d211` |
-| `docs/figures/octave_latency.png` | 43011 | `d50c839616c32e35` |
-| `docs/figures/octave_lshh_backup.png` | 37155 | `17f02529b798fafa` |
+| `docs/figures/auto_cycle.png` | 74240 | `ed13c4a11fb1fc09` |
+| `docs/figures/comm_loss.png` | 21087 | `0009b58df444ae01` |
+| `docs/figures/estop.png` | 23826 | `329c34482063d211` |
+| `docs/figures/latency.png` | 43011 | `d50c839616c32e35` |
+| `docs/figures/lshh_backup.png` | 37155 | `17f02529b798fafa` |
 | `docs/figures/openplc_dashboard.png` | 133451 | `fbbf24ce4e094376` |
 | `docs/figures/wireshark_estop.png` | 312938 | `ba685dc23f8aa12b` |

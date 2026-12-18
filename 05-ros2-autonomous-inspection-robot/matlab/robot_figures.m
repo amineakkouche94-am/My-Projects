@@ -66,7 +66,7 @@ for k = 1:6
   if k > 3, xlabel('x (m)'); end
   if k == 1 || k == 4, ylabel('y (m)'); end
 end
-print(fig, '-dpng', '-r110', [out '/octave_trajectories.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/trajectories.png']); close(fig);
 
 % 2. localisation error against ground truth, seed 1 (log scale)
 fig = figure('visible', 'off', 'position', [0 0 900 360]);
@@ -83,7 +83,7 @@ grid on; ylim([0.003 20]); set(gca, 'YTick', [0.01 0.1 1 10], 'YTickLabel', {'0.
 xlabel('Time since start (s, simulation time)'); ylabel('Position error (m, log scale)');
 title('Localisation error against Gazebo ground truth (seed 1)');
 legend(cases(:, 2), 'location', 'northwest', 'orientation', 'horizontal'); legend boxoff;
-print(fig, '-dpng', '-r110', [out '/octave_localisation_error.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/localisation_error.png']); close(fig);
 
 % 3. open-loop teleop baseline, three seeds
 sc = read_scenario('S6_teleop_baseline');
@@ -108,4 +108,4 @@ title('S6 open-loop command replay: two laps of a 1.8 m square');
 legend({'commanded square (nominal)', sprintf('ground truth, seeds 1-%d (ends within %.1f cm)', numel(runs), 100 * spread)}, ...
        'location', 'southoutside'); legend boxoff;
 set(findobj(fig, 'tag', 'legend'), 'position', [0.13 0.02 0.8 0.08]);
-print(fig, '-dpng', '-r110', [out '/octave_teleop_baseline.png']); close(fig);
+print(fig, '-dpng', '-r110', [out '/teleop_baseline.png']); close(fig);

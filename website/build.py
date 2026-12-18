@@ -214,7 +214,7 @@ def index(site: dict) -> str:
     <div class="hero-text">
       <p class="eyebrow">{E(pr['location'])}</p>
       <h1>{E(pr['name'])}</h1>
-      <p class="lead">{E(pr['positioning'])}. M1 E3A, Université d'Évry Paris-Saclay.</p>
+      <p class="lead">{E(pr['positioning'])}. M1 E3A, Université Paris-Saclay.</p>
       <p class="objective">{E(pr['objective'])}</p>
       <p class="hero-actions">{''.join(hero_links)}</p>
     </div>

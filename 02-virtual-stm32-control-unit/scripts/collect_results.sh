@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild everything and regenerate every file in results/ (used by `make results` and reproduce.sh).
+# Rebuild everything and regenerate every file in results/ (used by `make results` and run_all.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p results/host results/qemu results/build results/analysis

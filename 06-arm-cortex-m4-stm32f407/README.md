@@ -2,14 +2,11 @@
 
 [![CI](https://github.com/amineakkouche94-am/My-Projects/actions/workflows/06-arm-cortex-m4-stm32f407.yml/badge.svg)](https://github.com/amineakkouche94-am/My-Projects/actions/workflows/06-arm-cortex-m4-stm32f407.yml)
 
-Programming the existing **Arm Cortex-M4F** core of the **STM32F407VG** (STM32F407G-DISC1 board): start-up and memory
-map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts. Built with the **Arm GNU toolchain** and
-verified on three levels: **Unicorn** (instruction set), **QEMU `netduinoplus2`** (STM32F405 SoC model) and a
-**register model** for GPIO.
-
-QEMU's `netduinoplus2` models an **STM32F405** (same Cortex-M4F core, memory map, USART and timer registers as the
-F407). The original lab was done in Keil µVision 5 on an STM32F407G-DISC1 board; this version ports it to the GNU
-toolchain and extends it ([history](docs/history.md), [design limits](docs/limitations.md)).
+Programming the **Arm Cortex-M4F** core of the **STM32F407VG** (STM32F407G-DISC1 board): start-up and memory
+map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts. Every exercise is checked automatically on
+three levels: **instruction set** (Unicorn), **SoC** (QEMU `netduinoplus2`, an STM32F405 model with the same Cortex-M4F
+core, memory map, USART and timer registers as the F407) and a **register model** for GPIO
+([design limits](docs/limitations.md)).
 
 ![gdb-multiarch TUI on the assembly lab running in QEMU: registers, source and the recursive lab_fact frames](docs/figures/gdb_tui_lab_fact.png)
 *gdb-multiarch in TUI mode, attached to QEMU and stopped at the deepest call of the recursive `lab_fact`: registers,
@@ -42,7 +39,7 @@ PASS TIM2 update interrupt ran 5 times
 SEC567_RESULT PASS
 ```
 
-## Reproduce
+## How to run
 ```bash
 sudo apt-get install gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm   # Ubuntu 24.04
 pip install unicorn==2.1.4 pytest
@@ -53,7 +50,7 @@ make report     # LaTeX report
 ## Layout
 ```
 firmware/common        startup (generated from the CMSIS IRQ enum), linker script, minimal SystemInit, semihosting
-firmware/sec1_project  pure-assembly first project (no SystemInit, as in the original lab)
+firmware/sec1_project  pure-assembly first project (reset → main, SystemInit skipped)
 firmware/sec2_assembly lab2.S (17 AAPCS functions) + on-target test runner
 firmware/sec3_gpio     RCC/GPIO register-level LED and button demo
 firmware/sec567_qemu   USART2, SysTick, TIM2 + NVIC demo for QEMU

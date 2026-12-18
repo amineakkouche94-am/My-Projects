@@ -10,7 +10,7 @@ scenarios (nominal, disturbance, six injected faults, warning band, protocol abu
 from the UART stream.
 
 The emulated MCU is QEMU `netduinoplus2`, an STM32F405 model with the same Cortex-M4F core and
-USART2/TIM3/SysTick registers as the F407 ([simulator selection](docs/simulator-selection.md)). The heater,
+USART2/TIM3/SysTick registers as the F407 ([emulated target](docs/simulator-selection.md)). The heater,
 block, sensor and faults are a thermal model with stated parameters; the board procedure is in
 [hardware-bring-up.md](docs/hardware-bring-up.md).
 
@@ -40,7 +40,7 @@ QEMU's gdbstub (right), stops in `tcu_step` and shows the controller regulating 
 
 | Shorted heater switch (scenario `heater_stuck_on`) | Unit-test coverage (gcovr) |
 |---|---|
-| ![Heater stuck on](docs/figures/octave_heater_stuck_on.png) | ![Coverage](docs/figures/gcovr_coverage.png) |
+| ![Heater stuck on](docs/figures/heater_stuck_on.png) | ![Coverage](docs/figures/gcovr_coverage.png) |
 
 *The firmware detects the over-temperature and removes its command, but a shorted switch keeps
 heating the block to 97 °C. Software alone is not a sufficient safety measure; a product adds an
@@ -66,7 +66,7 @@ tests/      unit/ (C, tinytest) + pytest: scenarios, interactive USART2, build c
   `$TCU,…` telemetry at 1 Hz and `$EVT,…` events. Details: [docs/interface.md](docs/interface.md).
 - Diagrams (block, state machine, timing, pin map): [docs/architecture.md](docs/architecture.md).
 
-## Reproduce
+## How to run
 
 Requirements: `gcc`, `gcc-arm-none-eabi` (13.2 used), `qemu-system-arm` (8.2.2 used), Python 3.10+ with pytest,
 plus clang-tidy, cppcheck and gcovr for the analysis targets; GNU Octave (or MATLAB) for the plots.
@@ -95,7 +95,7 @@ Use `arg=interactive` to type commands yourself.
 
 [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Interfaces](docs/interface.md) ·
 [Design decisions](docs/design-decisions.md) · [Verification plan & traceability](docs/verification-plan.md) ·
-[Design limits](docs/limitations.md) · [Simulator selection](docs/simulator-selection.md) ·
+[Design limits](docs/limitations.md) · [Emulated target](docs/simulator-selection.md) ·
 [Board bring-up](docs/hardware-bring-up.md) · [Report (PDF)](report/main.pdf)
 
 ## Reuse

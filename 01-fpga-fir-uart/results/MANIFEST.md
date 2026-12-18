@@ -1,6 +1,6 @@
 # Results manifest — 01-fpga-fir-uart
 
-Generated (UTC): 2026-12-18T02:14:12Z  
+Generated (UTC): 2026-12-18T03:16:10Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
@@ -8,11 +8,7 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 - python: `Python 3.13.18`
 - ghdl: `GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]`
 - yosys: `Yosys 0.33 (git sha1 2584903a060)`
-- arm-none-eabi-gcc: `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009`
-- qemu-system-arm: `QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)`
-- gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
 - xelatex: `XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)`
-- node: `v22.23.5`
 - pytest: `pytest 9.1.1`
 
 ## Files
@@ -39,8 +35,8 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/synth/top_rtl_cells.txt` | 12271 | `d847c1f548eb67fd` |
 | `results/synth/top_xc7_estimate.txt` | 943 | `7cf79d7efe2976f5` |
 | `results/xdc_check.txt` | 77 | `8fff32abd6411279` |
-| `docs/figures/gtkwave_first_sample.png` | 53712 | `f3ccf9a2124d682b` |
-| `docs/figures/gtkwave_two_tone.png` | 29066 | `79d4bd41edd3e8ff` |
-| `docs/figures/octave_freq_response.png` | 60903 | `3c8ace0aa7826a81` |
-| `docs/figures/original_vivado_behavioural_sim.png` | 241546 | `653a4823d51c31bc` |
-| `docs/figures/yosys_datapath_schematic.png` | 325754 | `5468d2117cbe4b08` |
+| `docs/figures/freq_response.png` | 60903 | `3c8ace0aa7826a81` |
+| `docs/figures/rtl_datapath_schematic.png` | 325754 | `5468d2117cbe4b08` |
+| `docs/figures/vivado_behavioural_sim.png` | 241546 | `653a4823d51c31bc` |
+| `docs/figures/wave_first_sample.png` | 53712 | `f3ccf9a2124d682b` |
+| `docs/figures/wave_two_tone.png` | 29066 | `79d4bd41edd3e8ff` |

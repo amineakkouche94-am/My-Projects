@@ -2,7 +2,7 @@
 \reporttitle{Virtual Commissioning of a Two-Tank Transfer Unit}
 \reportsubtitle{An IEC 61131-3 program (Structured Text and SFC) in the OpenPLC v3 runtime, a Modbus TCP remote I/O station with a process model, an HMI, and 18 acceptance scenarios run against the live runtime}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report \textbullet\ commissioning style}
 \reportversion{1.0}
 \reportdate{December 2026}
@@ -295,7 +295,7 @@ second cycle followed, then an operator STOP. The HMI level words matched the mo
 heartbeat counted \NScanRate{} scans per second.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.84\linewidth]{../docs/figures/octave_auto_cycle.png}
+\includegraphics[width=0.84\linewidth]{../docs/figures/auto_cycle.png}
 \caption{S01: levels, active SFC step and field outputs, from the scenario's \texttt{timeline.csv}.}
 \end{figure}
 
@@ -318,14 +318,14 @@ S02). The dry-run interlock IL1 stopped it at \NILOne\,\% in T-101 (S03). The se
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\linewidth]{../docs/figures/octave_estop.png}
+\includegraphics[width=0.82\linewidth]{../docs/figures/estop.png}
 \caption{S06: E-stop during transfer. The hardwired chain removes pump power, the PLC trips and latches, and
 nothing restarts until RESET and START.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\linewidth]{../docs/figures/octave_comm_loss.png}
+\includegraphics[width=0.82\linewidth]{../docs/figures/comm_loss.png}
 \caption{S07: loss of the PLC to remote I/O link. Both watchdogs act in about 1\,s; the COMM trip stays latched
 after the link returns.}
 \end{figure}
@@ -335,13 +335,13 @@ level, so neither the sequence nor IL3 stops the pump. The independent switch LS
 peaked at \NLshhPeak\,\% and nothing spilled. The disagreement between switch and transmitter then latched a trip.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/octave_lshh_backup.png}
+\includegraphics[width=0.8\linewidth]{../docs/figures/lshh_backup.png}
 \caption{S14: a frozen transmitter near the top, caught by the independent high-high switch.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_latency.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/latency.png}
 \caption{Detection and reaction times, primary run, with the configured timer and the acceptance bound.}
 \end{figure}
 
@@ -458,9 +458,9 @@ P-7 & Repeat the acceptance tests on the target PLC and real I/O, with real wiri
 \end{itemize}
 The full list (L-1 to L-12) is in \texttt{docs/limitations.md}.
 
-\section{Reproduce}
+\section{Running the checks}
 Linux, Python 3.10 or later with pymodbus \NPymodbus, pytest and Matplotlib. \texttt{tools/build\_openplc.sh}
-fetches OpenPLC at the pinned commit and builds it (its install script needs root). Then \texttt{./reproduce.sh}
+fetches OpenPLC at the pinned commit and builds it (its install script needs root). Then \texttt{./run\_all.sh}
 runs lint, the \NTests{} tests, the 18 scenarios with the packet capture, the F-1 reproduction, the mbpoll check,
 the HMI screenshots (Node.js and Playwright, optional), the figures, the manifest and this report.
 \file{results/MANIFEST.json} lists the SHA-256 of every result file. Python \NPython{} was used.

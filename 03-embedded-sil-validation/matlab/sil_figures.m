@@ -37,7 +37,7 @@ mark(550, 'F-1: slow approach from above', 0.05);
 subplot(3,1,3); plot(T.t_s, T.duty_cmd, 'Color', blue); hold on; grid on;
 plot(T.t_s, T.integral, 'LineWidth', 1.4, 'Color', green); ylim([-0.05 1.12]); xlim([0 max(T.t_s)]);
 ylabel('Fraction of full power'); xlabel('Time (s)'); legend({'duty command', 'PI integral term'}, 'location', 'northeast'); legend boxoff;
-save_fig(fig, 'octave_tracking');
+save_fig(fig, 'tracking');
 
 % 2. fault detection, four scenarios
 P = {'sensor_dropout_persistent', 195, 206, 'Conversions stop at 200 s -> STALE', 200;
@@ -58,7 +58,7 @@ for k = 1:rows(P)
   end
   if k == 1, ylim([43.5 46.5]); legend({'block (plant model)', 'filtered reading'}, 'location', 'southwest'); legend boxoff; end
 end
-save_fig(fig, 'octave_faults');
+save_fig(fig, 'faults');
 
 % 3. frozen reading while regulating (not detected)
 T = trace('sensor_stuck_regulating');
@@ -68,7 +68,7 @@ plot(T.t_s(m), T.ambient_c(m), 'Color', green, 'LineWidth', 1.1);
 title('Reading frozen at 300 s while regulating, ambient -10 K at 400 s: not detected'); xlabel('Time (s)');
 mark(300, 'sensor frozen', 0.5); mark(400, 'ambient 25 -> 15 ^{\circ}C', 0.62);
 legend({'block (plant model)', 'filtered reading', 'setpoint', 'ambient (model input)'}, 'location', 'east'); legend boxoff;
-save_fig(fig, 'octave_stuck_regulating');
+save_fig(fig, 'stuck_regulating');
 
 % 4. one-at-a-time sensitivity (tornado)
 fid = fopen('results/sensitivity/oat.csv'); fgetl(fid);
@@ -94,7 +94,7 @@ for s = 1:2
 end
 subplot(1,2,1); xlim([40 165]); title('One-at-a-time variation (blue: low, orange: high factor)');
 subplot(1,2,2); xlim([0.9 2.2]);
-save_fig(fig, 'octave_tornado');
+save_fig(fig, 'tornado');
 
 % 5. false-alarm time of the rate check under noise
 N = dlmread('results/sensitivity/noise_false_alarm.csv', ',', 1, 0);
@@ -105,7 +105,7 @@ h = errorbar(N(:,1), N(:,5), N(:,6), 'o'); set(h, 'Color', orange, 'MarkerFaceCo
 xlabel('Sensor noise (mV RMS), 10 mV = 1 K'); ylabel('Mean time to a false RATE fault (s)');
 title('Rate check (5 K per sample) under white sensor noise');
 legend({'theory: 0.1 s / erfc(5 K / 2\sigma) + 0.1 s', 'SIL: mean of 20 seeds \pm standard error'}, 'location', 'northeast'); legend boxoff;
-save_fig(fig, 'octave_noise_alarm');
+save_fig(fig, 'noise_alarm');
 
 % 6. Monte Carlo
 M = dlmread('results/sensitivity/monte_carlo.csv', ',', 1, 0);
@@ -117,4 +117,4 @@ plot([0.75 1.25], [120 120], 'k--'); text(1.19, 123, 'settling limit 120 s', 'Fo
 xlabel('Loss resistance R_{ba} / nominal'); ylabel('Step settling \pm0.5 K (s)'); xlim([0.78 1.22]);
 title(sprintf('Monte Carlo, %d plants (C, R_{ba} \\pm20 %%, R_{hb} \\pm50 %%, \\tau_s 1-6 s, supply \\pm10 %%, sensor errors)', rows(M)), 'FontSize', 9);
 legend({sprintf('meets REQ-TCU-17 (%d)', sum(ok)), sprintf('does not (%d)', sum(~ok))}, 'location', 'northeast'); legend boxoff;
-save_fig(fig, 'octave_monte_carlo');
+save_fig(fig, 'monte_carlo');

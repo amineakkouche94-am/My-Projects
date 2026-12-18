@@ -13,4 +13,4 @@
 | L-9 | The HMI has an alarm summary, interlock chips, a journal and a stale-data banner; no user management, audit trail, alarm shelving or historian. | Add them in a SCADA package (e.g. WinCC, Ignition) for a production HMI. |
 | L-10 | OpenPLC accept race (F-1) is worked around in the test rig with a connection gap. | Report upstream with the reproduction script; the fix gives each server thread its own copy of the socket number. |
 | L-11 | The CI integration job builds OpenPLC from the pinned commit, then runs the tests and the 18 scenarios (about 6 minutes of real time). | The unit job (lint and 33 tests) gives fast feedback on every push. |
-| L-12 | Packet capture needs tcpdump with CAP_NET_RAW; the HMI screenshots need Node.js with Playwright and Chromium. | `reproduce.sh` skips them when unavailable; the scenario checks do not depend on them. |
+| L-12 | Packet capture needs tcpdump with CAP_NET_RAW; the HMI screenshots need Node.js with Playwright and Chromium. | `run_all.sh` skips them when unavailable; the scenario checks do not depend on them. |

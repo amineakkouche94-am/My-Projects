@@ -27,5 +27,5 @@ subplot(2,1,2);
 plot(f, ph, 'LineWidth', 1.4); grid on;
 xlim([0 fs/2]);
 xlabel('Frequency (Hz)'); ylabel('Phase (degrees)');
-print(fig, '-dpng', '-r130', 'docs/figures/octave_freq_response.png');
+print(fig, '-dpng', '-r130', 'docs/figures/freq_response.png');
 printf('|H(30 Hz)| = %.2f dB, |H(400 Hz)| = %.2f dB\n', H30, H400);

@@ -20,7 +20,7 @@ all: $(addprefix $(B)/,$(addsuffix .elf,$(IMAGES)))
 $(B):
 	mkdir -p $(B)
 
-# Section 1: pure assembly, SystemInit not called (original lab), no C library
+# Section 1: pure assembly, SystemInit not called, no C library
 $(B)/sec1_lab1.elf: $(STARTUP) sec1_project/lab1_main.S | $(B)
 	$(CC) $(ASFLAGS) -DPURE_ASM_LAB $^ $(LDFLAGS) -Wl,-Map=$(B)/sec1_lab1.map -o $@ > $(B)/sec1_lab1.memory.txt
 	$(OBJDUMP) -d -h $@ > $(B)/sec1_lab1.lst

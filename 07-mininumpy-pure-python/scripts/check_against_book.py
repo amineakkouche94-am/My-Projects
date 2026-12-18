@@ -55,7 +55,7 @@ check("BOOK_CONSISTENCY", "moving averages = moving sums / 2", ref["selected_met
       [s / 2 for s in ref["selected_meter_moving_sum_w2"]])
 check("BOOK_CONSISTENCY", "histogram counts sum to the records", ref["records"], sum(ref["histogram_counts_6_bins"]))
 
-# Library behaviour the book reports as measured on the original code (independent of the CSV).
+# Library behaviour the book reports (independent of the CSV).
 from mininum import Array, linalg, statistics  # noqa: E402
 
 offset = [1e12 + k for k in range(1, 6)]
@@ -81,7 +81,7 @@ Array.__getitem__ = original_getitem
 
 # DATA checks: the four EP ENTREE O/AISSA readings were derived from the book's printed values, so the
 # first five DATA rows confirm that the derivation and the pipeline are consistent; they are not an
-# independent validation of the original data.
+# independent validation of the full dataset.
 check("DATA", "selected meter readings 2019-2022 (derived)", derived, r["selected_values"] or None)
 check("DATA", "selected meter total", ref["largest_meter_total_kwh"], r["meter_totals"].get(ref["selected_meter"]))
 ma = r.get("moving_average")
@@ -108,7 +108,7 @@ lines = [f"# Demo numbers versus the companion book ({options.csv.name})", "",
          f"Valid readings in the file: {r['valid']} of {ref['records']}.", "",
          "| Kind | Quantity | Book | This run | Status |", "|---|---|---|---|---|"]
 lines += [f"| {k} | {n} | `{e}` | `{a}` | {s} |" for k, n, e, a, s in rows]
-lines.insert(4, "LIBRARY rows reproduce measurements the book reports for the original code; DATA rows for the "
+lines.insert(4, "LIBRARY rows compare the library with measurements the book reports; DATA rows for the "
                 "selected meter are consistency checks of values derived from the book (not independent).")
 lines.insert(5, "")
 counts = {s: sum(1 for row in rows if row[4] == s) for s in ("MATCH", "MISMATCH", "NOT_COMPUTABLE")}

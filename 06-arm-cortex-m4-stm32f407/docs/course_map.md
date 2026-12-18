@@ -1,11 +1,11 @@
 # Course map — ARM Cortex-M4 / STM32F407 learning path (12 sections)
 
 Work is mapped to the twelve sections of the course with the ST/Arm reference documents (RM0090, PM0214, DS8626,
-UM1472). The original lab report covers Sections 1 and 2 ([history](history.md)).
+UM1472).
 
 | § | Topic | Work in this repository | Verification |
 |---|---|---|---|
-| 1 | Project: target, CMSIS-CORE, startup, memory, build, debug | Own startup (`Stack_Size 0x400`, `Heap_Size 0x200`, `__Vectors`, `Reset_Handler`), linker script with the F407 memory map, footprint comparison with the Keil build | ELF inspection + QEMU reset→main |
+| 1 | Project: target, CMSIS-CORE, startup, memory, build, debug | Own startup (`Stack_Size 0x400`, `Heap_Size 0x200`, `__Vectors`, `Reset_Handler`), linker script with the F407 memory map, footprint read from the ELF | ELF inspection + QEMU reset→main |
 | 2 | ARM architecture: assembly, registers, flags, addressing, reset, subroutines, stack | 17 Thumb-2 functions (`lab2.S`) | 42 on-target checks (QEMU), 51 instruction-level tests (Unicorn) |
 | 3 | GPIO registers | `gpio_led.c`: RCC clock enable, MODER/OTYPER/OSPEEDR/PUPDR, BSRR/IDR; LEDs PD12–15, button PA0 | Unicorn + Python register model (6 tests) |
 | 5 | Timer | `timer_timebase`, `timer_pwm_ccr`; TIM2 update interrupt | Host tests + QEMU |

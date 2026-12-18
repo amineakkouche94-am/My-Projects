@@ -4,7 +4,7 @@
 \reporttitle{Mini NumPy: an Array Library Written by Hand in Pure Python}
 \reportsubtitle{Flat storage, broadcasting, algorithm twins, stable statistics and a fair benchmark}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
@@ -46,7 +46,7 @@ Demo & runs end to end: console report and 4 charts & demo.py\\
 The companion book (\emph{Mini NumPy, line by line}, 44~pages) explains the architecture, every file and
 every function. For each function it gives a card with the line range, the first line of each block, what the
 block does, why it exists and its cost. It names all \TestCount\ test methods and prints the results of the demo and the benchmark.
-The 2026 edition treats the book as a specification:
+The code follows the book as its specification:
 \begin{enumerate}
   \item same modules, function names, signatures, error types and algorithms as the function cards;
   \item tests whose names and intent are the \TestCount\ listed in the book (diffed name by name);
@@ -143,7 +143,7 @@ $M_k=M_{k-1}+(x_k-m_{k-1})(x_k-m_k)$. It returns $M_n/n$ (population, the defaul
 (\texttt{sample=True}). If an intermediate value overflows, the data are divided by their largest magnitude, the
 update is run again, and the result is scaled back. The textbook shortcut $E[x^2]-E[x]^2$ is kept as \texttt{variance\_naive}
 to show why it is unsafe (\cref{fig:welford}). On $10^{12}+\{1,\dots,5\}$ it returns $-134\,217\,728$, exactly the value
-the book reports as measured on the original code, while Welford returns 2.0.
+the book reports, while Welford returns 2.0.
 \begin{figure}[H]\centering
 \includegraphics[width=0.78\linewidth]{../docs/figures/fig_welford.png}
 \caption{Relative error of the two variance formulas on $c+\{1,\dots,5\}$ (true variance 2), computed by
@@ -237,7 +237,7 @@ The \texttt{--full} profile ($10^2$ to $10^6$) took \BenchSeconds~s on the conta
 (CPython 3.13.18, Linux x86\_64).
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\linewidth]{../docs/figures/fig_speedups.png}
-\caption{Speed-ups measured here (\texttt{results/speedups.csv}) next to the values printed in the book (original code, another machine).}
+\caption{Speed-ups measured here (\texttt{results/speedups.csv}) next to the values printed in the book (measured on another machine).}
 \label{fig:speedups}
 \end{figure}
 \begin{figure}[H]\centering
@@ -283,7 +283,7 @@ In total, \BookMatch\ checks match and \BookMismatch\ mismatch.
   \item \textbf{Next improvements:} views instead of copies, compact numeric storage (\texttt{array} module), and more broadcasting rules.
 \end{itemize}
 
-\section{Reproduce}
+\section{Running the checks}
 \begin{lstlisting}[language=bash,numbers=none]
 make all              # 73 tests, demo, book check, mutation check, wheel check, figures, manifest
 make benchmark-full   # about 3 minutes
@@ -292,19 +292,4 @@ make report           # this PDF (XeLaTeX)
 Every number in this report is read from \texttt{results/} by \texttt{scripts/gen\_report\_numbers.py}. SHA-256 hashes of the
 result files are in \texttt{results/MANIFEST.md}. A GitHub Actions workflow runs the tests on Python 3.10--3.13.
 
-\appendix
-\section{File origin}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}l Y@{}}
-\toprule
-\headrow \thead{Files} & \thead{Origin}\\
-\midrule
-\texttt{mininum/*.py}, \texttt{tests/*.py} & 2026 edition, written from the function cards and test list of the companion book\\
-\texttt{examples/demo.py}, \texttt{benchmarks/benchmark.py} & Same steps and benchmark families as the book; demo split into \texttt{compute()} and \texttt{main()}\\
-\texttt{examples/boumerdes\_consumption.csv} & 4 values derived from the book, 16 blank (\texttt{examples/DATA.md})\\
-\texttt{scripts/*} & Written for this edition (checks, figures, packaging, mutation)\\
-\texttt{results/*} & Produced by the scripts above; hashes in \texttt{results/MANIFEST.md}\\
-\bottomrule
-\end{tabularx}
-\end{center}
 \end{document}

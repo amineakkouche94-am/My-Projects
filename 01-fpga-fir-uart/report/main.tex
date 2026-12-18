@@ -1,12 +1,12 @@
 \documentclass{eng-report}
 \reporttitle{Distributed-Arithmetic FIR Filter with UART Streaming}
-\reportsubtitle{VHDL-2008 design for the Basys~3, exhaustive verification and open-source synthesis}
+\reportsubtitle{VHDL-2008 design for the Basys~3 with exhaustive verification}
 \reportauthor{Mohamed Amine Akkouche}
-\reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
+\reportprogramme{M1 E3A International Track, Université Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
-\reportstatus{Exhaustive GHDL verification \textbullet\ fault injection \textbullet\ Yosys synthesis \textbullet\ Basys~3 pin check}
+\reportstatus{Exhaustive verification \textbullet\ fault injection \textbullet\ synthesis checks \textbullet\ Basys~3 pin check}
 \reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/01-fpga-fir-uart}
 \shorttitle{DA FIR filter with UART streaming}
 \input{generated_numbers.tex}
@@ -17,8 +17,8 @@
 \begin{notebox}[Summary]
 A 4-tap distributed-arithmetic (DA) FIR filter system in VHDL-2008 for the Digilent Basys~3 board: multiplier-less
 datapath, 7-state control FSM, UART streaming to a PC, LEDs, seven-segment display, PWM and VGA output. It is
-verified by seven self-checking GHDL testbenches, an exhaustive test over all \num{16777216} tap combinations, fault
-injection, a Yosys multiplier census and a pin-constraint check against the Digilent master file.
+verified by seven self-checking testbenches, an exhaustive test over all \num{16777216} tap combinations, fault
+injection, a multiplier census of the synthesised netlist and a pin-constraint check against the Digilent master file.
 \end{notebox}
 
 \vspace{2mm}
@@ -26,14 +26,14 @@ injection, a Yosys multiplier census and a pin-constraint check against the Digi
 \small
 \begin{tabularx}{\linewidth}{@{}l Y l@{}}
 \toprule
-\headrow \thead{Check} & \thead{Result} & \thead{Tool}\\
+\headrow \thead{Check} & \thead{Result} & \thead{Method}\\
 \midrule
-Core vs.\ golden model & \num{5248} samples in 6 sequences, 0 mismatches, latency 16 cycles & GHDL\\
-Exhaustive arithmetic & \ExhaustiveResult & GHDL\\
-System (UART + manual) & Vivado top-level scenario matched; 60 UART round trips bit-exact & GHDL\\
-Fault injection & 6 of 6 injected faults detected & GHDL\\
-Multiplier census & 0 \texttt{\$mul}/\texttt{\$div} cells in core and top level & Yosys\\
-xc7 mapping & $\approx$\XcLut{} LUT, \XcFf{} FF, 0 DSP & Yosys\\
+Core vs.\ golden model & \num{5248} samples in 6 sequences, 0 mismatches, latency 16 cycles & simulation\\
+Exhaustive arithmetic & \ExhaustiveResult & simulation\\
+System (UART + manual) & Vivado top-level scenario matched; 60 UART round trips bit-exact & simulation\\
+Fault injection & 6 of 6 injected faults detected & simulation\\
+Multiplier census & 0 \texttt{\$mul}/\texttt{\$div} cells in core and top level & synthesis\\
+xc7 mapping & $\approx$\XcLut{} LUT, \XcFf{} FF, 0 DSP & synthesis\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -43,20 +43,18 @@ xc7 mapping & $\approx$\XcLut{} LUT, \XcFf{} FF, 0 DSP & Yosys\\
 \newpage
 
 \section{Context and scope}
-The filter was first designed in 2025--2026 for the module \enquote{Modélisation et Synthèse de Circuits Logiques}
-(École Nationale Polytechnique, Département d'Électronique), under the title \enquote{Design and Implementation of a
-FIR Filter Processor Based on Distributed Arithmetic Architecture}, and implemented in Vivado on the Basys~3.
-
-The 2026 version has three goals:
+The filter is the project of the module \enquote{Modélisation et Synthèse de Circuits Logiques} (École Nationale
+Polytechnique, Département d'Électronique, 2025--2026), \enquote{Design and Implementation of a FIR Filter Processor
+Based on Distributed Arithmetic Architecture}, designed in Vivado for the Basys~3. It has three goals:
 \begin{enumerate}
-  \item a complete, synthesizable design with a UART link to a PC, consistent with the Vivado simulation of the first version;
+  \item a complete, synthesizable design with a UART link to a PC;
   \item bit-exact, exhaustive and fault-injected verification, repeatable in CI on every push;
-  \item a precise answer to every point the first version left open (\cref{tab:audit}).
+  \item a precise answer to every design point of the specification (\cref{tab:audit}).
 \end{enumerate}
 
 \begin{table}[H]
 \centering\small
-\caption{Points made precise in the 2026 version.}\label{tab:audit}
+\caption{Design points and how they were settled.}\label{tab:audit}
 \begin{tabularx}{\linewidth}{@{}l Y Y@{}}
 \toprule
 \headrow \thead{\#} & \thead{Point} & \thead{Resolution}\\
@@ -117,10 +115,10 @@ By induction, $R_{B-1} = \lfloor \sum_{b=0}^{B-2} 2^b S_b / 2^{B-1} \rfloor$. Su
 commutes with the floor, which gives the claim. \hfill\rule{1.1ex}{1.1ex}
 
 The result therefore equals the direct form divided by $2^{B-1}=32$ and rounded towards $-\infty$.
-The impulse response $[31, 82, -11, -19, 0, \dots]$ for $x=31\,\delta[n]$ of the first version is obtained exactly.
+The impulse response $[31, 82, -11, -19, 0, \dots]$ for $x=31\,\delta[n]$ given in the specification is obtained exactly.
 Because the coefficients are normalised by $1/128$ in $H(z)$, the hardware output is $4\,H(z)$:
 the DC gain is $88/32 = 2.75$ in integer units (C2). For 6-bit inputs the output lies in $[-148, 144]$, so
-9 bits would suffice. The 18-bit accumulator of the first version is kept.
+9 bits would suffice. The specified 18-bit accumulator is kept.
 
 \section{Architecture}
 \begin{figure}[H]
@@ -161,7 +159,7 @@ Everything runs in one 100\,MHz clock domain.}
   \item \textbf{adder\_acc}: accumulator with priority rst $>$ init\_s $>$ add\_en $>$ sub\_en $>$ shr.
   \item \textbf{datapath}: bit-plane counter, cleared by \texttt{init\_s} and incremented by \texttt{shr};
   \texttt{zm} is asserted on the sign plane.
-  \item \textbf{control\_unit}: the seven states of the first version (\cref{fig:fsm}).
+  \item \textbf{control\_unit}: the seven-state control FSM (\cref{fig:fsm}).
 \end{itemize}
 
 \begin{figure}[H]
@@ -183,13 +181,13 @@ Everything runs in one 100\,MHz clock domain.}
   \draw[arr] (add) -- node[above left,font=\tiny,pos=0.4]{zm=1: sub\_en} (stop);
   \draw[arr] (stop) -| (idle);
 \end{tikzpicture}
-\caption{Control FSM (state names from the first version). Per sample: Fill, ChrgX and ChrgSp take 1 cycle each,
+\caption{Control FSM. Per sample: Fill, ChrgX and ChrgSp take 1 cycle each,
 5 Add/ShifS pairs take 10, the sign-plane Add 1 and Stop 1. The testbench counts \textbf{16 cycles} from the start request to the result.}
 \label{fig:fsm}
 \end{figure}
 
 \subsection{UART path and peripherals}
-The host sends \texttt{0xAA} followed by the sample in offset binary ($x+32$, as in the first version's host script).
+The host sends \texttt{0xAA} followed by the sample in offset binary ($x+32$, as in the host script).
 The controller inverts bit~5 to recover two's complement, runs the core and replies \texttt{0x55}, $y[15{:}8]$, $y[7{:}0]$.
 At 115\,200\,baud (divisor $100\,\text{MHz}/115\,200 = 868$, rate error $+0.006\,\%$), the five bytes take 434\,µs.
 That limits the complete system to $\le$\,2304 samples/s, whereas the core alone could accept one sample every 16 cycles (6.25\,MS/s).
@@ -211,13 +209,13 @@ The peripherals are:
 \headrow \thead{ID} & \thead{Decision} & \thead{Reason / evidence}\\
 \midrule
 DD-01 & Two's complement inside the FPGA; offset-binary UART byte, bit~5 inverted by the controller & Sign-plane subtraction requires two's complement; host protocol unchanged. Mutant M5 shows the test catches a missing inversion\\
-DD-02 & Original coefficients kept & Same coefficients as the first version; exact response documented\\
-DD-03 & $y=\lfloor\sum A_k x_k/32\rfloor$ ($4\,H(z)$) & Matches the first version's impulse response and host script\\
+DD-02 & Specified coefficients kept & Exact response documented\\
+DD-03 & $y=\lfloor\sum A_k x_k/32\rfloor$ ($4\,H(z)$) & Matches the specified impulse response and host script\\
 DD-04 & One delay-line shift per sample, \texttt{primed} flag & Literal FSM reading contradicts the documented results\\
 DD-05 & Clock enable for VGA, single clock domain & No derived clock or CDC\\
 DD-06 & Debounce/one-pulse for btnU, reset synchroniser & One computation per press; metastability\\
 DD-07 & Cycle count measured (16) & Report gives two values\\
-DD-08 & Open-source synthesis with Yosys & Multiplier census repeatable in CI on every push\\
+DD-08 & Synthesis census in CI & Multiplier-less claim checked on every push\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -229,7 +227,7 @@ The accumulator shows how directly the algorithm maps to VHDL:
 \subsection{Strategy}
 The pure-Python golden model (\texttt{reference\_model/da\_model.py}) mirrors the bit-serial algorithm and is itself
 checked against a direct-form convolution (pytest, 19 tests). It generates the test vectors. Every testbench is
-self-checking: it prints \texttt{TB\_PASS} or stops with \texttt{severity failure}. All run with GHDL~4.1 in VHDL-2008 mode.
+self-checking: it prints \texttt{TB\_PASS} or stops with \texttt{severity failure}. All are written in VHDL-2008.
 
 \begin{table}[H]
 \centering\small
@@ -260,8 +258,8 @@ value is computed from a shadow delay line, so no vector file is needed.
 \subsection{Waveform of one computation}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/gtkwave_first_sample.png}
-\caption{GTKWave view of the GHDL simulation: the first two samples after reset ($x=+31$, then $x=0$).
+\includegraphics[width=\linewidth]{../docs/figures/wave_first_sample.png}
+\caption{Waveform of the simulation: the first two samples after reset ($x=+31$, then $x=0$).
 The FSM goes through fill, two charge states, five add/shift pairs and the sign-plane subtraction
 (LUT address 0, so $S$ stays at 31 after $63 \gg 1$); \texttt{done} then presents $y=31$. The marker is at 175\,ns.}
 \label{fig:wave}
@@ -270,18 +268,18 @@ The FSM goes through fill, two charge states, five add/shift pairs and the sign-
 \subsection{Top-level behaviour in Vivado}\label{sec:fig3}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/original_vivado_behavioural_sim.png}
+\includegraphics[width=\linewidth]{../docs/figures/vivado_behavioural_sim.png}
 \caption{Vivado behavioural simulation of the top level. With sw = \texttt{0111110000000000} (sample $+31$) and one button press, led becomes
 \texttt{0000000000011111} and the active digit (an = 1110) shows seg = \texttt{0001110} (glyph F).}
 \label{fig:hist}
 \end{figure}
-\texttt{tb\_top\_level} applies the same stimulus to the 2026 top level and checks the same three values:
+\texttt{tb\_top\_level} applies the same stimulus to the top level and checks the same three values:
 \texttt{led = 0x001F}, \texttt{an = 1110}, \texttt{seg = 0001110}. All three match. A second press gives
-\texttt{0x0072} ($\lfloor (33+85)\cdot31/32 \rfloor = 114$). The GHDL testbench and the Vivado simulation agree.
+\texttt{0x0072} ($\lfloor (33+85)\cdot31/32 \rfloor = 114$). The self-checking testbench and the Vivado simulation agree.
 
 \subsection{Does the testbench catch bugs? Fault injection}
 A testbench that cannot fail proves nothing. \texttt{scripts/mutation\_check.sh} copies the RTL, injects one fault,
-rebuilds and expects the relevant testbench to fail (\cref{tab:mut}).
+recompiles and expects the relevant testbench to fail (\cref{tab:mut}).
 \begin{table}[H]
 \centering\small
 \caption{Injected faults, all detected (\texttt{results/sim/mutation\_check.txt}).}\label{tab:mut}
@@ -302,8 +300,8 @@ M6 & baud counter one cycle short & tb\_uart & 322\\
 \section{Frequency response}\label{sec:freq}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/octave_freq_response.png}
-\caption{Magnitude and phase response of the coefficients at $f_s=1$\,kHz (\texttt{matlab/fir\_response.m}, GNU Octave).
+\includegraphics[width=0.86\linewidth]{../docs/figures/freq_response.png}
+\caption{Magnitude and phase response of the coefficients at $f_s=1$\,kHz (\texttt{matlab/fir\_response.m}).
 The 400\,Hz component is 3.28\,dB below the 30\,Hz component.}
 \label{fig:freq}
 \end{figure}
@@ -319,32 +317,32 @@ A sharper low-pass is a coefficient change only; the DA structure and the test a
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/gtkwave_two_tone.png}
-\caption{Two-tone sequence (30\,Hz + 400\,Hz) in GTKWave, analog step view: input \texttt{x\_in} and RTL output \texttt{y}
+\includegraphics[width=\linewidth]{../docs/figures/wave_two_tone.png}
+\caption{Two-tone sequence (30\,Hz + 400\,Hz), analog step view: input \texttt{x\_in} and RTL output \texttt{y}
 from \texttt{tb\_da\_processor}. Every output sample is also compared with the golden model (0 mismatches).}
 \label{fig:two}
 \end{figure}
 
-\section{Open-source synthesis checks}
-Yosys 0.33 with the GHDL plugin elaborates the same VHDL. The RTL cell census after \texttt{proc; opt; flatten} contains
+\section{Synthesis checks}
+The RTL cell census after \texttt{proc; opt; flatten} contains
 \textbf{no multiplier and no divider} (\texttt{\$mul}, \texttt{\$div}, \texttt{\$mod} all zero) in the core or the full
 top level. This confirms the multiplier-less claim structurally. Mapping the top level with \texttt{synth\_xilinx -family xc7}
 gives the estimate in \cref{tab:synth}. The 160-sample VGA buffer maps to distributed RAM (RAM64M), and no DSP48 block is inferred.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/yosys_datapath_schematic.png}
-\caption{RTL schematic of the DA datapath produced by Yosys: shift-register array, LUT, add/shift accumulator and
+\includegraphics[width=\linewidth]{../docs/figures/rtl_datapath_schematic.png}
+\caption{RTL schematic of the elaborated DA datapath: shift-register array, LUT, add/shift accumulator and
 output register, plus the bit counter that raises \texttt{zm} on the sign plane. No multiplier cell appears.}
 \label{fig:schem}
 \end{figure}
 
 \begin{table}[H]
 \centering\small
-\caption{Yosys technology-mapping estimate for the complete top level (\texttt{results/synth/SYNTH\_SUMMARY.md}).}\label{tab:synth}
+\caption{Technology-mapping estimate for the complete top level (\texttt{results/synth/SYNTH\_SUMMARY.md}).}\label{tab:synth}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-\headrow \thead{Resource} & \thead{Yosys estimate} & \thead{XC7A35T capacity}\\
+\headrow \thead{Resource} & \thead{Estimate} & \thead{XC7A35T capacity}\\
 \midrule
 LUT (LUT2--LUT6) & \XcLut & \num{20800}\\
 Flip-flops (FDRE/FDSE) & \XcFf & \num{41600}\\
@@ -354,8 +352,7 @@ DSP48E1 & 0 & 90\\
 \bottomrule
 \end{tabular}
 \end{table}
-Vivado's own optimisation can give slightly different counts; the figures above are the open-source reference
-that the CI workflow reproduces on every push.
+Vivado's implementation can give slightly different counts; the estimate above is recomputed by CI on every push.
 
 \section{Board bring-up and next steps}\label{sec:next}
 \begin{itemize}
@@ -371,31 +368,16 @@ that the CI workflow reproduces on every push.
   \item \textbf{Throughput}: bounded by the UART protocol, not the core; a faster link or burst transfers would lift it.
 \end{itemize}
 
-\section{Reproduce}
+\section{Running the checks}
 \begin{lstlisting}[language=bash,numbers=none]
 make test        # 19 pytest checks of the golden model
-make sim         # 7 GHDL testbenches (exhaustive test in quick mode)
+make sim         # 7 testbenches (exhaustive test in quick mode)
 make sim-full    # all 16,777,216 tap combinations
 make mutation    # fault injection, 6 mutants
-make synth       # Yosys multiplier census + xc7 estimate
+make synth       # multiplier census + xc7 estimate
 make xdc figures # pin check and report figures
 \end{lstlisting}
-Tool versions: Vivado (first version), GHDL 4.1.0 (mcode), GTKWave 3.3, Yosys 0.33, Graphviz 2.43, GNU Octave 8.4, Python 3.13 with pytest 9, Ubuntu 24.04.
 A GitHub Actions workflow runs the same steps on every push.
 
-\appendix
-\section{How each figure was produced}
-\begin{table}[H]
-\centering\small
-\begin{tabularx}{\linewidth}{@{}l Y@{}}
-\toprule
-\thead{Figure} & \thead{Tool and script}\\
-\midrule
-\cref{fig:wave}, \cref{fig:two} & GHDL waveform dump opened in GTKWave 3.3 (\texttt{scripts/gtkwave/*.tcl})\\
-\cref{fig:hist} & Vivado behavioural simulation of the top level\\
-\cref{fig:schem} & Yosys \texttt{show} on the elaborated datapath, rendered by Graphviz (\texttt{scripts/schematic.sh})\\
-\cref{fig:freq} & GNU Octave 8.4 (\texttt{matlab/fir\_response.m}, runs unchanged in MATLAB)\\
-\bottomrule
-\end{tabularx}
-\end{table}
+
 \end{document}

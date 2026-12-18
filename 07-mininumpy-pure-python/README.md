@@ -9,8 +9,8 @@ numbers for Matplotlib. NumPy is never imported. Every optimised algorithm has a
 benchmark measures the gain.
 
 The project was written for the M1 programming course (option A: NumPy forbidden) and is documented in a 44-page
-companion book. The 2026 edition adds fault injection, packaging checks and CI, and checks every measurement the
-book reports ([history](docs/history.md)).
+companion book. Fault injection, packaging checks and CI run on every push, and every measurement the book reports
+is checked automatically.
 
 ## Results (all produced in this project; see [`results/`](results/))
 
@@ -20,13 +20,13 @@ book reports ([history](docs/history.md)).
 | Python versions | 3.10, 3.11, 3.12, 3.13: all pass (1 renderer test skipped where Matplotlib is absent) |
 | Fault injection | **10 / 10** injected faults detected by the suite |
 | Packaging | wheel `mininum-1.0.0-py3-none-any.whl` builds, installs in a fresh venv, and the 73 tests pass against the installed copy; NumPy not imported |
-| Agreement with the book | 17 checks match, 0 mismatch; 10 more need the full demo dataset ([`results/book_check.md`](results/book_check.md), [`examples/DATA.md`](examples/DATA.md)). Exact reproductions: `variance_naive(10¹² + {1..5}) = −134 217 728`, and 8 192 vs 4 352 `Array` index calls in `matmul` vs `matmul_ikj` at n = 16 |
+| Agreement with the book | 17 checks match, 0 mismatch; 10 more need the full demo dataset ([`results/book_check.md`](results/book_check.md), [`examples/DATA.md`](examples/DATA.md)). Exact matches: `variance_naive(10¹² + {1..5}) = −134 217 728`, and 8 192 vs 4 352 `Array` index calls in `matmul` vs `matmul_ikj` at n = 16 |
 | Benchmark (`--full`, this machine) | speed-ups over the naive twin: pair sum **243×** (n = 1 000), moving sum **101×** (n = 10⁴), duplicates **31×**, range sums **26×**, merge vs bubble sort **25×**, matrix ikj vs ijk **1.8×** (64 × 64) |
 
 ![speed-ups](docs/figures/fig_speedups.png)
 
-The book's speed-ups (467×, 161×, 25×, 21×, 19×, 1.9×) were measured with the original code on another machine.
-The same ordering and orders of magnitude are reproduced; the seconds are not comparable.
+The book's speed-ups (467×, 161×, 25×, 21×, 19×, 1.9×) were measured on another machine. The ordering and the
+orders of magnitude agree; the seconds are not comparable.
 
 ## Quick start
 ```bash
@@ -54,10 +54,10 @@ a.mean(axis=0)                      # Array([2.5, 3.5, 4.5], shape=(3,))
 | users | `tests/`, `examples/demo.py`, `benchmarks/benchmark.py` | |
 
 Read next: [`docs/architecture.md`](docs/architecture.md), [`docs/api.md`](docs/api.md) (generated from the code),
-[`docs/design-decisions.md`](docs/design-decisions.md), [`docs/history.md`](docs/history.md),
+[`docs/design-decisions.md`](docs/design-decisions.md), [`docs/companion_update_notes.md`](docs/companion_update_notes.md),
 [`docs/limitations.md`](docs/limitations.md) and the report in [`report/`](report/).
 
-## Reproduce everything
+## Run everything
 ```bash
 make all              # tests, demo, book check, mutation check, wheel check, figures, manifest (about 1 min)
 make benchmark-full   # about 3 min

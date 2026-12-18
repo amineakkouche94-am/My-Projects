@@ -25,7 +25,7 @@ resistance ([model](docs/model.md)); the sensitivity studies vary every paramete
 | Noise vs theory | mean time to a false rate trip at 10 mV RMS: theory **246 s**, simulation **259 ± 46 s** (20 seeds); agreement at 12, 15, 20 mV |
 | Tests and static analysis | **90 pytest tests pass**; ruff, cppcheck, `gcc -Werror -Wconversion …`: 0 findings |
 
-![Setpoint profile: slow approach after the cooling step (F-1)](docs/figures/octave_tracking.png)
+![Setpoint profile: slow approach after the cooling step (F-1)](docs/figures/tracking.png)
 
 ## Findings ([details](docs/findings.md))
 
@@ -65,13 +65,13 @@ scenario events ──► harness (integer ms, ZOH) ──► plant (3 nodes, ex
 Why do P2 and P3 give different step results (80 s and 92 s)? P2's plant is a single node. P3 adds the heater
 and sensor lags (`docs/model.md`). With P2's model, the harness reproduces P2's numbers exactly.
 
-## Reproduce
+## How to run
 
 Needs GCC, Python ≥ 3.10 with NumPy, Matplotlib and pytest; ruff and cppcheck for `make lint`;
 XeLaTeX for the report.
 
 ```bash
-./reproduce.sh
+./run_all.sh
 ```
 
 That runs a clean build, the campaign, the sensitivity studies, the tests, lint, the figures, the numbers file

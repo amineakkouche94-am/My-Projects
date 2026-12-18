@@ -1,18 +1,12 @@
 # Results manifest — 07-mininumpy-pure-python
 
-Generated (UTC): 2026-12-18T02:14:13Z  
+Generated (UTC): 2026-12-18T03:16:11Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
 - python: `Python 3.13.18`
-- ghdl: `GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]`
-- yosys: `Yosys 0.33 (git sha1 2584903a060)`
-- arm-none-eabi-gcc: `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009`
-- qemu-system-arm: `QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)`
-- gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
 - xelatex: `XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)`
-- node: `v22.23.5`
 - pytest: `pytest 9.1.1`
 
 ## Files
@@ -35,7 +29,7 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/benchmark_full/benchmark_range_sums.png` | 54682 | `a70816e97fb4d047` |
 | `results/benchmark_full/benchmark_results.csv` | 2727 | `861eba2c3c1f79b6` |
 | `results/benchmark_full/benchmark_sorting.png` | 78864 | `671af1a5b6e2adc4` |
-| `results/book_check.md` | 2826 | `6945ac7483da536b` |
+| `results/book_check.md` | 2819 | `ca58ff5d720405ff` |
 | `results/demo/demo_bar.png` | 34091 | `5d01c7c3be70e84c` |
 | `results/demo/demo_console.txt` | 1829 | `dc643cccd862e0a9` |
 | `results/demo/demo_histogram.png` | 33458 | `b2a08c5b66d79926` |
@@ -47,5 +41,5 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | `results/speedups.csv` | 419 | `2a89fb960d2b9f44` |
 | `results/unittest.txt` | 6379 | `794da149273cbc69` |
 | `docs/figures/fig_runtime_loglog.png` | 210352 | `d8c30579a0e4c65d` |
-| `docs/figures/fig_speedups.png` | 127996 | `8150d042f55c3c63` |
+| `docs/figures/fig_speedups.png` | 124983 | `9f039df27357b765` |
 | `docs/figures/fig_welford.png` | 76485 | `d576f900b7e887b0` |

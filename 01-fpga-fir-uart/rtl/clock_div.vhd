@@ -1,8 +1,7 @@
 -- =============================================================================
 -- clock_div.vhd  --  divide-by-4 pixel-clock ENABLE (25 MHz from 100 MHz)
--- The report lists a "÷4 clock divider for VGA pixel
--- clock". This edition produces a one-cycle clock enable instead of a derived
--- clock (DD-06): everything stays in the 100 MHz domain, avoiding a generated
+-- The ÷4 VGA pixel clock is produced as a one-cycle clock enable rather than a
+-- derived clock (DD-06): everything stays in the 100 MHz domain, avoiding a generated
 -- clock and the associated clock-domain crossing.
 -- =============================================================================
 library ieee;

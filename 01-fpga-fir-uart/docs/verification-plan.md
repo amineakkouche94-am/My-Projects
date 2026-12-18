@@ -1,8 +1,8 @@
 # Verification plan and results
 
 Golden reference: `reference_model/da_model.py` (pure Python, bit-true, cross-checked against a direct-form
-convolution). All testbenches are self-checking (`TB_PASS` / `TB_FAIL`, `severity failure` on error) and run
-with GHDL 4.1 (`--std=08`) through `scripts/run_sim.sh`.
+convolution). All testbenches are VHDL-2008, self-checking (`TB_PASS` / `TB_FAIL`, `severity failure` on error) and run
+through `scripts/run_sim.sh`.
 
 | ID | Level | What is checked | Method | Result |
 |---|---|---|---|---|

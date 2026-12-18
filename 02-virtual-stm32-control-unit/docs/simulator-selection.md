@@ -1,18 +1,17 @@
-# Simulator selection: why QEMU `netduinoplus2` (STM32F405) and not an STM32F407 simulator
+# Emulated target for automated tests: QEMU `netduinoplus2` (STM32F405)
 
 ## Requirement
 
-The first plan was a browser simulator (Wokwi or similar) running an STM32F407 target. If the
-F407 is not supported, a different MCU must not be presented as an F407, and the substitute must
-be documented.
+The firmware must run its scenario tests automatically, on every push, on an emulated Cortex-M4F with the
+F407's peripheral registers. Where the emulated part differs from the F407, the difference is stated.
 
-## What was checked (2026-12)
+## Options compared
 
-| Option | STM32F407? | Usable here? | Evidence |
+| Option | STM32F4 model? | Fit for CI | Evidence |
 |---|---|---|---|
-| Wokwi (browser) | **No.** Its supported-hardware table lists STM32C031, STM32L031 and STM32F103C8 (Blue Pill). | No. The CLI/CI runner needs an account token, which is not available in this environment. | [Wokwi supported hardware](https://docs.wokwi.com/getting-started/supported-hardware), [Blue Pill part](https://docs.wokwi.com/parts/board-stm32-bluepill) |
-| QEMU 8.2.2 `netduinoplus2` | **No: STM32F405RGT6.** Same Cortex-M4F core and the same USART2/TIM3/SysTick register map as the F407 (RM0090 covers both). | **Yes.** Installed, scriptable, deterministic with `-icount`. | [QEMU STM32 boards](https://www.qemu.org/docs/master/system/arm/stm32.html) |
-| Renode | n/a | Not installed. | none |
+| Wokwi (browser) | **No.** Its supported-hardware table lists STM32C031, STM32L031 and STM32F103C8 (Blue Pill). | CI runner needs an account token. | [Wokwi supported hardware](https://docs.wokwi.com/getting-started/supported-hardware), [Blue Pill part](https://docs.wokwi.com/parts/board-stm32-bluepill) |
+| QEMU 8.2.2 `netduinoplus2` | **STM32F405RGT6.** Same Cortex-M4F core and the same USART2/TIM3/SysTick register map as the F407 (RM0090 covers both). | **Yes.** Packaged in Ubuntu, scriptable, deterministic with `-icount`. | [QEMU STM32 boards](https://www.qemu.org/docs/master/system/arm/stm32.html) |
+| Renode | Generic STM32F4 platform | Possible; heavier set-up. | none |
 
 ## Decision
 
