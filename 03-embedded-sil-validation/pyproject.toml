@@ -3,7 +3,7 @@ name = "embedded-sil-validation"
 version = "1.0.0"
 description = "Software-in-the-loop validation of the tcu_core 1.0.0 thermal controller (C) with a Python plant"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24", "matplotlib>=3.6"]
+dependencies = ["numpy>=1.24"]
 license = {text = "MIT"}
 
 [tool.ruff]

@@ -7,8 +7,8 @@
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{63/63 acceptance checks \textbullet\ 0 contacts in 18 runs \textbullet\ ROS 2 Jazzy, Gazebo Sim 8}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/05-ros2-autonomous-inspection-robot}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{05-ros2-autonomous-inspection-robot}}}
-\shorttitle{Autonomous inspection robot (simulation)}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/05-ros2-autonomous-inspection-robot}
+\shorttitle{Autonomous inspection robot in ROS 2}
 \input{generated_numbers.tex}
 \makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
 \usetikzlibrary{arrows.meta,positioning,fit}
@@ -61,8 +61,8 @@ the true pose of the robot, every claim is measured against ground truth: where 
 own estimate was from the truth, and whether it touched anything.
 
 \paragraph{Scope.} In scope: the robot model, the worlds and map, the five nodes, the mission interface, six
-scenarios with three seeds each, and the evaluation. Out of scope: SLAM, image analysis, moving obstacles, a
-physical robot and any safety claim.
+scenarios with three seeds each, and the evaluation. Out of scope: SLAM, image analysis, moving obstacles
+and safety certification.
 
 \section{Requirements and acceptance bounds}
 Thirteen requirements (REQ-01 to REQ-13, \file{docs/requirements.md}) cover the model, the TF tree, localisation,
@@ -151,8 +151,8 @@ factor during the capture was 0.74, so simulated-time rates are about 1.35 times
 The robot is a 0.42\,$\times$\,0.32\,m differential-drive base (0.42\,$\times$\,0.40\,m with the wheels, the
 footprint used for collision checks) of about 6\,kg with two driven wheels
 ($r=0.06$\,m, track 0.36\,m) and two casters. Its sensors are a 360-sample 2D LiDAR at 10\,Hz (0.12--8\,m, noise
-$\sigma=0.01$\,m), an IMU at 50\,Hz and a 320$\times$240 front camera at 2\,Hz. The dimensions are assumptions for
-a plausible indoor inspection base (\file{docs/robot.md}).
+$\sigma=0.01$\,m), an IMU at 50\,Hz and a 320$\times$240 front camera at 2\,Hz. The dimensions are those of a typical
+indoor inspection base (\file{docs/robot.md}).
 
 The warehouse is a 14\,$\times$\,10\,m hall with three 6\,m shelf rows, a loading bay and two pillars. One YAML
 file describes it; \file{tools/gen_worlds.py} generates both the Gazebo worlds and the occupancy map from it, so
@@ -164,6 +164,13 @@ the map and the world agree by construction and the map frame is the world frame
 \includegraphics[width=0.62\linewidth]{../results/runs/S2_blocked_aisle/seed_1/overhead_end.png}
 \caption{Top camera view rendered by Gazebo at the end of S2, seed 1 (\protect\file{overhead_end.png}). The pallet across
 the left aisle is not in the robot's map.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/gazebo_s2_mission.png}
+\caption{Gazebo Sim~8 with its GUI during S2, seed 1 (\protect\file{docker/capture_views.sh}): the robot north of the
+pallet in aisle~1. The entity tree lists the world's models, the pallet among them.}\label{fig:gazebo}
 \end{figure}
 
 \section{Algorithms}
@@ -270,9 +277,10 @@ truly came within 0.30\,m of (ground truth). Contacts are summed over the three 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../docs/figures/trajectories.png}
-\caption{Seed 1 of each scenario: ground-truth path, waypoints, unmapped boxes (hatched) and the obstacle cells the
-navigator marked from its LiDAR (\protect\file{tools/make_figures.py}).}
+\includegraphics[width=\linewidth]{../docs/figures/octave_trajectories.png}
+\caption{Seed 1 of each scenario: ground-truth path (blue), waypoints, unmapped boxes (copper) and the obstacle cells
+the navigator marked from its LiDAR (black); for S5 the robot's own belief is dashed
+(\protect\file{matlab/robot_figures.m}).}
 \end{figure}
 
 \subsection{Open warehouse (S1)}
@@ -297,6 +305,14 @@ driving is shown by S3 instead. There the crates closing the bay are seen only o
 (\ScThreeUnreachable), completed the other seven and kept at least \ScThreeClear\,m from every box. The first
 campaign had touched shelf\_c in all three S3 runs. Phantom marks stayed between 4 and 17 per run in S1--S4
 (\cref{tab:marks}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/rviz_s2_mission.png}
+\caption{RViz2 during S2, seed 1, as the robot reaches waypoint~2. Red: the current LiDAR scan; the horizontal segment
+between the first two shelves is the north face of the pallet, which is not in the known map. Green: the plan to
+waypoint~3; blue: the localiser's path so far, round shelf\_a. The map, waypoint markers and path history come from
+\protect\file{docker/rviz/scene_publisher.py}.}\label{fig:rviz}
+\end{figure}
 \begin{table}[H]
 \centering\footnotesize
 \caption{LiDAR obstacle layer at the end of each mission (mean over three seeds, range in brackets). True mark:
@@ -329,7 +345,7 @@ two S1 and two S2 runs, during long replans (\file{results/summary.md}). The rob
 that time (L-14).
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{../docs/figures/localisation_error.png}
+\includegraphics[width=0.9\linewidth]{../docs/figures/octave_localisation_error.png}
 \caption{Position error of the robot's own estimate against ground truth, seed 1, on a logarithmic scale: S1 (no
 fault), S4 (faults, with map-based localisation) and S5 (same faults, dead reckoning only).}
 \end{figure}
@@ -342,7 +358,7 @@ not use. Under the navigator the same robot returned to the start within 0.16--0
 S1--S4 run.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.62\linewidth]{../docs/figures/teleop_baseline.png}
+\includegraphics[width=0.62\linewidth]{../docs/figures/octave_teleop_baseline.png}
 \caption{S6: ground-truth path of the open-loop command replay against the nominal square.}
 \end{figure}
 

@@ -10,8 +10,12 @@ with replanning, a recovery step and an emergency stop. A mission is a **ROS 2 a
 ROS 2 Jazzy nodes against **Gazebo Sim 8**, in Docker, and every run is judged against the simulator's ground
 truth with acceptance bounds written down before the campaign.
 
-Runs use Docker containers (`osrf/ros:jazzy-desktop-full`, Gazebo headless with software rendering) on a 4-vCPU
-machine without a GPU, one fresh container per run.
+Each run uses a fresh Docker container (`osrf/ros:jazzy-desktop-full`, Gazebo headless) on a 4-vCPU machine.
+
+![RViz2 during scenario S2: map, LiDAR scan, planned path, travelled path and waypoints](docs/figures/rviz_s2_mission.png)
+*RViz2 during scenario S2 (seed 1) at waypoint 2: the known map, the LiDAR scan in red (the horizontal line between
+the first two shelves is the pallet that is not on the map), the plan in green, the path travelled so far in blue.
+Captured with [`docker/capture_views.sh`](docker/capture_views.sh).*
 
 ## Results (from `results/`, campaign of 2026-12-12)
 
@@ -42,9 +46,15 @@ fixes F-7 to F-11, all 18 runs were repeated with the bounds unchanged.
 Per-run values, every acceptance check and the obstacle-layer diagnostic: [results/summary.md](results/summary.md).
 Bounds and how they were fixed: [docs/requirements.md](docs/requirements.md).
 
-![Seed 1 of each scenario: ground-truth paths, waypoints, unmapped boxes and LiDAR obstacle marks](docs/figures/trajectories.png)
+![Gazebo Sim during the same run: warehouse, shelves, unmapped pallet and robot](docs/figures/gazebo_s2_mission.png)
+*Gazebo Sim 8 at the same moment: the pallet (orange) across aisle 1 exists only in the simulator, not in the map.*
 
-![Localisation error against ground truth: map-based localisation versus dead reckoning under the same faults](docs/figures/localisation_error.png)
+![Seed 1 of each scenario: ground-truth paths, waypoints, unmapped boxes and LiDAR obstacle marks](docs/figures/octave_trajectories.png)
+*Ground-truth paths of seed 1 of every scenario with the waypoints, the unmapped boxes (copper) and the cells the
+robot marked from its LiDAR (black). S5 also shows the robot's own belief (orange, dashed). Plotted by
+[`matlab/robot_figures.m`](matlab/robot_figures.m) from `results/runs/`.*
+
+![Localisation error against ground truth: map-based localisation versus dead reckoning under the same faults](docs/figures/octave_localisation_error.png)
 
 ## Findings during development ([details](docs/findings.md))
 
@@ -121,8 +131,10 @@ CI ([`05-ros2-autonomous-inspection-robot.yml`](../.github/workflows/05-ros2-aut
 
 ```
 src/                 four ROS 2 packages (see above)
-tools/               gen_worlds, run_campaign.sh, analyse_runs, make_figures, report_numbers, write_manifest
-docker/              run_in_container.sh, capture_graph.sh (ROS graph, topic rates, TF tree, versions)
+tools/               gen_worlds, run_campaign.sh, analyse_runs, report_numbers, write_manifest
+matlab/              robot_figures.m: trajectory, localisation and teleop figures from the recorded runs
+docker/              run_in_container.sh, capture_graph.sh (ROS graph, topic rates, TF tree, versions),
+                     capture_views.sh + rviz/ (Gazebo and RViz2 screenshots of a live mission)
 results/runs/        one folder per scenario and seed: timeseries.csv, plans.csv, mission_result.json,
                      metrics.json, obstacles_seen.csv, inspection images, overhead images, launch.log
 results/evidence/    ROS graph, topic rates, TF tree, parameters, software versions

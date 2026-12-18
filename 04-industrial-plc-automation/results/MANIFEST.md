@@ -1,7 +1,7 @@
-# Results manifest — industrial-plc-automation
+# Results manifest — 04-industrial-plc-automation
 
-Generated (UTC): 2026-12-17T17:51:22Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:13Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -13,7 +13,7 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 - gcc: `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
 - xelatex: `XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)`
 - node: `v22.23.5`
-- pytest: `pytest 9.2.0`
+- pytest: `pytest 9.1.1`
 - tcpdump: `tcpdump version 4.99.4`
 - mbpoll: `1.0-0`
 
@@ -323,8 +323,10 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/scenarios/S18_hmi_comm_loss/outcome.json` | 1351 | `4a6a815266fdfd05` |
 | `results/scenarios/S18_hmi_comm_loss/runtime.log` | 2182 | `8a7ccf5f386de830` |
 | `results/scenarios/S18_hmi_comm_loss/timeline.csv` | 8739 | `39efbd36a36a322f` |
-| `docs/figures/fig_auto_cycle.png` | 164248 | `ed86ba9b9fc4f36d` |
-| `docs/figures/fig_comm_loss.png` | 61700 | `85739c8b9fa7cd38` |
-| `docs/figures/fig_estop.png` | 76239 | `e34fcc2d6ac98184` |
-| `docs/figures/fig_latency.png` | 143327 | `85ebe190a2d17f10` |
-| `docs/figures/fig_lshh_backup.png` | 87333 | `7c82ac1cea67f399` |
+| `docs/figures/octave_auto_cycle.png` | 74240 | `ed13c4a11fb1fc09` |
+| `docs/figures/octave_comm_loss.png` | 21087 | `0009b58df444ae01` |
+| `docs/figures/octave_estop.png` | 23826 | `329c34482063d211` |
+| `docs/figures/octave_latency.png` | 43011 | `d50c839616c32e35` |
+| `docs/figures/octave_lshh_backup.png` | 37155 | `17f02529b798fafa` |
+| `docs/figures/openplc_dashboard.png` | 133451 | `fbbf24ce4e094376` |
+| `docs/figures/wireshark_estop.png` | 312938 | `ba685dc23f8aa12b` |

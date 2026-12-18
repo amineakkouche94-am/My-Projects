@@ -28,7 +28,7 @@ HOST := build/host
 FW   := build/fw
 COV  := build/cov
 
-.PHONY: report all host fw test test-unit test-qemu coverage lint format format-check clean
+.PHONY: report all host fw test test-unit test-qemu coverage lint format format-check clean run-qemu debug-qemu
 all: host fw test coverage lint
 
 # ---------------------------------------------------------------- host
@@ -85,6 +85,14 @@ $(FW)/tcu_core_cm4.a: $(CORE_SRC) | $(FW)
 	$(CROSS)ar rcs $@ $(FW)/core_obj/*.o
 	$(SIZE) -t $@ > $(FW)/tcu_core_cm4.size.txt
 
+# ---------------------------------------------------------------- interactive QEMU
+QEMU_RUN = qemu-system-arm -M netduinoplus2 -nographic -monitor none \
+  -semihosting-config enable=on,target=native,arg=tcu,arg=interactive -serial null -serial stdio -kernel $(FW)/tcu_qemu.elf
+run-qemu: $(FW)/tcu_qemu.elf   ## firmware in QEMU; type START, SP 50.5, STATUS, STOP, each ended by Ctrl-J (LF); Ctrl-A X quits
+	$(QEMU_RUN)
+debug-qemu: $(FW)/tcu_qemu.elf ## same, halted at reset with a gdbstub on :1234 (gdb-multiarch $(FW)/tcu_qemu.elf)
+	$(QEMU_RUN) -s -S
+
 # ---------------------------------------------------------------- tests
 test: test-unit test-qemu
 test-unit: $(HOST)/unit_tests
@@ -100,6 +108,9 @@ coverage: | $(COV)
 	gcovr --root . --object-directory $(COV) --filter tcu_core/src --filter app/app.c \
 	  --txt $(COV)/coverage.txt --txt-metric branch --print-summary | tee $(COV)/coverage_summary.txt
 	gcovr --root . --object-directory $(COV) --filter tcu_core/src --filter app/app.c --txt $(COV)/coverage_lines.txt
+	mkdir -p $(COV)/html
+	gcovr --root . --object-directory $(COV) --filter tcu_core/src --filter app/app.c \
+	  --html-details $(COV)/html/index.html --html-title "TCU core: unit-test coverage"
 
 # ---------------------------------------------------------------- static analysis and format
 LINT_SRC := $(CORE_SRC) $(APP_SRC) hal/host/hal_host.c host/tcu_sim.c

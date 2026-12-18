@@ -19,4 +19,4 @@ for sc in $SCENARIOS; do
     echo "$sc seed $seed: $(( $(date +%s) - start )) s wall, start attempts $att, $(tr -d '\n ' < results/runs/$sc/seed_$seed/mission_result.json 2>/dev/null | cut -c1-120)"
   done
 done
-python3 tools/analyse_runs.py > /dev/null && python3 tools/make_figures.py
+python3 tools/analyse_runs.py > /dev/null

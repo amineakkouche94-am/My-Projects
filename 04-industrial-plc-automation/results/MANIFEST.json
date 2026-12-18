@@ -1,7 +1,7 @@
 {
-  "project": "industrial-plc-automation",
-  "generated_utc": "2026-12-17T17:51:22Z",
-  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "project": "04-industrial-plc-automation",
+  "generated_utc": "2026-12-18T02:14:13Z",
+  "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
     "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
@@ -11,7 +11,7 @@
     "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
     "node": "v22.23.5",
-    "pytest": "pytest 9.2.0",
+    "pytest": "pytest 9.1.1",
     "tcpdump": "tcpdump version 4.99.4",
     "mbpoll": "1.0-0"
   },
@@ -1528,29 +1528,39 @@
       "sha256": "39efbd36a36a322f5fd64d929f329256ff5d0d6efee636f8acb14423d75443d4"
     },
     {
-      "path": "docs/figures/fig_auto_cycle.png",
-      "bytes": 164248,
-      "sha256": "ed86ba9b9fc4f36d070a52d38b5ac5bc9fdf9738e3d59dcff0420fd543a5c77e"
+      "path": "docs/figures/octave_auto_cycle.png",
+      "bytes": 74240,
+      "sha256": "ed13c4a11fb1fc099d852047757e97dbd2bbad4ab84eba2f1e78ae742bb6c7be"
     },
     {
-      "path": "docs/figures/fig_comm_loss.png",
-      "bytes": 61700,
-      "sha256": "85739c8b9fa7cd38a125aa64e4c26ed71dd6c17faf56c7a05cdc8ba3e5f585b7"
+      "path": "docs/figures/octave_comm_loss.png",
+      "bytes": 21087,
+      "sha256": "0009b58df444ae01676c87d3667d5e28bd570d8a1b76996e0d2349335d626569"
     },
     {
-      "path": "docs/figures/fig_estop.png",
-      "bytes": 76239,
-      "sha256": "e34fcc2d6ac98184cb1ea878040c2b86b4bf8c20e1267a6d903e26798d568840"
+      "path": "docs/figures/octave_estop.png",
+      "bytes": 23826,
+      "sha256": "329c34482063d211e3d49ed4802eb3310497e2faafbdeb068c57b9b9dcd708e2"
     },
     {
-      "path": "docs/figures/fig_latency.png",
-      "bytes": 143327,
-      "sha256": "85ebe190a2d17f1055d9c6cf9e4a6c21561b590566dbd122339b4fbab7535e06"
+      "path": "docs/figures/octave_latency.png",
+      "bytes": 43011,
+      "sha256": "d50c839616c32e35a2c823e15658c45349f352c0d0b5f7487df4ff6642e0c5bc"
     },
     {
-      "path": "docs/figures/fig_lshh_backup.png",
-      "bytes": 87333,
-      "sha256": "7c82ac1cea67f399d5bcc4aac766d61889c112ddba9ca1f109917c2f74c1d239"
+      "path": "docs/figures/octave_lshh_backup.png",
+      "bytes": 37155,
+      "sha256": "17f02529b798fafab256d4d8636df8cba36e0dea9ab95deb18957bf7ddd9a60d"
+    },
+    {
+      "path": "docs/figures/openplc_dashboard.png",
+      "bytes": 133451,
+      "sha256": "fbbf24ce4e09437696bedd2f137556562641beb08f9a2213b2601fd8910bfe64"
+    },
+    {
+      "path": "docs/figures/wireshark_estop.png",
+      "bytes": 312938,
+      "sha256": "ba685dc23f8aa12b2311c21bd82771f7e44642c980a696653fdcd7688239b85b"
     }
   ]
 }

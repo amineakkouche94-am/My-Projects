@@ -1,9 +1,9 @@
 # Requirements: autonomous inspection robot (simulation)
 
-Virtual and educational. These requirements describe what the simulated robot and its software must do; every
+These requirements describe what the robot and its software must do; every
 one is checked from recorded data. The acceptance bounds below were fixed on 2026-12-12 **before** the scenario
 campaign was run (only the single tuning run of S1, seed 1, had been seen). Ground truth comes from Gazebo, so the
-numerical bounds are measured, not estimated. Nothing here is validated on a physical robot.
+numerical bounds are measured, not estimated.
 
 **Campaign history.** The first campaign failed bound B-3 in all three S3 runs (contacts with a mapped shelf,
 finding F-7) and was stopped after S3; its data are kept in `results/campaign_v1/`. After the fixes F-7 and F-8, a

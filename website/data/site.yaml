@@ -100,14 +100,19 @@ projects:
       file: README.md
       quote: 16,777,216
   figure:
-    src: docs/figures/fig_wave_first_sample.png
-    alt: 'GHDL waveform of the first filtered sample: input sample, LUT address, accumulator steps and output'
-    caption: 'GHDL waveform: the first output sample after 16 clock cycles.'
+    src: docs/figures/gtkwave_first_sample.png
+    alt: 'GTKWave waveform of one sample through the distributed-arithmetic core: FSM state, LUT address, accumulator and
+      output'
+    caption: 'GTKWave: one sample through the core. The FSM walks fill, charge, five add/shift steps and the sign subtraction;
+      y = 31 after 16 clock cycles.'
   figure2:
-    src: docs/figures/fig_freq_response.png
-    alt: Frequency response of the four-tap filter, magnitude in dB against frequency, with the 30 Hz and 400 Hz test tones
-      marked
-    caption: 'Frequency response of the original coefficients: −3.28 dB at 400 Hz relative to 30 Hz.'
+    src: docs/figures/original_vivado_behavioural_sim.png
+    alt: Vivado behavioural simulation of the filter top level with the input sample and the LED output
+    caption: 'Vivado behavioural simulation of the top level: sample +31 gives led = 0x001F.'
+  figure3:
+    src: docs/figures/octave_freq_response.png
+    alt: Magnitude and phase of the four-tap filter computed in Octave, with the 30 Hz and 400 Hz test tones marked
+    caption: 'Frequency response of the coefficients (MATLAB/Octave): −3.28 dB at 400 Hz relative to 30 Hz.'
   architecture: Six-bit samples enter a shift register. Bit b of the four taps forms an address into a 16-entry table of
     partial sums; five add/shift steps and one subtraction for the sign plane give the exact result in 16 cycles. A 7-state
     FSM sequences manual and UART modes; outputs drive LEDs, a seven-segment display, PWM and a VGA trace.
@@ -146,8 +151,13 @@ projects:
       file: README.md
       quote: byte-identical in all 10 scenarios
   figure:
-    src: docs/figures/fig_heater_stuck_on.png
-    alt: 'Plot of block temperature and heater command during a shorted heater switch: the firmware trips at 85 °C and commands
+    src: docs/figures/qemu_gdb_session.png
+    alt: 'Terminal with two panes: firmware telemetry from QEMU on the left, gdb-multiarch stopped in tcu_step on the right'
+    caption: 'Debugging the firmware on QEMU with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step with the
+      controller inputs and outputs (right).'
+  figure2:
+    src: docs/figures/octave_heater_stuck_on.png
+    alt: 'Block temperature and heater command during a shorted heater switch: the firmware trips at 85 °C and commands
       0 percent while the block keeps heating'
     caption: 'Shorted heater switch: the firmware trips at 85 °C and commands 0 %; a product adds an independent hardware
       cut-out.'
@@ -190,10 +200,14 @@ projects:
       file: README.md
       quote: 48 of 52 requirement checks pass
   figure:
-    src: docs/figures/fig_tracking.png
+    src: docs/figures/octave_tracking.png
     alt: Setpoint profile with temperature response showing a slow approach after a cooling step
     caption: 'Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after
       a cooling step is slow.'
+  figure2:
+    src: docs/figures/octave_tornado.png
+    alt: Tornado charts of the step settling time and the disturbance peak when each plant parameter is varied one at a time
+    caption: 'One-at-a-time sensitivity (MATLAB/Octave): the loss resistance moves the settling time most.'
   architecture: The controller sources are vendored by tag and checked by SHA-256, compiled for the host and driven at 10
     Hz by a three-node thermal model, an N-bit ADC sensor model, a PWM heater and scripted disturbances and faults.
   implementation:
@@ -229,13 +243,18 @@ projects:
       file: README.md
       quote: 101.9 ms
   figure:
-    src: docs/figures/fig_estop.png
-    alt: 'Timeline of an emergency stop during a transfer: levels, pump and valve states, the latched trip and the recovery'
-    caption: 'Scenario S06: E-stop during a transfer, latched trip and operator recovery.'
-  figure2:
     src: results/hmi/hmi_03_estop_trip.png
-    alt: Screenshot of the HMI during the E-stop trip with the alarm summary and the tripped pump
-    caption: The live HMI during the E-stop trip (Playwright screenshot).
+    alt: Screenshot of the operator HMI during the E-stop trip with the alarm summary and the tripped pump
+    caption: 'The operator HMI during the E-stop trip: trip latched, pump and XV-102 off, first-out alarm shown until RESET.'
+  figure2:
+    src: docs/figures/openplc_dashboard.png
+    alt: OpenPLC v3 web dashboard showing the TT100 program running and the runtime log
+    caption: 'OpenPLC v3 running plc/tt100.st: the runtime log shows the Modbus link to the remote I/O station.'
+  figure3:
+    src: docs/figures/wireshark_estop.png
+    alt: Wireshark window with the Modbus TCP capture and the decoded discrete-input response that carries the E-stop
+    caption: 'Wireshark: the Modbus TCP response that carries the E-stop (frame 230), then the coil writes that switch the
+      process outputs off.'
   architecture: Supervision and outputs in Structured Text, the transfer sequence in SFC, compiled by MatIEC and executed
     by OpenPLC v3 at 50 scans/s. The PLC is Modbus TCP master of a remote I/O station that carries the process model and
     server for the HMI. Interlocks act in every mode through a request/grant structure.
@@ -274,16 +293,21 @@ projects:
       file: README.md
       quote: 63 of 63 acceptance checks pass and no run touched anything (18 runs)
   figure:
-    src: docs/figures/trajectories.png
+    src: docs/figures/rviz_s2_mission.png
+    alt: 'RViz2 window: warehouse map, robot model, red LiDAR points, green planned path, blue travelled path and numbered
+      waypoints'
+    caption: 'RViz2 during scenario S2: known map, LiDAR scan (red), planned path (green), path travelled so far (blue) and
+      the eight waypoints.'
+  figure2:
+    src: docs/figures/gazebo_s2_mission.png
+    alt: Gazebo Sim window with the warehouse, its shelves, the unmapped pallet and the robot
+    caption: 'Gazebo Sim 8 during the same run: the pallet across aisle 1 is not in the robot''s map.'
+  figure3:
+    src: docs/figures/octave_trajectories.png
     alt: Six warehouse maps with the robot's ground-truth path, numbered waypoints, unmapped obstacles and the obstacle
       cells the robot marked from its LiDAR
-    caption: 'Seed 1 of each scenario: ground-truth paths, waypoints, unmapped obstacles (hatched) and LiDAR obstacle marks.'
-  figure2:
-    src: docs/figures/localisation_error.png
-    alt: 'Localisation error over time for three runs: two with map-based localisation staying low and one dead-reckoning
-      run growing'
-    caption: 'Localisation error against ground truth: map-based localisation versus dead reckoning under the same odometry
-      faults.'
+    caption: 'Seed 1 of each scenario (MATLAB/Octave from the recorded runs): ground-truth paths, waypoints, unmapped
+      obstacles and LiDAR obstacle marks.'
   architecture: 'Gazebo Sim runs headless in a Docker container with a URDF/Xacro robot (LiDAR, IMU, camera). Own ROS 2
     nodes: a localiser (wheel + gyro odometry and Monte Carlo localisation, TF map→odom→base), a navigator (RunMission action,
     A*, pure pursuit, LiDAR obstacle layer, emergency stop), a mission client and a metrics recorder that alone reads ground
@@ -326,10 +350,11 @@ projects:
       file: README.md
       quote: 42/42
   figure:
-    src: SVG_P6
-    alt: 'Diagram of the three verification levels: Unicorn for instructions, QEMU STM32F405 model for peripherals and interrupts,
-      and a register model for GPIO'
-    caption: 'Three verification levels: each one covers what the others do not.'
+    src: docs/figures/gdb_tui_lab_fact.png
+    alt: gdb-multiarch text interface with the register window, the assembly source and the backtrace of the recursive
+      factorial
+    caption: 'gdb-multiarch on QEMU: breakpoint at the base case of the recursive factorial, with the registers and the
+      stacked frames.'
   architecture: A GNU start-up file and linker script reproduce the lab's memory layout (vector table, stack 0x400, heap
     0x200). Seventeen assembly functions, register-level GPIO, TIM2, USART2, SysTick and NVIC demos run on QEMU's STM32F405
     model, on Unicorn and on a Python register model.

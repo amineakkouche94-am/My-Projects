@@ -9,8 +9,8 @@ numbers for Matplotlib. NumPy is never imported. Every optimised algorithm has a
 benchmark measures the gain.
 
 The project was written for the M1 programming course (option A: NumPy forbidden) and is documented in a 44-page
-companion book. This 2026 edition is rebuilt from that book, adds fault injection, packaging checks and CI, and
-reproduces the measurements the book reports ([history](docs/history.md)).
+companion book. The 2026 edition adds fault injection, packaging checks and CI, and checks every measurement the
+book reports ([history](docs/history.md)).
 
 ## Results (all produced in this project; see [`results/`](results/))
 

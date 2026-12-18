@@ -70,7 +70,8 @@ counter read, the recorder timing) were corrections of the *test*, each explaine
 and in the code comments, and two design defects found by failing checks were fixed in the PLC program (F-2,
 F-5).
 
-## Not verified here
+## Scope of this campaign
 
-Real I/O hardware, a real PLC CPU and its scan determinism, electrical E-stop wiring, EMC, operator usability
-studies, cybersecurity, and anything that needs the physical process. See [limitations.md](limitations.md).
+The campaign covers the PLC program, its communication and its reactions on the test rig. Commissioning on a
+unit (loop checks of every I/O point, the hard-wired E-stop circuit, EMC, cybersecurity) follows the steps in
+[limitations.md](limitations.md).

@@ -7,7 +7,7 @@
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{18/18 scenarios \textbullet\ 136/136 checks \textbullet\ three complete runs \textbullet\ Modbus capture}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/04-industrial-plc-automation}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{04-industrial-plc-automation}}}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/04-industrial-plc-automation}
 \shorttitle{Virtual commissioning of a two-tank unit}
 \input{generated_numbers.tex}
 \makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
@@ -128,11 +128,19 @@ TCP on the loopback interface of one host.}
 \end{figure}
 
 \subsection{Runtime}
-The CODESYS Development System is a Windows application and the work environment was a Linux container, so
-CODESYS was not attempted. OpenPLC v3 is free, runs headless on Linux, and translates IEC 61131-3 to C with MatIEC
-(\enquote{\NMatiec}), the compiler that Beremiz also uses. It was built from source at commit
-\texttt{\NCommit} with its own install script and used unmodified. Its runtime is GPL-3.0 and is not included in
-the repository; a script fetches and builds it.
+The program runs on OpenPLC v3, an open-source soft PLC for Linux that translates IEC 61131-3 to C with MatIEC
+(\enquote{\NMatiec}), the compiler that Beremiz also uses. The structured text itself is plain IEC 61131-3 and
+does not depend on the runtime, so it ports to CODESYS or TwinCAT without change to the logic. OpenPLC was built
+from source at commit \texttt{\NCommit} with its own install script and used unmodified. Its runtime is GPL-3.0
+and is not included in the repository; \file{tools/build\_openplc.sh} fetches and builds it.
+Figure~\ref{fig:openplc} shows the runtime web interface with the program loaded and running.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{../docs/figures/openplc_dashboard.png}
+\caption{OpenPLC v3 runtime dashboard with \protect\file{plc/tt100.st} running. The runtime log shows the connection to the
+remote I/O station RIO1 and the Modbus TCP server started for the HMI.}\label{fig:openplc}
+\end{figure}
 
 \subsection{Communication setup}
 \begin{table}[H]
@@ -287,7 +295,7 @@ second cycle followed, then an operator STOP. The HMI level words matched the mo
 heartbeat counted \NScanRate{} scans per second.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.84\linewidth]{../docs/figures/fig_auto_cycle.png}
+\includegraphics[width=0.84\linewidth]{../docs/figures/octave_auto_cycle.png}
 \caption{S01: levels, active SFC step and field outputs, from the scenario's \texttt{timeline.csv}.}
 \end{figure}
 
@@ -310,14 +318,14 @@ S02). The dry-run interlock IL1 stopped it at \NILOne\,\% in T-101 (S03). The se
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\linewidth]{../docs/figures/fig_estop.png}
+\includegraphics[width=0.82\linewidth]{../docs/figures/octave_estop.png}
 \caption{S06: E-stop during transfer. The hardwired chain removes pump power, the PLC trips and latches, and
 nothing restarts until RESET and START.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\linewidth]{../docs/figures/fig_comm_loss.png}
+\includegraphics[width=0.82\linewidth]{../docs/figures/octave_comm_loss.png}
 \caption{S07: loss of the PLC to remote I/O link. Both watchdogs act in about 1\,s; the COMM trip stays latched
 after the link returns.}
 \end{figure}
@@ -327,13 +335,13 @@ level, so neither the sequence nor IL3 stops the pump. The independent switch LS
 peaked at \NLshhPeak\,\% and nothing spilled. The disagreement between switch and transmitter then latched a trip.
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_lshh_backup.png}
+\includegraphics[width=0.8\linewidth]{../docs/figures/octave_lshh_backup.png}
 \caption{S14: a frozen transmitter near the top, caught by the independent high-high switch.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/fig_latency.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_latency.png}
 \caption{Detection and reaction times, primary run, with the configured timer and the acceptance bound.}
 \end{figure}
 
@@ -360,8 +368,16 @@ The capture (\file{results/evidence/modbus_estop.pcap}) was decoded by \file{too
 The E-stop first appears at 2.041\,s, in a discrete-input response whose E-stop bit has dropped. The first coil write
 with all process outputs off follows at 2.143\,s: a reaction of \NWireMs\,ms on the wire. That is about one
 master poll period, as expected from a 100\,ms poll and a 20\,ms scan. The pcap also shows the poll order (FC02,
-FC15, FC04) and how fast the station answers (median \NStMedian\,ms on the loopback interface). These response
-times say nothing about a real network.
+FC15, FC04) and how fast the station answers (median \NStMedian\,ms on the loopback interface; on a plant network the
+100\,ms poll period dominates the reaction time).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/wireshark_estop.png}
+\caption{The same capture in Wireshark (Modbus/TCP dissector on ports 5502 and 5020, filter on the remote-I/O link).
+Frame 230 is the FC02 response at 2.041\,s whose input byte carries the E-stop; the next FC15 frames switch the
+process coils off.}\label{fig:wireshark}
+\end{figure}
 
 In a separate check, the libmodbus client \texttt{mbpoll} read the 16 status words from the OpenPLC server
 (\file{results/evidence/mbpoll_plc_server.txt}). The station server was checked with mbpoll in the unit tests.

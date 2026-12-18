@@ -7,7 +7,7 @@
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{18 scenarios \textbullet\ 55 checks \textbullet\ Monte Carlo on 200 plants \textbullet\ two design findings}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{03-embedded-sil-validation}}}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation}
 \shorttitle{SIL validation of an embedded controller}
 \input{generated_numbers.tex}
 \makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
@@ -235,7 +235,7 @@ gives a peak of \NAmbPeak\,K and recovery in \NAmbRec\,s. A 10\,\% supply drop g
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/fig_tracking.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_tracking.png}
 \caption{Setpoint profile. The heating steps from 25 and 45\,°C settle in \NTrackA\,s and \NTrackB\,s. After the cooling
 step to 40\,°C (shaded) and the following 20\,K step the block approaches slowly: \NTrackC\,s and \NTrackD\,s. The lower
 panel shows why: the integral term stays near its old value while the output is clamped (F-1).}\label{fig:tracking}
@@ -243,7 +243,7 @@ panel shows why: the integral term stays near its old value while the output is 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\linewidth]{../docs/figures/fig_faults.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_faults.png}
 \caption{Four fault scenarios. Thick line: true block temperature (model); thin line: the controller's filtered
 reading. Bottom right: RESET is refused while the sensor is still open, accepted after the repair, and START resumes
 regulation.}\label{fig:faults}
@@ -276,7 +276,7 @@ passes. The proposed fix is a bumpless start (integral initialised to the feed-f
 \subsection{One parameter at a time}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{../docs/figures/fig_tornado.png}
+\includegraphics[width=0.9\linewidth]{../docs/figures/octave_tornado.png}
 \caption{Each parameter is varied alone (labels show the factor). Settling time reacts most to the loss resistance
 $R_{ba}$, the heat capacity and the supply. The disturbance peak stays within its 2\,K limit in every case.}\label{fig:tornado}
 \end{figure}
@@ -292,7 +292,7 @@ The worst overshoot is 0.27\,K, and no fault was raised in 400 runs.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_monte_carlo.png}
+\includegraphics[width=0.8\linewidth]{../docs/figures/octave_monte_carlo.png}
 \caption{Monte Carlo: settling time against the loss resistance. The misses cluster at low $R_{ba}$.}\label{fig:mc}
 \end{figure}
 
@@ -318,7 +318,7 @@ therefore $p = \operatorname{erfc}(L/(2\sigma_T))$, and the mean time to a false
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\linewidth]{../docs/figures/fig_noise_alarm.png}
+\includegraphics[width=0.78\linewidth]{../docs/figures/octave_noise_alarm.png}
 \caption{False-trip time: theory against 20 seeded runs per noise level. At 10\,mV: \NNoiseTenTheory\,s predicted,
 \NNoiseTenSim\,$\pm$\,\NNoiseTenSem\,s simulated.}\label{fig:noise}
 \end{figure}
@@ -332,7 +332,7 @@ occurs in 30 minutes.
 \section{Behaviour that firmware alone cannot make safe}\label{sec:unsafe}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.84\linewidth]{../docs/figures/fig_stuck_regulating.png}
+\includegraphics[width=0.84\linewidth]{../docs/figures/octave_stuck_regulating.png}
 \caption{The reading freezes while the block is at the setpoint. When the ambient then drops, the true temperature
 drifts \NStuckRegDrift\,K below the setpoint and nothing is detected.}\label{fig:stuckreg}
 \end{figure}
@@ -380,7 +380,7 @@ Static & ruff (Python); cppcheck and \texttt{gcc -Wall -Wextra -Wpedantic -Wconv
 
 \section{Reproduce}
 \begin{lstlisting}[language=bash,numbers=none]
-sudo apt-get install gcc make cppcheck python3-numpy python3-matplotlib python3-pytest
+sudo apt-get install gcc make cppcheck python3-numpy python3-pytest
 pipx install ruff
 ./reproduce.sh       # clean build, campaign, studies, tests, lint, figures, numbers, manifest
 make report          # this PDF (XeLaTeX)

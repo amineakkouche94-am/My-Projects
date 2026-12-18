@@ -6,7 +6,7 @@ on a real heater.
 
 ## F-1 Conditional-integration anti-windup holds the integral at the old operating point
 
-**Observed** (`reference_tracking`, `fig_tracking.png`): the 55 → 40 °C cooling step settles in 158 s and the
+**Observed** (`reference_tracking`, `octave_tracking.png`): the 55 → 40 °C cooling step settles in 158 s and the
 40 → 60 °C step in 123 s, against the 120 s target. Worst RMSE 0.44 K against the 0.15 K target. Three requirement
 checks of SIL-REQ-02 fail.
 
@@ -42,9 +42,9 @@ proportional term alone (k_p = 1/15 per K) gives 0.33 duty for a 5 K error, so t
 
 ## Robustness to parameter uncertainty
 
-One-at-a-time variation (`fig_tornado.png`, `results/sensitivity/oat.csv`) and a Monte Carlo study of 200 plants
+One-at-a-time variation (`octave_tornado.png`, `results/sensitivity/oat.csv`) and a Monte Carlo study of 200 plants
 (C ±20 %, R_ba ±20 %, R_hb ±50 %, τ_s 1–6 s, supply ±10 %, sensor noise ≤ 3 mV, offset ±10 mV, gain ±2 %; seed
-2027; `fig_monte_carlo.png`):
+2027; `octave_monte_carlo.png`):
 
 - **Settling time is the binding constraint.** 146 of 200 plants (73 %) meet all four REQ-TCU-17 limits. Of the
   54 that do not, 53 fail on settling time alone (one also exceeds the disturbance peak by 0.014 K). Worst
@@ -115,7 +115,7 @@ stays well below about 6 mV RMS. That is the noise requirement for the sensor fr
 
 ## Unsafe behaviours reproduced on purpose (characterisation checks)
 
-- **Frozen reading while regulating** (`sensor_stuck_regulating`, `fig_stuck_regulating.png`): if the reading
+- **Frozen reading while regulating** (`sensor_stuck_regulating`, `octave_stuck_regulating.png`): if the reading
   freezes at the setpoint, the controller holds its last duty. When ambient then drops 10 K, the true block drifts
   8.0 K below setpoint and nothing is detected. NO_RESPONSE only looks at saturated heating. A plausibility check
   (for example "reading constant to the LSB for N s while duty changes") or a second sensor would be needed.

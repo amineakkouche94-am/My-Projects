@@ -8,8 +8,13 @@ verified on three levels: **Unicorn** (instruction set), **QEMU `netduinoplus2`*
 **register model** for GPIO.
 
 QEMU's `netduinoplus2` models an **STM32F405** (same Cortex-M4F core, memory map, USART and timer registers as the
-F407). The original lab was done in Keil µVision 5 on an STM32F407G-DISC1 board; this edition rebuilds it with the GNU
+F407). The original lab was done in Keil µVision 5 on an STM32F407G-DISC1 board; this version ports it to the GNU
 toolchain and extends it ([history](docs/history.md), [design limits](docs/limitations.md)).
+
+![gdb-multiarch TUI on the assembly lab running in QEMU: registers, source and the recursive lab_fact frames](docs/figures/gdb_tui_lab_fact.png)
+*gdb-multiarch in TUI mode, attached to QEMU and stopped at the deepest call of the recursive `lab_fact`: registers,
+source, the nested frames and the stack with each level's saved `r4` and return address (8 bytes per level).
+Script: [`scripts/capture/gdb_tui_session.sh`](scripts/capture/gdb_tui_session.sh).*
 
 ## Results
 | Area | Result | Level |

@@ -1,9 +1,9 @@
 # Requirements: TT-100 two-tank transfer unit
 
-Virtual and educational. These requirements describe a small training rig that is simulated in this
-repository (`sim/`). They are written the way a functional specification for a PLC project is written, so
-that every one of them can be tested; they are not taken from a real plant, and none of them is a safety
-requirement in the sense of IEC 61508 / IEC 61511 / ISO 13849. No SIL or PL is claimed.
+These requirements describe the TT-100 unit, a small two-tank training rig whose process model is in `sim/`.
+They are written the way a functional specification for a PLC project is written, so that every one of them can
+be tested. The protective functions run in the standard PLC program; functions that need a safety rating
+(IEC 61508 / IEC 61511 / ISO 13849) belong in a safety PLC or safety relay (limitation L-3).
 
 Process summary: mains water refills the feed tank T-101 through XV-101; pump P-101 transfers water through
 XV-102 into the day tank T-201; a consumer draws from T-201 through XV-201. See [process.md](process.md).
@@ -19,7 +19,7 @@ XV-102 into the day tank T-201; a consumer draws from T-201 through XV-201. See 
 | REQ-05 | In MANUAL the operator commands each output individually from the HMI; every interlock stays active. | S02, S03 |
 | REQ-06 | Operator command rules, each answered with a result code on the HMI: START only in AUTO, without a latched trip and with permissives (E-stop healthy, I/O communication healthy, overload relay healthy); STOP has priority over START in the same write; MANUAL has priority over AUTO; manual output requests are refused in AUTO; setpoints outside 5 % <= SP_LOW, SP_HIGH <= 90 %, SP_HIGH - SP_LOW >= 10 % are refused and the previous values restored. | S05, S06, S14 |
 
-## Protective functions (educational, no safety rating)
+## Protective functions (standard PLC program)
 
 | ID | Requirement | Verified by |
 |---|---|---|

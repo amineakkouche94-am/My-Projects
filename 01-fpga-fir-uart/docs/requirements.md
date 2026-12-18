@@ -1,7 +1,7 @@
 # Requirements — fpga-fir-uart
 
-Source of each requirement: **H** = stated in the original project report, **R** = added or made precise in
-the 2026 edition (see `design-decisions.md`).
+Source of each requirement: **H** = stated in the first version (2025), **R** = added or made precise in
+the 2026 version (see `design-decisions.md`).
 
 | ID | Requirement | Src | Verified by |
 |---|---|---|---|
@@ -20,4 +20,4 @@ the 2026 edition (see `design-decisions.md`).
 | NFR-02 | Every pin assignment matches the Digilent Basys 3 master constraints | R | `check_xdc.py` |
 | NFR-03 | All verification reproducible with open-source tools only (GHDL, Yosys, Python) | R | `reproduce.sh`, CI workflow |
 
-Out of scope of this edition: analogue quality of the PWM reconstruction filter and a coefficient re-design.
+Out of scope of this version: analogue quality of the PWM reconstruction filter and a coefficient re-design.

@@ -5,7 +5,7 @@
 The embedded-systems lab, Sections 1 and 2, was carried out in **Keil µVision 5** on an **STM32F407G-DISC1** board
 (STM32F407VGTx) and programmed with ST-LINK (erase, program, verify). The lab report records:
 
-| Item | Value in the lab report | 2026 GNU edition |
+| Item | Value in the lab report | 2026 GNU version |
 |---|---|---|
 | Startup file | `__Vectors`, `Reset_Handler`, SystemInit/`__main` sequence; SystemInit lines commented out in the pure-assembly lab | Same flow; the `PURE_ASM_LAB` build skips `SystemInit` (`tests/test_sec1_layout.py`) |
 | Stack / heap | 0x400 (1024 B) / 0x200 (512 B) | Same values in the generated GNU startup |
@@ -13,9 +13,9 @@ The embedded-systems lab, Sections 1 and 2, was carried out in **Keil µVision 5
 | Memory | Flash 1 MB @ 0x08000000, SRAM 128 KB @ 0x20000000, CCM 64 KB @ 0x10000000 | Same in `stm32f407vg.ld` (RM0090 / DS8626) |
 | Lab 1 footprint | Code 144 B, RO-data 412 B, RW-data 0 B, ZI-data 1536 B; 0 errors, 0 warnings | Code 96 B, vector table 392 B, ZI 1540 B (comparison in the report) |
 
-## 2026 edition (this repository)
+## 2026 version (this folder)
 
-The lab was rebuilt with the **Arm GNU toolchain** so that it builds on any Linux machine and every exercise is
+The lab was ported to the **Arm GNU toolchain** so that it builds on any Linux machine and every exercise is
 checked automatically, then extended to GPIO, timers, USART and interrupts (Sections 3 and 5–7):
 
 - own GNU start-up file generated from the CMSIS IRQ enumeration and an F407 linker script;

@@ -2,14 +2,14 @@
 \input{generated_numbers.tex}
 \makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
 \reporttitle{Mini NumPy: an Array Library Written by Hand in Pure Python}
-\reportsubtitle{Flat storage, broadcasting, algorithm twins, stable statistics and a fair benchmark, rebuilt from the project's companion book and verified}
+\reportsubtitle{Flat storage, broadcasting, algorithm twins, stable statistics and a fair benchmark}
 \reportauthor{Mohamed Amine Akkouche}
 \reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{\TestCount\ tests pass \textbullet\ \MutKilled/\MutTotal\ injected faults detected \textbullet\ Python \PyVersions}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/07-mininumpy-pure-python}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{07-mininumpy-pure-python}}}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/07-mininumpy-pure-python}
 \shorttitle{Mini NumPy in pure Python}
 
 \begin{document}
@@ -18,7 +18,7 @@
 \begin{notebox}[Summary]
 The package \texttt{mininum} is a small NumPy-like library written in pure Python (course \emph{Programming},
 Option~A: NumPy forbidden). The project is documented in a 44-page companion book that covers every file, function
-and test name; this 2026 edition is rebuilt from it. It passes the \TestCount\ tests named in the book, detects
+and test name. It passes the \TestCount\ tests named in the book, detects
 \MutKilled\ of \MutTotal\ injected faults, installs as a wheel, and reproduces the measurements the book reports.
 The demo dataset holds 4 of its 20 readings (Section~\ref{sec:demo}); benchmark ratios are compared with the book.
 \end{notebox}
@@ -151,7 +151,7 @@ the book reports as measured on the original code, while Welford returns 2.0.
 \label{fig:welford}
 \end{figure}
 
-\paragraph{A defect found by the rebuilt tests.} The book's test list requires that the median of $\pm10^{308}$ ``stays finite''.
+\paragraph{A defect found by the tests.} The book's test list requires that the median of $\pm10^{308}$ ``stays finite''.
 The first version of \texttt{\_midpoint}, $a+(b-a)/2$, overflowed for $a=-10^{308}$, $b=10^{308}$, and
 \texttt{test\_extreme\_finite\_values} failed. Since $(a+b)/2$ cannot overflow when the signs differ, and $a+(b-a)/2$
 cannot overflow when they match, \texttt{\_midpoint} now chooses by sign (DD-09).

@@ -17,7 +17,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm \
-            clang-tidy clang-format cppcheck gcovr python3-pytest python3-matplotlib
+            clang-tidy clang-format cppcheck gcovr python3-pytest
       - name: Build host and firmware images (-Werror)
         run: make host fw
       - name: C unit tests

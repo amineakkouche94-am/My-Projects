@@ -66,7 +66,8 @@ def test_site_was_built():
 def test_links_images_headings(page):
     c = parse(page)
     for href in c.links:
-        if href.startswith(('mailto:', 'https://github.com', 'https://www.linkedin.com', 'https://linkedin.com')):
+        if href.startswith(('mailto:', 'https://github.com', 'https://www.linkedin.com', 'https://linkedin.com',
+                            'https://mail.google.com/mail/')):
             continue
         assert not href.startswith(('http://', 'https://', '//')), f'external resource {href}'
         target, _, frag = href.partition('#')
@@ -83,6 +84,22 @@ def test_links_images_headings(page):
     assert c.headings.count(1) == 1, 'exactly one h1 per page'
     for a, b in zip(c.headings, c.headings[1:]):
         assert b <= a + 1, f'heading level jumps from h{a} to h{b}'
+
+
+def test_links_leaving_the_home_page_open_a_new_tab():
+    page = (DIST / 'index.html').read_text(encoding='utf-8')
+    for tag in re.findall(r'<a [^>]*>', page):
+        href = re.search(r'href="([^"]*)"', tag).group(1)
+        if href.startswith(('#', 'mailto:')) or 'index.html' in href:   # in-page navigation stays in the tab
+            continue
+        assert 'target="_blank"' in tag and 'rel="noopener"' in tag, f'opens in the same tab: {tag}'
+
+
+def test_email_opens_gmail_compose_and_shows_the_address():
+    page = (DIST / 'index.html').read_text(encoding='utf-8')
+    address = SITE['profile']['email']
+    assert f'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={address}' in page
+    assert f'>{address}</a>' in page and f'mailto:{address}' in page
 
 
 @pytest.mark.parametrize('p', SITE['projects'], ids=lambda p: p['id'])

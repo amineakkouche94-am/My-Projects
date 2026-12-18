@@ -1,7 +1,7 @@
-# Results manifest — ros2-autonomous-inspection-robot
+# Results manifest — 05-ros2-autonomous-inspection-robot
 
-Generated (UTC): 2026-12-17T17:51:22Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:14Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -15,7 +15,6 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 
 | file | bytes | sha256 (first 16) |
 |---|---:|---|
-| `results/build/colcon_build_test.log` | 727 | `b8250f937efd4fac` |
 | `results/campaign.log` | 3290 | `c6dac08d37aa98a7` |
 | `results/campaign_v1/campaign.log` | 1470 | `ce6eadeec33fd1a0` |
 | `results/campaign_v1/colcon_build_test.log` | 727 | `8ae7a52616cc32b3` |
@@ -471,6 +470,8 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/runs/S6_teleop_baseline/seed_3/timeseries.csv` | 80513 | `292b0e36ce5c907c` |
 | `results/summary.json` | 48763 | `3f4b8057e5d4b4a1` |
 | `results/summary.md` | 10012 | `dc9e90a487870efa` |
-| `docs/figures/localisation_error.png` | 131618 | `2375f1755deaaf8c` |
-| `docs/figures/teleop_baseline.png` | 116983 | `957f75d6e0142b9f` |
-| `docs/figures/trajectories.png` | 351948 | `23c6a0796037dda3` |
+| `docs/figures/gazebo_s2_mission.png` | 151445 | `8e1290fbdab5a543` |
+| `docs/figures/octave_localisation_error.png` | 80249 | `673e16058f3a7e1c` |
+| `docs/figures/octave_teleop_baseline.png` | 50579 | `370cb845271ec5a7` |
+| `docs/figures/octave_trajectories.png` | 128388 | `bff921c9c929bc82` |
+| `docs/figures/rviz_s2_mission.png` | 90786 | `559962ac72b0f326` |

@@ -1,6 +1,6 @@
 # Design limits and next steps
 
-* **Toolchain.** The original lab used Keil µVision 5 and armasm syntax; this edition uses GNU syntax and ld. The
+* **Toolchain.** The original lab used Keil µVision 5 and armasm syntax; this version uses GNU syntax and ld. The
   footprint differs (code 96 B here against 144 B with Keil, which also links the ARM C library's `__main`); the
   report explains each difference.
 * **QEMU fidelity.** `netduinoplus2` models an STM32F405 (same core, memory map, USART and timer registers as the

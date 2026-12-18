@@ -122,6 +122,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; margin: 8px 0 12px
 .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 640px; }
 .contact li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
 .c-label { font-family: var(--mono); font-size: .85rem; color: var(--copper-ink); }
+.c-alt { display: block; margin-top: 4px; font-size: .85rem; color: var(--ink-soft); }
 
 /* project pages */
 .project { padding-top: 40px; padding-bottom: 64px; max-width: 900px; }

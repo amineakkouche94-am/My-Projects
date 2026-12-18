@@ -1,7 +1,7 @@
-# Results manifest — fpga-fir-uart
+# Results manifest — 01-fpga-fir-uart
 
-Generated (UTC): 2026-12-17T17:51:20Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:12Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -39,7 +39,8 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/synth/top_rtl_cells.txt` | 12271 | `d847c1f548eb67fd` |
 | `results/synth/top_xc7_estimate.txt` | 943 | `7cf79d7efe2976f5` |
 | `results/xdc_check.txt` | 77 | `8fff32abd6411279` |
-| `docs/figures/fig_freq_response.png` | 94638 | `305e24bae9636df6` |
-| `docs/figures/fig_two_tone_rtl.png` | 156725 | `f180d7ac9d81fce3` |
-| `docs/figures/fig_wave_first_sample.png` | 103399 | `617601ba9507092e` |
+| `docs/figures/gtkwave_first_sample.png` | 53712 | `f3ccf9a2124d682b` |
+| `docs/figures/gtkwave_two_tone.png` | 29066 | `79d4bd41edd3e8ff` |
+| `docs/figures/octave_freq_response.png` | 60903 | `3c8ace0aa7826a81` |
 | `docs/figures/original_vivado_behavioural_sim.png` | 241546 | `653a4823d51c31bc` |
+| `docs/figures/yosys_datapath_schematic.png` | 325754 | `5468d2117cbe4b08` |

@@ -1,7 +1,7 @@
-# Results manifest — arm-cortex-m4-stm32f407
+# Results manifest — 06-arm-cortex-m4-stm32f407
 
-Generated (UTC): 2026-12-17T17:51:22Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:13Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -26,3 +26,4 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/qemu/sec2_lab2_forcefail.log` | 291 | `07c4c7116790b60b` |
 | `results/qemu/sec567_qemu.log` | 583 | `e36ad278b4a84cd7` |
 | `results/sec1_footprint.txt` | 247 | `f59443eef76c9a3c` |
+| `docs/figures/gdb_tui_lab_fact.png` | 127060 | `a58fd6098b6691b7` |

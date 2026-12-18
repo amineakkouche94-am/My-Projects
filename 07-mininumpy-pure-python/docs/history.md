@@ -9,7 +9,7 @@ block does, why it exists and its cost. The book names all 73 test methods and p
 
 ## 2026 edition (this repository)
 
-The 2026 edition is rebuilt from the companion book, used as the specification:
+The 2026 edition keeps the companion book as its specification:
 
 1. same modules, function names, signatures, error types and algorithms as the function cards;
 2. the 73 test methods named in the book (diffed name by name), with 268 assertions;
@@ -17,7 +17,7 @@ The 2026 edition is rebuilt from the companion book, used as the specification:
 4. new for this edition: fault injection (`scripts/mutation_check.py`), wheel packaging check, CI on Python
    3.10–3.13, generated API reference and figures.
 
-Behaviours the book reports for the original code and that this edition reproduces exactly:
+Behaviours the book reports and that this edition matches exactly:
 
 - `variance_naive(10^12 + {1..5}) = −134 217 728` and `variance = 2.0` (book p. 24);
 - 8 192 vs 4 352 `Array` index calls for `matmul` and `matmul_ikj` at n = 16 (p. 27);

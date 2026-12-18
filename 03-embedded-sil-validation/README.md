@@ -25,7 +25,7 @@ resistance ([model](docs/model.md)); the sensitivity studies vary every paramete
 | Noise vs theory | mean time to a false rate trip at 10 mV RMS: theory **246 s**, simulation **259 ± 46 s** (20 seeds); agreement at 12, 15, 20 mV |
 | Tests and static analysis | **90 pytest tests pass**; ruff, cppcheck, `gcc -Werror -Wconversion …`: 0 findings |
 
-![Setpoint profile: slow approach after the cooling step (F-1)](docs/figures/fig_tracking.png)
+![Setpoint profile: slow approach after the cooling step (F-1)](docs/figures/octave_tracking.png)
 
 ## Findings ([details](docs/findings.md))
 

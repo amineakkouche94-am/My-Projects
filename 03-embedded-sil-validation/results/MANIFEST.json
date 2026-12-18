@@ -1,7 +1,7 @@
 {
-  "project": "embedded-sil-validation",
-  "generated_utc": "2026-12-17T17:51:21Z",
-  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "project": "03-embedded-sil-validation",
+  "generated_utc": "2026-12-18T02:14:13Z",
+  "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
     "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
@@ -267,38 +267,38 @@
     },
     {
       "path": "results/toolchain.txt",
-      "bytes": 91,
-      "sha256": "b5670150f675c28066eddd00076b91eabd79ab5cfe2b048ceba2634029b8143a"
+      "bytes": 97,
+      "sha256": "a43f0317c36b67b1e14d44318841a2d4b9571a8c989c483e39e98a0ae53312c8"
     },
     {
-      "path": "docs/figures/fig_faults.png",
-      "bytes": 258702,
-      "sha256": "60471d2a7ae2a3e956c8e5c1dfaea23343248f168dbd2c95eb18d5eb2508462c"
+      "path": "docs/figures/octave_faults.png",
+      "bytes": 99536,
+      "sha256": "c500855592490146d3c912aaa764685d90a98be384234cb080ff9e987fb02838"
     },
     {
-      "path": "docs/figures/fig_monte_carlo.png",
-      "bytes": 103739,
-      "sha256": "8078808da55b91e04db4602617e0f2ead2136de15337928991da77876489c20d"
+      "path": "docs/figures/octave_monte_carlo.png",
+      "bytes": 48228,
+      "sha256": "a574160dc1cd480785918aafe14a48c9fe6b4b6476ad206d264b21a54bdfe894"
     },
     {
-      "path": "docs/figures/fig_noise_alarm.png",
-      "bytes": 90990,
-      "sha256": "6e93ecf98e3137f8a58deff6613aa61f76664ad668a41c8693626dcd14f9c4cd"
+      "path": "docs/figures/octave_noise_alarm.png",
+      "bytes": 39785,
+      "sha256": "c8069f948a5139389842ce82b6fe96c01a0753b36768ff2a9c1416931147f8b6"
     },
     {
-      "path": "docs/figures/fig_stuck_regulating.png",
-      "bytes": 96948,
-      "sha256": "e8917f7ec825bffa9b6dbc836e585cb6ff1398b3580fd300a0083f0172e7b8ba"
+      "path": "docs/figures/octave_stuck_regulating.png",
+      "bytes": 40203,
+      "sha256": "4c94467fdc33e1ccd1e7e934e89d04bdae48291c662d98f91dbdf0a24025e9e6"
     },
     {
-      "path": "docs/figures/fig_tornado.png",
-      "bytes": 102238,
-      "sha256": "3b4bfe8068a52d30cf2bd9b0541ff6d40dd8da6741b02f142cd120532efa8c3a"
+      "path": "docs/figures/octave_tornado.png",
+      "bytes": 30368,
+      "sha256": "26430828f5b58691a3639a1c704b34d1c7e9031512eba91362a7643643726cb8"
     },
     {
-      "path": "docs/figures/fig_tracking.png",
-      "bytes": 132724,
-      "sha256": "26491e30008147ea7438549d1f9993d69470eeb33ef9f819635a015ebe35b04c"
+      "path": "docs/figures/octave_tracking.png",
+      "bytes": 65734,
+      "sha256": "d76a7fbb7e92f89e8acb08fcbc0bdf7f67027fd21dec1d9fc221184bcc02d256"
     }
   ]
 }

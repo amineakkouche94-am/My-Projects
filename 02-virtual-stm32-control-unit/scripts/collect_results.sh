@@ -30,7 +30,7 @@ tail -1 results/pytest.txt
 
 python3 scripts/compute_metrics.py > /dev/null
 python3 scripts/stack_report.py > /dev/null
-python3 scripts/make_figures.py
+if command -v octave >/dev/null; then scripts/figures.sh; fi
 # strip the machine-specific checkout path from tool logs before they are published
 sed -i "s#$(pwd)/##g; s#$(dirname "$(pwd)")/##g" results/pytest.txt results/analysis/lint.txt
 python3 scripts/write_manifest.py

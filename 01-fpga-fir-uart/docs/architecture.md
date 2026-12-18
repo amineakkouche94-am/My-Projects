@@ -48,8 +48,11 @@ end-to-end rate to ≤ 2,304 samples/s; the DA core itself is not the bottleneck
   160-entry circular sample buffer (mapped to distributed RAM by synthesis), trace at row 240 − y/2.
 
 ## Files
-| File | Origin |
+| File | Role |
 |---|---|
-| `filter_pkg.vhd`, `shift_register.vhd`, `adder_acc.vhd`, `control_unit.vhd`, `uart_controller.vhd` | Follow Listings 1–5 of the original project report (constants, LUT values, state names, protocol) |
-| `button_cond.vhd` | Added in the 2026 edition (clean single pulse per button press, DD-06) |
-| all other RTL, `basys3.xdc`, all testbenches | Written in 2026 from the report's block diagrams and descriptions |
+| `filter_pkg.vhd` | constants, coefficient set and DA look-up table |
+| `shift_register.vhd`, `shift_reg_array.vhd`, `lut_da.vhd`, `adder_acc.vhd`, `output_reg.vhd`, `datapath.vhd` | DA datapath |
+| `control_unit.vhd`, `da_processor.vhd` | 7-state FSM and the core wrapper |
+| `uart_rx.vhd`, `uart_tx.vhd`, `uart_controller.vhd` | 115200 8N1 link and the `0xAA`/`0x55` protocol |
+| `button_cond.vhd` | synchroniser, debounce and single pulse per button press (DD-06) |
+| `seven_seg.vhd`, `pwm_output.vhd`, `clock_div.vhd`, `vga_controller.vhd`, `top_level.vhd` | board peripherals and top level |

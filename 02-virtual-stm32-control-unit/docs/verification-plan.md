@@ -26,9 +26,9 @@ Not done: execution on silicon, analogue measurements, timing on a real Cortex-M
 | REQ-TCU-07 setpoint range | `fsm.setpoint_limits` | `test_command_protocol` | `results/qemu/protocol.uart.txt` |
 | REQ-TCU-08 range faults | `supervision.sensor_low_debounced`, `supervision.sensor_high_debounced`, `supervision.short_glitch_is_filtered`, `supervision.window_edges_are_valid` | `test_sensor_open_detect_reset_restart`, `test_sensor_short` | `results/qemu/sensor_open.uart.txt` |
 | REQ-TCU-09 stale | `supervision.stale_after_more_than_five_periods` | `test_sensor_stale` | `results/qemu/sensor_stale.uart.txt` |
-| REQ-TCU-10 over-temperature | `supervision.overtemp_and_reset_hysteresis` | `test_heater_stuck_on_overtemp` | `docs/figures/fig_heater_stuck_on.png` |
+| REQ-TCU-10 over-temperature | `supervision.overtemp_and_reset_hysteresis` | `test_heater_stuck_on_overtemp` | `docs/figures/octave_heater_stuck_on.png` |
 | REQ-TCU-11 rate | `supervision.rate_limit`, `supervision.rate_check_restarts_after_outage` | `test_sensor_open_detect_reset_restart` (no false RATE) | same |
-| REQ-TCU-12 no response | `supervision.no_response_detected`, `supervision.no_response_not_raised_when_temperature_rises` | `test_sensor_stuck_no_response`, `test_heater_open_no_response` | `docs/figures/fig_sensor_stuck.png` |
+| REQ-TCU-12 no response | `supervision.no_response_detected`, `supervision.no_response_not_raised_when_temperature_rises` | `test_sensor_stuck_no_response`, `test_heater_open_no_response` | `docs/figures/octave_sensor_stuck.png` |
 | REQ-TCU-13 latch + reset | `supervision.reset_rules`, `supervision.fault_latches_even_after_condition_clears`, `supervision.reset_refused_when_fault_detected_in_same_step` | `test_sensor_open_detect_reset_restart`, `test_heater_stuck_on_overtemp` | same |
 | REQ-TCU-14 warning | `fsm.warning_hysteresis_and_duty_limit`, `fsm.warning_entered_and_stopped` | `test_warning_and_recovery` | `results/qemu/warning_recover.uart.txt` |
 | REQ-TCU-15 protocol | `protocol.parse_*`, `protocol.linebuf_*`, `app.protocol_scenario_counters` | `test_command_protocol`, `test_commands_over_emulated_usart2` | `results/qemu/interactive_transcript.txt` |

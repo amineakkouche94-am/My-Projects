@@ -1,7 +1,7 @@
 {
-  "project": "virtual-stm32-control-unit",
-  "generated_utc": "2026-12-17T17:51:20Z",
-  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "project": "02-virtual-stm32-control-unit",
+  "generated_utc": "2026-12-18T02:14:12Z",
+  "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
     "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
@@ -39,36 +39,6 @@
       "path": "results/analysis/tool_versions.txt",
       "bytes": 108,
       "sha256": "bd2f70d383e557a61d787e8ec5c25c25422cd155677e0f85175c47ced6c8269e"
-    },
-    {
-      "path": "results/build/tcu_core_cm4.size.txt",
-      "bytes": 417,
-      "sha256": "887000a6e5f4df79f775a4360b3aa41d9e7713b9515fcaed67a1788d798d47f9"
-    },
-    {
-      "path": "results/build/tcu_f407.memory.txt",
-      "bytes": 224,
-      "sha256": "7ca40edbf5d70644fa6ce6560d8f3524207b4c3960f8a1221a0680a1cf0a1317"
-    },
-    {
-      "path": "results/build/tcu_f407.size.txt",
-      "bytes": 111,
-      "sha256": "da52991848a0a5ee001baef695bf47cb77800c81c86d192d5762047629ce82c0"
-    },
-    {
-      "path": "results/build/tcu_qemu.memory.txt",
-      "bytes": 224,
-      "sha256": "fc59e01971ef88937e35e6f2b68b4a7f119b02fe7d3791e7a6c4e6cca20e0e32"
-    },
-    {
-      "path": "results/build/tcu_qemu.size.txt",
-      "bytes": 111,
-      "sha256": "3cb886f9df642c93d79dd5a34ea26498d897afa3aec3d0339fd4e975d583f9b2"
-    },
-    {
-      "path": "results/build/toolchain.txt",
-      "bytes": 155,
-      "sha256": "ec4e9f776519d58f7048d3b4329b6e41f18e3f2619bf35569dee1381d496a3a7"
     },
     {
       "path": "results/host/disturbance.summary.txt",
@@ -258,7 +228,7 @@
     {
       "path": "results/qemu/interactive_transcript.txt",
       "bytes": 525,
-      "sha256": "fca35f1ff4978ae55ef02829610862d469c3f80e4b3484763733a859d1718aa7"
+      "sha256": "d99154df514f2680b64d5b141ba82332261793ef5662c09724cdf35eb9b10a63"
     },
     {
       "path": "results/qemu/nominal.semihost.txt",
@@ -356,24 +326,34 @@
       "sha256": "9b8bbda6cb5724a97cee05815c418920983d38417cf2be22258c98c399fd618b"
     },
     {
-      "path": "docs/figures/fig_disturbance.png",
-      "bytes": 110237,
-      "sha256": "a57b10893c1151919320f27e633cd84c21e501818e7cc0efbdb81e93cbaea9ce"
+      "path": "docs/figures/gcovr_coverage.png",
+      "bytes": 92574,
+      "sha256": "e31d478b46e667f7bd4756abae32c72083fea400baa67ef9f9203e62f30f30f8"
     },
     {
-      "path": "docs/figures/fig_heater_stuck_on.png",
-      "bytes": 154762,
-      "sha256": "1b17c6be35c50f84a228a39ac408b797511dd77115e6f9cf97bda84c25219925"
+      "path": "docs/figures/octave_disturbance.png",
+      "bytes": 57939,
+      "sha256": "6e034107993901241e196ed5370e49a088705e7847c2bee8ed151434b0dbc340"
     },
     {
-      "path": "docs/figures/fig_nominal.png",
-      "bytes": 114161,
-      "sha256": "ccac60160f577a4f766c8714900c5971f876654681b6b9bfca795fa03a53f73c"
+      "path": "docs/figures/octave_heater_stuck_on.png",
+      "bytes": 60620,
+      "sha256": "2d7fd3c269e6007136bbf35d0e7e7c5c5a9b91a2f56938c9e8f8023cc8c30c21"
     },
     {
-      "path": "docs/figures/fig_sensor_stuck.png",
-      "bytes": 113828,
-      "sha256": "ba19c0ca29d1cf2165e5bcd8fbf76a1686e2b19ff556d9cad01c9add07a8b0b2"
+      "path": "docs/figures/octave_nominal.png",
+      "bytes": 55523,
+      "sha256": "37da671eb062e439f06059ed0ae3fe882af406df7cbbe42471e8a9f29f3d514f"
+    },
+    {
+      "path": "docs/figures/octave_sensor_stuck.png",
+      "bytes": 55824,
+      "sha256": "114cd9a2076ff687cb79658ec629fc3e4c7b95ef3dbdf235b0f1efda5ccdc295"
+    },
+    {
+      "path": "docs/figures/qemu_gdb_session.png",
+      "bytes": 276987,
+      "sha256": "2bcabde5753674266a3d2d25314707ddef8bcde6731711b9892d11b585aeb61d"
     }
   ]
 }

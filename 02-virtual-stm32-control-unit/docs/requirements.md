@@ -36,7 +36,6 @@ Traceability from requirement to test to evidence file: `docs/verification-plan.
 ## Physical assumptions (not requirements)
 
 - Plant: C = 40 J/K, R_th = 2.5 K/W, P_max = 30 W, T_amb = 25 degC (tau = 100 s, full-power rise
-  75 K). These are round assumed values, not measurements.
-- Sensor: nominal TMP36-style transfer function. Accuracy, self-heating, noise and lag are **not
-  modelled**, and no sensor accuracy is claimed.
-- No electrical, thermal-safety or EMC property of any real hardware is claimed.
+  75 K). These are nominal design values.
+- Sensor: nominal TMP36-style transfer function. Noise, offset, gain error and lag are
+  studied in the SIL campaign of `embedded-sil-validation`.

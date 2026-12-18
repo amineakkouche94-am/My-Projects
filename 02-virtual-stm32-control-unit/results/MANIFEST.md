@@ -1,7 +1,7 @@
-# Results manifest — virtual-stm32-control-unit
+# Results manifest — 02-virtual-stm32-control-unit
 
-Generated (UTC): 2026-12-17T17:51:20Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:12Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -24,12 +24,6 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/analysis/coverage_summary.txt` | 96 | `7e68175fe256d21a` |
 | `results/analysis/lint.txt` | 1198 | `77b436a2682ef962` |
 | `results/analysis/tool_versions.txt` | 108 | `bd2f70d383e557a6` |
-| `results/build/tcu_core_cm4.size.txt` | 417 | `887000a6e5f4df79` |
-| `results/build/tcu_f407.memory.txt` | 224 | `7ca40edbf5d70644` |
-| `results/build/tcu_f407.size.txt` | 111 | `da52991848a0a5ee` |
-| `results/build/tcu_qemu.memory.txt` | 224 | `fc59e01971ef8893` |
-| `results/build/tcu_qemu.size.txt` | 111 | `3cb886f9df642c93` |
-| `results/build/toolchain.txt` | 155 | `ec4e9f776519d58f` |
 | `results/host/disturbance.summary.txt` | 135 | `24bf980441c9437b` |
 | `results/host/disturbance.truth.csv` | 164519 | `5c2d081f9700d63f` |
 | `results/host/disturbance.uart.txt` | 24519 | `752c1879b56d42ad` |
@@ -67,7 +61,7 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/qemu/heater_open.uart.txt` | 10069 | `ad5779be1bf632c7` |
 | `results/qemu/heater_stuck_on.semihost.txt` | 406 | `697578179fca5c2a` |
 | `results/qemu/heater_stuck_on.uart.txt` | 19866 | `5ef58d16370ff6b6` |
-| `results/qemu/interactive_transcript.txt` | 525 | `fca35f1ff4978ae5` |
+| `results/qemu/interactive_transcript.txt` | 525 | `d99154df514f2680` |
 | `results/qemu/nominal.semihost.txt` | 390 | `eff016c2ddd9830d` |
 | `results/qemu/nominal.uart.txt` | 23620 | `c0f62b821c51d91b` |
 | `results/qemu/probe_adc.txt` | 468 | `ea32f2626eb518ff` |
@@ -87,7 +81,9 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/scenario_summary.md` | 1701 | `10cc76ae109815cd` |
 | `results/stack_usage.md` | 1860 | `6077ba83c00cab51` |
 | `results/unit_tests.txt` | 2096 | `9b8bbda6cb5724a9` |
-| `docs/figures/fig_disturbance.png` | 110237 | `a57b10893c115191` |
-| `docs/figures/fig_heater_stuck_on.png` | 154762 | `1b17c6be35c50f84` |
-| `docs/figures/fig_nominal.png` | 114161 | `ccac60160f577a4f` |
-| `docs/figures/fig_sensor_stuck.png` | 113828 | `ba19c0ca29d1cf21` |
+| `docs/figures/gcovr_coverage.png` | 92574 | `e31d478b46e667f7` |
+| `docs/figures/octave_disturbance.png` | 57939 | `6e03410799390124` |
+| `docs/figures/octave_heater_stuck_on.png` | 60620 | `2d7fd3c269e60071` |
+| `docs/figures/octave_nominal.png` | 55523 | `37da671eb062e439` |
+| `docs/figures/octave_sensor_stuck.png` | 55824 | `114cd9a2076ff687` |
+| `docs/figures/qemu_gdb_session.png` | 276987 | `2bcabde575367426` |

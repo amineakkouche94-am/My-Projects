@@ -29,34 +29,8 @@
   <p class="period">2026, M1 E3A course labs (STM32F407G-DISC1)</p>
   <p class="lead">The course labs (start-up code, Thumb-2 assembly, GPIO, timers, USART, interrupts) were done in Keil on an STM32F407G-DISC1 board, then ported to the Arm GNU toolchain with every exercise checked automatically.</p>
   <div class="result result-wide"><p>69 tests pass: 42/42 on-target checks in QEMU and 51/51 instruction-level tests in Unicorn</p></div>
-  <p class="project-links"><a class="btn" href="../reports/arm-cortex-m4-stm32f407.pdf">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407">Source code on GitHub</a></p>
-  <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="p6t p6d">
-<title id="p6t">Verification levels of the Cortex-M4 work</title>
-<desc id="p6d">The same firmware sources are checked on three levels: Unicorn executes the assembly functions instruction by instruction, QEMU runs whole images on an STM32F405 model, and a Python register model checks GPIO configuration.</desc>
-<rect x="0" y="0" width="720" height="300" fill="#FFFFFF"/>
-<rect x="225" y="16" width="270" height="56" rx="8" fill="#1F4A3D"/>
-<text x="360" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#F2F5F1" font-family="IBM Plex Sans, sans-serif">Firmware sources</text>
-<text x="360" y="60" text-anchor="middle" font-size="12" fill="#CFE0D6" font-family="IBM Plex Mono, monospace">C + Thumb-2 assembly, GNU</text>
-<path d="M360 72 V100 H126 V136" fill="none" stroke="#B8692E" stroke-width="2.5"/>
-<circle cx="126" cy="100" r="4" fill="#FFFFFF" stroke="#B8692E" stroke-width="2"/>
-<rect x="20" y="136" width="212" height="132" rx="8" fill="#FBFAF6" stroke="#CFC9BA" stroke-width="1.5"/>
-<text x="126" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#172026" font-family="IBM Plex Sans, sans-serif">Unicorn</text>
-<text x="126" y="194" text-anchor="middle" font-size="12" fill="#4B5560" font-family="IBM Plex Sans, sans-serif">instruction set</text>
-<text x="126" y="240" text-anchor="middle" font-size="14" font-weight="500" fill="#8C4A17" font-family="IBM Plex Mono, monospace">51 / 51 tests</text>
-<path d="M360 72 V100 H362 V136" fill="none" stroke="#B8692E" stroke-width="2.5"/>
-<circle cx="362" cy="100" r="4" fill="#FFFFFF" stroke="#B8692E" stroke-width="2"/>
-<rect x="256" y="136" width="212" height="132" rx="8" fill="#FBFAF6" stroke="#CFC9BA" stroke-width="1.5"/>
-<text x="362" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#172026" font-family="IBM Plex Sans, sans-serif">QEMU netduinoplus2</text>
-<text x="362" y="194" text-anchor="middle" font-size="12" fill="#4B5560" font-family="IBM Plex Sans, sans-serif">STM32F405 model:</text>
-<text x="362" y="210" text-anchor="middle" font-size="12" fill="#4B5560" font-family="IBM Plex Sans, sans-serif">TIM2, USART2, NVIC</text>
-<text x="362" y="240" text-anchor="middle" font-size="14" font-weight="500" fill="#8C4A17" font-family="IBM Plex Mono, monospace">42 / 42 + 7 / 7 checks</text>
-<path d="M360 72 V100 H598 V136" fill="none" stroke="#B8692E" stroke-width="2.5"/>
-<circle cx="598" cy="100" r="4" fill="#FFFFFF" stroke="#B8692E" stroke-width="2"/>
-<rect x="492" y="136" width="212" height="132" rx="8" fill="#FBFAF6" stroke="#CFC9BA" stroke-width="1.5"/>
-<text x="598" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#172026" font-family="IBM Plex Sans, sans-serif">Register model</text>
-<text x="598" y="194" text-anchor="middle" font-size="12" fill="#4B5560" font-family="IBM Plex Sans, sans-serif">GPIO in Python</text>
-<text x="598" y="240" text-anchor="middle" font-size="14" font-weight="500" fill="#8C4A17" font-family="IBM Plex Mono, monospace">6 / 6 tests</text>
-</svg><figcaption>Three verification levels: each one covers what the others do not.</figcaption></figure>
+  <p class="project-links"><a class="btn" href="../reports/arm-cortex-m4-stm32f407.pdf" target="_blank" rel="noopener">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407" target="_blank" rel="noopener">Source code on GitHub</a></p>
+  <figure><a class="fig-link" href="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" target="_blank" rel="noopener"><img src="../assets/img/arm-cortex-m4-stm32f407/gdb_tui_lab_fact.png" alt="gdb-multiarch text interface with the register window, the assembly source and the backtrace of the recursive factorial" loading="lazy"></a><figcaption>gdb-multiarch on QEMU: breakpoint at the base case of the recursive factorial, with the registers and the stacked frames. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
   <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>A GNU start-up file and linker script reproduce the lab&#x27;s memory layout (vector table, stack 0x400, heap 0x200). Seventeen assembly functions, register-level GPIO, TIM2, USART2, SysTick and NVIC demos run on QEMU&#x27;s STM32F405 model, on Unicorn and on a Python register model.</p></section>
   <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Seven firmware images built with -Werror.</li><li>Timer, USART, ADC and DMA formulas checked on the host under ASan/UBSan (22/22).</li></ul></section>
   <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Vector table at 0x0800 0000: 392 bytes (16 + 82 entries); reset reaches main on QEMU.</li><li>TIM2 update interrupt, PRIMASK and NVIC behaviour checked on the STM32F405 model (7/7).</li></ul></section>
@@ -73,7 +47,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
-    <p class="footer-links"><a href="mailto:amineakkouche94@gmail.com">Email</a> · <a href="https://github.com/amineakkouche94-am">GitHub</a></p>
+    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 </body>

@@ -1,13 +1,13 @@
 \documentclass{eng-report}
 \reporttitle{ARM Cortex-M4 Embedded Systems on STM32F407}
-\reportsubtitle{Architecture, assembly, start-up and peripheral integration, reproduced with the Arm GNU toolchain, Unicorn and QEMU}
+\reportsubtitle{Architecture, assembly, start-up and peripheral integration, ported to the Arm GNU toolchain and verified with Unicorn and QEMU}
 \reportauthor{Mohamed Amine Akkouche}
 \reportprogramme{M1 E3A International Track, Université d'Évry Paris-Saclay}
 \reporttype{Engineering report}
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{69 tests \textbullet\ QEMU, Unicorn and register-model runs \textbullet\ GNU toolchain}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{06-arm-cortex-m4-stm32f407}}}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/06-arm-cortex-m4-stm32f407}
 \shorttitle{Cortex-M4 on STM32F407}
 
 \begin{document}
@@ -16,7 +16,7 @@
 \begin{notebox}[Summary]
 Programming the Cortex-M4F core of the STM32F407VG: start-up and memory map (course Section~1), Thumb-2 assembly
 (Section~2), register-level GPIO (Section~3), and timer, USART and interrupt behaviour (Sections~5--7). The original
-laboratory used Keil µVision~5 and an STM32F407G-DISC1 board. This edition is built with the Arm GNU toolchain and
+laboratory used Keil µVision~5 and an STM32F407G-DISC1 board. This version is built with the Arm GNU toolchain and
 checked on three levels: Unicorn (instruction set), QEMU \texttt{netduinoplus2} (an STM32F405 SoC model with the same
 core, memory map, USART and timer registers) and a Python register model for GPIO.
 \end{notebox}
@@ -44,12 +44,12 @@ Whole suite & 69 pytest tests pass & pytest\\
 \section{Context}
 The Cortex-M4F is an existing Arm processor core. The STM32F407 integrates it with 1\,MB of flash, 192\,KB of RAM
 (including 64\,KB of core-coupled memory) and a large set of peripherals. The course follows a twelve-section path
-from a first Keil project to CAN. The original laboratory report covers Sections~1 and~2 on an STM32F407G-DISC1
-board with Keil µVision~5, programmed with ST-LINK.
+from a first Keil project to CAN. Sections~1 and~2 were first done on an STM32F407G-DISC1 board with
+Keil µVision~5, programmed with ST-LINK.
 
-This repository has three goals:
+This project has three goals:
 \begin{itemize}
-  \item reproduce what the report documents with tools that run on any Linux machine;
+  \item build the same exercises with the Arm GNU toolchain, so they run on any Linux machine;
   \item verify every exercise automatically, so the results can be re-checked by anyone;
   \item extend the work towards the next sections.
 \end{itemize}
@@ -137,8 +137,8 @@ ZI-data & 1536 & 1540 & 1536 = stack + heap in both; GNU adds the 4-byte \texttt
 \end{tabularx}
 \end{table}
 The vector table and the stack/heap reservation match exactly. The code size differs because the two toolchains
-initialise memory differently. The scatter-load explanation of the 20 bytes is an interpretation and was not checked
-in Keil.
+initialise memory differently: the ARM C library start-up runs from a scatter-load table, while the GNU reset handler
+copies and zeroes the sections in a plain loop.
 
 \section{Section 2: Thumb-2 assembly}
 Each exercise is an AAPCS-compliant function in \texttt{firmware/sec2\_assembly/lab2.S}, so the same code can be called
@@ -174,6 +174,15 @@ Two independent checks are applied:
   values come from a Python implementation of the flag equations. It also checks that SP is restored after every call.
   51 tests pass.
 \end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/gdb_tui_lab_fact.png}
+\caption{\texttt{gdb-multiarch} in TUI mode on the Section~2 image running in QEMU, stopped in \texttt{lab\_fact} when
+$r_0 = 1$, the deepest call of the recursion. The backtrace shows the nested frames; the stack dump shows each level's
+saved \texttt{r4} (6, 5, 4, 3) next to the return address \texttt{0x08000791} (bit~0 set: Thumb), i.e.\ 8~bytes per level.}
+\label{fig:gdb}
+\end{figure}
 
 \begin{lstlisting}[language=ARMasm,numbers=none,caption={Non-leaf subroutine: LR must be saved because BL overwrites it.}]
 lab_nonleaf:

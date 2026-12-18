@@ -29,8 +29,8 @@ synth:                       ## Yosys: multiplier check + generic and xc7 mappin
 xdc:                         ## pin constraints vs top-level ports and Digilent master
 	python3 scripts/check_xdc.py
 
-figures:                     ## report figures from simulation outputs
-	python3 scripts/make_figures.py
+figures:                     ## GTKWave captures, Yosys schematic, Octave frequency response
+	scripts/figures.sh
 
 report:                      ## LaTeX report (XeLaTeX)
 	cd report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex

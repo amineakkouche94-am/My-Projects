@@ -32,6 +32,14 @@ def load() -> dict:
     return yaml.safe_load((ROOT / 'data' / 'site.yaml').read_text(encoding='utf-8'))
 
 
+NEW_TAB = ' target="_blank" rel="noopener"'
+
+
+def gmail_url(address: str) -> str:
+    """Opens a new message to the address in Gmail (the address is also shown next to the link)."""
+    return f'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={html.escape(address)}'
+
+
 def repo_url(site: dict, p: dict) -> str | None:
     repo = site['profile'].get('repository')
     return f"{repo.rstrip('/')}/tree/main/{p['repo']}" if repo else None
@@ -74,7 +82,7 @@ def board_svg(site: dict) -> str:
             '<text x="260" y="34" class="b-silk-t">AKKOUCHE-2026 · REV A</text>']
     for pid, x, y in pads:
         p = P[pid]
-        out.append(f'<a href="projects/{p["slug"]}.html" class="b-link">')
+        out.append(f'<a href="projects/{p["slug"]}.html" class="b-link"{NEW_TAB}>')
         out.append(f'<title>{E(p["ref"])}: {E(p["title"])}</title>')
         out.append(f'<path d="{traces[pid]}" class="b-trace"/>')
         if pid in vias:
@@ -87,37 +95,6 @@ def board_svg(site: dict) -> str:
     return '\n'.join(out)
 
 
-def p6_svg() -> str:
-    """Diagram for P6 (the repository has no figure of this): three verification levels."""
-    boxes = [('Unicorn', 'instruction set', '51 / 51 tests'),
-             ('QEMU netduinoplus2', 'STM32F405 model:|TIM2, USART2, NVIC', '42 / 42 + 7 / 7 checks'),
-             ('Register model', 'GPIO in Python', '6 / 6 tests')]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="p6t p6d">',
-             '<title id="p6t">Verification levels of the Cortex-M4 work</title>',
-             '<desc id="p6d">The same firmware sources are checked on three levels: Unicorn executes the assembly '
-             'functions instruction by instruction, QEMU runs whole images on an STM32F405 model, and a Python '
-             'register model checks GPIO configuration.</desc>',
-             '<rect x="0" y="0" width="720" height="300" fill="#FFFFFF"/>',
-             '<rect x="225" y="16" width="270" height="56" rx="8" fill="#1F4A3D"/>',
-             '<text x="360" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#F2F5F1" '
-             'font-family="IBM Plex Sans, sans-serif">Firmware sources</text>',
-             '<text x="360" y="60" text-anchor="middle" font-size="12" fill="#CFE0D6" '
-             'font-family="IBM Plex Mono, monospace">C + Thumb-2 assembly, GNU</text>']
-    for k, (t, sub, res) in enumerate(boxes):
-        x = 20 + k * 236
-        parts += [f'<path d="M360 72 V100 H{x + 106} V136" fill="none" stroke="#B8692E" stroke-width="2.5"/>',
-                  f'<circle cx="{x + 106}" cy="100" r="4" fill="#FFFFFF" stroke="#B8692E" stroke-width="2"/>',
-                  f'<rect x="{x}" y="136" width="212" height="132" rx="8" fill="#FBFAF6" stroke="#CFC9BA" stroke-width="1.5"/>',
-                  f'<text x="{x + 106}" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#172026" '
-                  f'font-family="IBM Plex Sans, sans-serif">{E(t)}</text>',
-                  *[f'<text x="{x + 106}" y="{194 + 16 * i}" text-anchor="middle" font-size="12" fill="#4B5560" '
-                    f'font-family="IBM Plex Sans, sans-serif">{E(line_)}</text>' for i, line_ in enumerate(sub.split('|'))],
-                  f'<text x="{x + 106}" y="240" text-anchor="middle" font-size="14" font-weight="500" fill="#8C4A17" '
-                  f'font-family="IBM Plex Mono, monospace">{E(res)}</text>']
-    parts.append('</svg>')
-    return '\n'.join(parts)
-
-
 # --------------------------------------------------------------------------------------------- pages
 def page(title: str, body: str, depth: int, site: dict, description: str, base: str | None = None) -> str:
     up = base if base else '../' * depth
@@ -128,11 +105,11 @@ def page(title: str, body: str, depth: int, site: dict, description: str, base: 
     name = E(pr['name'])
     links = []
     if pr.get('email'):
-        links.append(f'<a href="mailto:{E(pr["email"])}">Email</a>')
+        links.append(f'<a href="{gmail_url(pr["email"])}"{NEW_TAB}>Email</a>')
     if pr.get('github'):
-        links.append(f'<a href="{E(pr["github"])}">GitHub</a>')
+        links.append(f'<a href="{E(pr["github"])}"{NEW_TAB}>GitHub</a>')
     if pr.get('linkedin'):
-        links.append(f'<a href="{E(pr["linkedin"])}">LinkedIn</a>')
+        links.append(f'<a href="{E(pr["linkedin"])}"{NEW_TAB}>LinkedIn</a>')
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,27 +149,28 @@ def page(title: str, body: str, depth: int, site: dict, description: str, base: 
 
 def card(site: dict, p: dict) -> str:
     repo = repo_url(site, p)
-    repo_html = f'<a class="btn btn-ghost" href="{E(repo)}">Code</a>' if repo else ''
+    repo_html = f'<a class="btn btn-ghost" href="{E(repo)}"{NEW_TAB}>Code</a>' if repo else ''
     return f'''<article class="card" aria-labelledby="t-{p['id']}">
   <p class="card-meta"><span class="ref">{E(p['ref'])}</span><span class="domain">{E(p['domain'])}</span></p>
-  <h3 id="t-{p['id']}"><a href="projects/{p['slug']}.html">{E(p['title'])}</a></h3>
+  <h3 id="t-{p['id']}"><a href="projects/{p['slug']}.html"{NEW_TAB}>{E(p['title'])}</a></h3>
   <p class="problem">{E(p['problem'])}</p>
   <div class="result"><p>{E(p['key_result']['text'])}</p></div>
   <ul class="chips" aria-label="Technologies">{''.join(f'<li>{E(t)}</li>' for t in p['tech'])}</ul>
   <div class="actions">
-    <a class="btn" href="projects/{p['slug']}.html">Details</a>
-    <a class="btn btn-ghost" href="reports/{p['slug']}.pdf">Report (PDF)</a>
+    <a class="btn" href="projects/{p['slug']}.html"{NEW_TAB}>Details</a>
+    <a class="btn btn-ghost" href="reports/{p['slug']}.pdf"{NEW_TAB}>Report (PDF)</a>
     {repo_html}
   </div>
 </article>'''
 
 
+FIG_KEYS = ('figure', 'figure2', 'figure3')
+
+
 def figure_html(p: dict, fig: dict, depth: int) -> str:
-    if fig['src'] == 'SVG_P6':
-        return f'<figure>{p6_svg()}<figcaption>{E(fig["caption"])}</figcaption></figure>'
     src = f'{"../" * depth}assets/img/{p["slug"]}/{Path(fig["src"]).name}'
     # the image links to itself so that a dense figure can be opened full size (on a phone in particular)
-    return (f'<figure><a class="fig-link" href="{src}"><img src="{src}" alt="{E(fig["alt"])}" loading="lazy"></a>'
+    return (f'<figure><a class="fig-link" href="{src}"{NEW_TAB}><img src="{src}" alt="{E(fig["alt"])}" loading="lazy"></a>'
             f'<figcaption>{E(fig["caption"])} <span class="fig-hint">Open the image for full size.</span>'
             f'</figcaption></figure>')
 
@@ -203,7 +181,7 @@ def index(site: dict) -> str:
     by_id = {p['id']: p for p in site['projects']}
     skills = ''.join(
         f'<div class="skill"><h3>{E(s["group"])}</h3><p>{E(s["items"])}</p><p class="used-in">Used in '
-        + ', '.join(f'<a href="projects/{by_id[i]["slug"]}.html">{E(by_id[i]["ref"])}</a>' for i in s['evidence'])
+        + ', '.join(f'<a href="projects/{by_id[i]["slug"]}.html"{NEW_TAB}>{E(by_id[i]["ref"])}</a>' for i in s['evidence'])
         + '</p></div>' for s in site['skills'])
     edu = ''.join(f'<li><span class="when">{E(e["period"])}</span><span class="what"><strong>{E(e["title"])}</strong>'
                   f'<br>{E(e["place"])}</span></li>' for e in pr['education'])
@@ -213,19 +191,23 @@ def index(site: dict) -> str:
     about = ''.join(f'<p>{E(t)}</p>' for t in pr['about'])
     contact = []
     if pr.get('email'):
-        contact.append(f'<li><span class="c-label">Email</span><a href="mailto:{E(pr["email"])}">{E(pr["email"])}</a></li>')
+        contact.append(f'<li><span class="c-label">Email</span><span><a href="{gmail_url(pr["email"])}"{NEW_TAB}>'
+                       f'{E(pr["email"])}</a><span class="c-alt"><a href="{gmail_url(pr["email"])}"{NEW_TAB}>Write in Gmail'
+                       f'</a> · <a href="mailto:{E(pr["email"])}">Other mail app</a></span></span></li>')
     if pr.get('github'):
-        contact.append(f'<li><span class="c-label">GitHub</span><a href="{E(pr["github"])}">'
+        contact.append(f'<li><span class="c-label">GitHub</span><a href="{E(pr["github"])}"{NEW_TAB}>'
                        f'{E(pr["github"].replace("https://", ""))}</a></li>')
     if pr.get('linkedin'):
-        contact.append(f'<li><span class="c-label">LinkedIn</span><a href="{E(pr["linkedin"])}">'
+        contact.append(f'<li><span class="c-label">LinkedIn</span><a href="{E(pr["linkedin"])}"{NEW_TAB}>'
                        f'{E(pr["linkedin"].replace("https://www.", "").replace("https://", ""))}</a></li>')
     contact.append(f'<li><span class="c-label">Location</span>{E(pr["location"])}</li>')
     hero_links = [f'<a class="btn" href="#projects">See the projects</a>']
     if pr.get('email'):
-        hero_links.append(f'<a class="btn btn-ghost" href="mailto:{E(pr["email"])}">Email me</a>')
+        hero_links.append(f'<a class="btn btn-ghost" href="{gmail_url(pr["email"])}"{NEW_TAB}>Email me</a>')
     if pr.get('github'):
-        hero_links.append(f'<a class="btn btn-ghost" href="{E(pr.get("repository") or pr["github"])}">Code on GitHub</a>')
+        hero_links.append(f'<a class="btn btn-ghost" href="{E(pr.get("repository") or pr["github"])}"{NEW_TAB}>Code on GitHub</a>')
+    if pr.get('linkedin'):
+        hero_links.append(f'<a class="btn btn-ghost" href="{E(pr["linkedin"])}"{NEW_TAB}>LinkedIn</a>')
     body = f'''
 <section class="hero">
   <div class="wrap hero-grid">
@@ -282,13 +264,11 @@ def index(site: dict) -> str:
 
 def project_page(site: dict, p: dict, prev: dict, nxt: dict) -> str:
     repo = repo_url(site, p)
-    figs = [figure_html(p, p['figure'], 1)]
-    if p.get('figure2'):
-        figs.append(figure_html(p, p['figure2'], 1))
+    figs = [figure_html(p, p[k], 1) for k in FIG_KEYS if p.get(k)]
     lst = lambda xs: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ul>'  # noqa: E731
-    links = [f'<a class="btn" href="../reports/{p["slug"]}.pdf">Engineering report (PDF)</a>']
+    links = [f'<a class="btn" href="../reports/{p["slug"]}.pdf"{NEW_TAB}>Engineering report (PDF)</a>']
     if repo:
-        links.append(f'<a class="btn btn-ghost" href="{E(repo)}">Source code on GitHub</a>')
+        links.append(f'<a class="btn btn-ghost" href="{E(repo)}"{NEW_TAB}>Source code on GitHub</a>')
     body = f'''
 <article class="wrap project">
   <p class="crumbs"><a href="../index.html#projects">Projects</a> / <span class="ref">{E(p['ref'])}</span> {E(p['domain'])}</p>
@@ -328,9 +308,9 @@ def main() -> int:
         repo = PROJECTS / p['repo']
         img_dir = OUT / 'assets' / 'img' / p['slug']
         img_dir.mkdir(parents=True)
-        for key in ('figure', 'figure2'):
+        for key in FIG_KEYS:
             f = p.get(key)
-            if f and f['src'] != 'SVG_P6':
+            if f:
                 shutil.copy(repo / f['src'], img_dir / Path(f['src']).name)
         shutil.copy(repo / p['report'], OUT / 'reports' / f"{p['slug']}.pdf")   # fails loudly if absent
         page_html = project_page(site, p, projects[k - 1], projects[(k + 1) % len(projects)])

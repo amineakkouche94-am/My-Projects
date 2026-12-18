@@ -1,7 +1,7 @@
 {
-  "project": "arm-cortex-m4-stm32f407",
-  "generated_utc": "2026-12-17T17:51:22Z",
-  "host": "Linux 6.18.44-fc-v2771 x86_64",
+  "project": "06-arm-cortex-m4-stm32f407",
+  "generated_utc": "2026-12-18T02:14:13Z",
+  "host": "Linux 6.18.44-fc-v2836 x86_64",
   "tools": {
     "python": "Python 3.13.18",
     "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
@@ -49,6 +49,11 @@
       "path": "results/sec1_footprint.txt",
       "bytes": 247,
       "sha256": "f59443eef76c9a3ca24fa9669a900ea470b521b9f6c27f6c9a6644dcf13ef30b"
+    },
+    {
+      "path": "docs/figures/gdb_tui_lab_fact.png",
+      "bytes": 127060,
+      "sha256": "a58fd6098b6691b7bf58b914990c27b040952eb6899f067417a22946c9f3ae44"
     }
   ]
 }

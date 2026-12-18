@@ -29,12 +29,12 @@
   <p class="period">2026</p>
   <p class="lead">Does the unchanged controller C code from the previous project meet its requirements against a richer plant, noise, faults and parameter uncertainty? A test bench that answers with numbers, and finds what unit tests missed.</p>
   <div class="result result-wide"><p>18 scenarios, 55 checks: 48 of 52 requirement checks pass; 4 deviations traced to two design weaknesses</p></div>
-  <p class="project-links"><a class="btn" href="../reports/embedded-sil-validation.pdf">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation">Source code on GitHub</a></p>
-  <figure><a class="fig-link" href="../assets/img/embedded-sil-validation/fig_tracking.png"><img src="../assets/img/embedded-sil-validation/fig_tracking.png" alt="Setpoint profile with temperature response showing a slow approach after a cooling step" loading="lazy"></a><figcaption>Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after a cooling step is slow. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
+  <p class="project-links"><a class="btn" href="../reports/embedded-sil-validation.pdf" target="_blank" rel="noopener">Engineering report (PDF)</a><a class="btn btn-ghost" href="https://github.com/amineakkouche94-am/My-Projects/tree/main/03-embedded-sil-validation" target="_blank" rel="noopener">Source code on GitHub</a></p>
+  <figure><a class="fig-link" href="../assets/img/embedded-sil-validation/octave_tracking.png" target="_blank" rel="noopener"><img src="../assets/img/embedded-sil-validation/octave_tracking.png" alt="Setpoint profile with temperature response showing a slow approach after a cooling step" loading="lazy"></a><figcaption>Finding F-1: conditional anti-windup holds the integral at the old operating point, so the approach after a cooling step is slow. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
   <section aria-labelledby="h-arch"><h2 id="h-arch">Architecture</h2><p>The controller sources are vendored by tag and checked by SHA-256, compiled for the host and driven at 10 Hz by a three-node thermal model, an N-bit ADC sensor model, a PWM heater and scripted disturbances and faults.</p></section>
   <section aria-labelledby="h-impl"><h2 id="h-impl">Implementation</h2><ul><li>Requirement-traced scenarios, Monte Carlo over 200 plants, sensitivity (tornado) and noise studies.</li><li>Cross-check: with the previous project&#x27;s model, the bench reproduces its logs row for row.</li></ul></section>
   <section aria-labelledby="h-val"><h2 id="h-val">Verification and results</h2><ul><li>Monte Carlo: 73 % of plants meet the closed-loop limits; settling time is the binding constraint.</li><li>Mean time to a false rate trip at 10 mV RMS noise: theory 246 s, simulation 259 ± 46 s (20 seeds).</li><li>90 pytest tests pass; static analysis 0 findings.</li></ul></section>
-  
+  <figure><a class="fig-link" href="../assets/img/embedded-sil-validation/octave_tornado.png" target="_blank" rel="noopener"><img src="../assets/img/embedded-sil-validation/octave_tornado.png" alt="Tornado charts of the step settling time and the disturbance peak when each plant parameter is varied one at a time" loading="lazy"></a><figcaption>One-at-a-time sensitivity (MATLAB/Octave): the loss resistance moves the settling time most. <span class="fig-hint">Open the image for full size.</span></figcaption></figure>
   <section aria-labelledby="h-next"><h2 id="h-next">Next steps</h2><ul><li>Processor-in-the-loop on the STM32, then hardware-in-the-loop with a real-time plant.</li><li>Feed-forward and a bumpless start in a new core version to fix findings F-1 and F-2.</li></ul></section>
   <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2>
     <ul class="chips"><li>C via ctypes</li><li>Python</li><li>pytest</li><li>NumPy</li><li>Monte Carlo</li><li>ruff</li><li>cppcheck</li></ul></section>
@@ -47,7 +47,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 Mohamed Amine Akkouche · Electronics and embedded systems</p>
-    <p class="footer-links"><a href="mailto:amineakkouche94@gmail.com">Email</a> · <a href="https://github.com/amineakkouche94-am">GitHub</a></p>
+    <p class="footer-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=amineakkouche94@gmail.com" target="_blank" rel="noopener">Email</a> · <a href="https://github.com/amineakkouche94-am" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 </body>

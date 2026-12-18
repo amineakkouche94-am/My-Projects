@@ -1,7 +1,7 @@
-# Results manifest — embedded-sil-validation
+# Results manifest — 03-embedded-sil-validation
 
-Generated (UTC): 2026-12-17T17:51:21Z  
-Host: Linux 6.18.44-fc-v2771 x86_64
+Generated (UTC): 2026-12-18T02:14:13Z  
+Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
 
@@ -69,10 +69,10 @@ Host: Linux 6.18.44-fc-v2771 x86_64
 | `results/sensitivity/noise_false_alarm.csv` | 264 | `117284c2524f8373` |
 | `results/sensitivity/numerical_study.csv` | 348 | `e2375b5e95a5f680` |
 | `results/sensitivity/oat.csv` | 863 | `849d0305417cb8b0` |
-| `results/toolchain.txt` | 91 | `b5670150f675c280` |
-| `docs/figures/fig_faults.png` | 258702 | `60471d2a7ae2a3e9` |
-| `docs/figures/fig_monte_carlo.png` | 103739 | `8078808da55b91e0` |
-| `docs/figures/fig_noise_alarm.png` | 90990 | `6e93ecf98e3137f8` |
-| `docs/figures/fig_stuck_regulating.png` | 96948 | `e8917f7ec825bffa` |
-| `docs/figures/fig_tornado.png` | 102238 | `3b4bfe8068a52d30` |
-| `docs/figures/fig_tracking.png` | 132724 | `26491e30008147ea` |
+| `results/toolchain.txt` | 97 | `a43f0317c36b67b1` |
+| `docs/figures/octave_faults.png` | 99536 | `c500855592490146` |
+| `docs/figures/octave_monte_carlo.png` | 48228 | `a574160dc1cd4807` |
+| `docs/figures/octave_noise_alarm.png` | 39785 | `c8069f948a513938` |
+| `docs/figures/octave_stuck_regulating.png` | 40203 | `4c94467fdc33e1cc` |
+| `docs/figures/octave_tornado.png` | 30368 | `26430828f5b58691` |
+| `docs/figures/octave_tracking.png` | 65734 | `d76a7fbb7e92f89e` |

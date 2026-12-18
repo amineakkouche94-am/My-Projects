@@ -30,9 +30,17 @@ tanks, pump, valves and their faults are a process model with nine fault types (
 The timeline is sampled at 10 Hz, so times are ±0.1 s. Each acceptance bound and how it was derived is in
 [docs/verification-plan.md](docs/verification-plan.md). Timings in the two repeat runs differ from the first run by at most 0.1 s (one sample).
 
-![S06: E-stop during transfer, latched trip and recovery](docs/figures/fig_estop.png)
-
 ![HMI during the E-stop trip (screenshot of the live HMI)](results/hmi/hmi_03_estop_trip.png)
+*The operator HMI during the E-stop trip: the trip is latched, the pump and XV-102 are off and the first-out alarm is
+shown until RESET.*
+
+| E-stop timing (100 ms samples, MATLAB/Octave) | Modbus TCP traffic of the same run (Wireshark) |
+|---|---|
+| ![S06 timing](docs/figures/octave_estop.png) | ![Wireshark](docs/figures/wireshark_estop.png) |
+
+![OpenPLC runtime dashboard](docs/figures/openplc_dashboard.png)
+*OpenPLC v3 running `plc/tt100.st`: the runtime log shows the link to the remote I/O station (RIO1) and the
+Modbus TCP server for the HMI.*
 
 ## Findings ([details](docs/findings.md))
 

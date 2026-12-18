@@ -7,7 +7,7 @@
 \reportversion{1.0}
 \reportdate{December 2026}
 \reportstatus{58 C unit tests \textbullet\ 10 QEMU fault scenarios \textbullet\ host/QEMU byte-identical}
-\reportrepo{\href{https://github.com/amineakkouche94-am/My-Projects/tree/main/02-virtual-stm32-control-unit}{\nolinkurl{github.com/amineakkouche94-am/My-Projects}}, folder \mbox{\texttt{02-virtual-stm32-control-unit}}}
+\reportlink{https://github.com/amineakkouche94-am/My-Projects/tree/main/02-virtual-stm32-control-unit}
 \shorttitle{Virtual STM32 thermal control unit}
 \input{generated_metrics.tex}
 \makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
@@ -232,8 +232,8 @@ The SIMC rules (Skogestad, 2003) for a first-order process with negligible delay
 $k_p = \tau/(K\lambda)$ and $T_i = \min(\tau, 4\lambda)$. With a closed-loop time constant $\lambda = 20$\,s, this gives
 $k_p = 1/15$ per kelvin and $T_i = 80$\,s ($k_i = 1/1200$ per K\,s). A first draft used plain lambda tuning ($T_i=\tau$, $\lambda = 40$\,s).
 It cancels the plant pole, which leaves the slow plant mode in the load response: rejecting a $+10$\,K ambient step took
-250\,s. SIMC reaches 128\,s with the same overshoot. More aggressive settings were rejected because they rely more on a model that
-has not been validated (comparison table in \texttt{docs/design-decisions.md}, DD-06).
+250\,s. SIMC reaches 128\,s with the same overshoot. More aggressive settings were rejected because they lean harder on the accuracy of the
+plant model (comparison table in \texttt{docs/design-decisions.md}, DD-06).
 
 Anti-windup uses conditional integration: the integral is frozen when the output is saturated and the error would push it
 further, and it is clamped to the output range. The controller also reports whether it is saturated high, which the
@@ -305,6 +305,20 @@ hundreds of steps the two streams then differ in the last printed digit. With \t
 single-precision arithmetic only (\texttt{-Wdouble-promotion} as an error), the results are bit-identical, so any
 behavioural difference between host and target would appear as a byte difference.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../docs/figures/qemu_gdb_session.png}
+\caption{Debugging on the emulated target (\texttt{make debug-qemu}). Left: USART2 of the firmware in QEMU after the operator
+typed \texttt{START}, \texttt{SP 50.5} and \texttt{STATUS}. Right: \texttt{gdb-multiarch} attached to QEMU's gdbstub, stopped in
+\texttt{tcu\_step}; the outputs of the step show RUN, a 50.5\,°C setpoint and a 44\,\% duty.}\label{fig:gdb}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../docs/figures/gcovr_coverage.png}
+\caption{gcovr report of the unit tests on the core and the scheduler (\texttt{make coverage}).}\label{fig:cov}
+\end{figure}
+
 \subsection{Defects found by the verification}\label{sec:defects}
 \begin{warnbox}[Two real defects found and fixed]
 \textbf{DEF-01.} The property test found a state that should be impossible: IDLE with an active fault. A RATE fault detected in
@@ -339,15 +353,15 @@ answer, and none disturbs control.
 \subsection{Closed loop on the model}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_nominal.png}
-\caption{Scenario \texttt{nominal} on QEMU: the thick line is the simulated block, the thin line the firmware's filtered reading
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_nominal.png}
+\caption{Scenario \texttt{nominal} on QEMU (MATLAB/Octave plot of the UART capture): the thick line is the simulated block, the thin line the firmware's filtered reading
 from telemetry. Step 25$\to$45\,°C: overshoot \OvA\,K, rise (10--90\,\%) \RiseA\,s, settling within $\pm0.5$\,K in \SettleA\,s.
 Step 45$\to$55\,°C: \OvB\,K, \RiseB\,s, \SettleB\,s (1\,s telemetry resolution).}\label{fig:nominal}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_disturbance.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_disturbance.png}
 \caption{Ambient step of $+10$\,K at 250\,s while regulating at 45\,°C: peak deviation \DistPeak\,K, back within $\pm0.5$\,K after
 \DistSettle\,s. The duty falls from about 27\,\% to 13\,\% to compensate for the smaller loss to ambient.}\label{fig:dist}
 \end{figure}
@@ -355,7 +369,7 @@ Step 45$\to$55\,°C: \OvB\,K, \RiseB\,s, \SettleB\,s (1\,s telemetry resolution)
 \subsection{Faults that software alone cannot handle}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_heater_stuck_on.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_heater_stuck_on.png}
 \caption{Shorted heater switch from 100\,s. The firmware enters WARNING at 70\,°C (30\,\% limit), then latches OVERTEMP at
 85\,°C and commands 0\,\%. The simulated heater keeps receiving full power, and the block reaches 97.2\,°C. Software can only
 remove its command; a real product needs an independent hardware cut-out.}\label{fig:stuck}
@@ -363,7 +377,7 @@ remove its command; a real product needs an independent hardware cut-out.}\label
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\linewidth]{../docs/figures/fig_sensor_stuck.png}
+\includegraphics[width=0.86\linewidth]{../docs/figures/octave_sensor_stuck.png}
 \caption{Sensor output frozen at 2.5\,s during heating to 60\,°C. The reading stays at 25\,°C, the controller saturates, and after
 60\,s with less than 2\,K of measured rise NO\_RESPONSE latches and the heater is switched off at 58.8\,°C. Without this check
 nothing would stop the heater: the over-temperature rule sees the frozen 25\,°C reading, and at full power the block would
@@ -406,7 +420,7 @@ step-test identification) is in \texttt{docs/hardware-bring-up.md}.
 \section{Reproduce}
 \begin{lstlisting}[language=bash,numbers=none]
 sudo apt-get install gcc gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm \
-     clang-tidy clang-format cppcheck gcovr python3-pytest python3-matplotlib
+     clang-tidy clang-format cppcheck gcovr python3-pytest
 make host fw test             # builds, 58 C unit tests, 79 pytest tests (about 30 s)
 ./scripts/collect_results.sh  # clean rebuild, regenerate results/, figures and report inputs
 make report

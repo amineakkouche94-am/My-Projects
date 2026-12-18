@@ -16,7 +16,7 @@ jobs:
       - name: Install compiler, analysers and Python packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc make cppcheck python3-numpy python3-matplotlib python3-pytest
+          sudo apt-get install -y --no-install-recommends gcc make cppcheck python3-numpy python3-pytest
           pipx install ruff
       - name: Build the vendored core as a shared library (-Werror)
         run: make lib
