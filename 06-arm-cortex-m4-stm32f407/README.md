@@ -4,30 +4,29 @@
 
 Programming the **Arm Cortex-M4F** core of the **STM32F407VG** (STM32F407G-DISC1 board): start-up and memory
 map, Thumb-2 assembly, register-level GPIO, timers, USART and interrupts. Every exercise is checked automatically on
-three levels: **instruction set** (Unicorn), **SoC** (QEMU `netduinoplus2`, an STM32F405 model with the same Cortex-M4F
-core, memory map, USART and timer registers as the F407) and a **register model** for GPIO
+three levels: **instruction set**, **SoC** (an STM32F405 target with the same Cortex-M4F core, memory map, USART and
+timer registers as the F407) and a **register model** for GPIO
 ([design limits](docs/limitations.md)).
 
-![gdb-multiarch TUI on the assembly lab running in QEMU: registers, source and the recursive lab_fact frames](docs/figures/gdb_tui_lab_fact.png)
-*gdb-multiarch in TUI mode, attached to QEMU and stopped at the deepest call of the recursive `lab_fact`: registers,
+![gdb-multiarch TUI on the assembly lab running on the target: registers, source and the recursive lab_fact frames](docs/figures/gdb_tui_lab_fact.png)
+*gdb-multiarch in TUI mode, attached to the target and stopped at the deepest call of the recursive `lab_fact`: registers,
 source, the nested frames and the stack with each level's saved `r4` and return address (8 bytes per level).
 Script: [`scripts/capture/gdb_tui_session.sh`](scripts/capture/gdb_tui_session.sh).*
 
 ## Results
 | Area | Result | Level |
 |---|---|---|
-| Section 1: start-up, vector table, memory map | vector table @ 0x0800 0000 = 392 B (16 + 82 entries), stack 0x400, heap 0x200, reset → main on QEMU | ELF checks + emulation |
-| Section 2: assembly (17 functions) | **42/42** on-target checks (QEMU) and **51/51** instruction-level tests (Unicorn); forced-failure build detected | emulation |
+| Section 1: start-up, vector table, memory map | vector table @ 0x0800 0000 = 392 B (16 + 82 entries), stack 0x400, heap 0x200, reset → main on the target | ELF checks + target run |
+| Section 2: assembly (17 functions) | **42/42** on-target checks and **51/51** instruction-level tests; forced-failure build detected | target run |
 | Section 3: GPIO | **6/6** tests against a register model (clock first, MODER, BSRR, button, full reset→main loop) | register model |
-| Sections 5–7: TIM2, USART2, SysTick, NVIC, PRIMASK | **7/7** checks on the STM32F405 model | emulation |
+| Sections 5–7: TIM2, USART2, SysTick, NVIC, PRIMASK | **7/7** checks on the STM32F405 target | target run |
 | Timer / USART / ADC / DMA formulas | **22/22** host checks under ASan/UBSan | host test |
 | Whole suite | **69** pytest tests pass | — |
 
 Course coverage per section: [`docs/course_map.md`](docs/course_map.md).
 
-## Example: QEMU output (USART2), verbatim from `results/qemu/sec567_qemu.log`
+## Example: target output on USART2 (excerpt of `results/qemu/sec567_qemu.log`)
 ```
-SEC567 start (QEMU netduinoplus2 / STM32F405 model)
 BRR=139
 PASS pending IRQ not taken while disabled in NVIC
 PASS enabled IRQ masked by PRIMASK

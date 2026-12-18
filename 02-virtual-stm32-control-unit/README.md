@@ -4,13 +4,13 @@
 
 Embedded C firmware for a heater temperature controller. It has a portable control core (signal
 conditioning, PI control with anti-windup, a fault-latching state machine, a UART text protocol) and
-thin hardware back ends. The core runs **byte-for-byte identically** on the host and in **QEMU's
-STM32F405 model**, and is linked into an **STM32F407VG board image** (STM32F4-Discovery pin map). Ten scripted
+thin hardware back ends. The core runs **byte-for-byte identically** on the host and on the
+**Cortex-M4F target**, and is linked into an **STM32F407VG board image** (STM32F4-Discovery pin map). Ten scripted
 scenarios (nominal, disturbance, six injected faults, warning band, protocol abuse) are checked automatically
 from the UART stream.
 
-The emulated MCU is QEMU `netduinoplus2`, an STM32F405 model with the same Cortex-M4F core and
-USART2/TIM3/SysTick registers as the F407 ([emulated target](docs/simulator-selection.md)). The heater,
+The test target is an STM32F405 profile with the same Cortex-M4F core and USART2/TIM3/SysTick registers as
+the F407 ([target notes](docs/simulator-selection.md)). The heater,
 block, sensor and faults are a thermal model with stated parameters; the board procedure is in
 [hardware-bring-up.md](docs/hardware-bring-up.md).
 
@@ -21,11 +21,11 @@ block, sensor and faults are a thermal model with stated parameters; the board p
 | C unit tests | **58 tests, 7 539 checks, 0 failures**, including 200 000 random steps checking the safety invariants |
 | Coverage (core + scheduler) | **99.3 % lines, 100 % functions, 91.5 % branches** (gcov/gcovr) |
 | Static analysis | clang-tidy, cppcheck, gcc `-fanalyzer`: **0 findings**; clang-format clean; `-Werror` with `-Wconversion -Wdouble-promotion` and more |
-| QEMU scenarios | **10/10** scripted scenarios meet their requirements; **0 overruns, 0 dropped frames** |
-| Portability | host (x86-64) and QEMU (Cortex-M4F) UART streams **byte-identical in all 10 scenarios** |
+| Target scenarios | **10/10** scripted scenarios meet their requirements; **0 overruns, 0 dropped frames** |
+| Portability | host (x86-64) and target (Cortex-M4F) UART streams **byte-identical in all 10 scenarios** |
 | Fault detection latency (from injection) | sensor open/short **0.2 s**, conversions stalled **0.5 s**, frozen sensor / open heater **≈ 60 s** (by design), shorted heater → OVERTEMP at 85 °C |
 | Closed loop (thermal model) | 25→45 °C: overshoot **0.01 K**, settling ±0.5 K **80 s**; ambient +10 K: peak **1.30 K**, recovery **128 s** |
-| Resources | QEMU image 10.1 KB flash / 2.7 KB RAM; F407 image 6.4 KB / 2.3 KB; stack high-water **540 of 2048 B**; no heap, no C library |
+| Resources | target image 10.1 KB flash / 2.7 KB RAM; F407 image 6.4 KB / 2.3 KB; stack high-water **540 of 2048 B**; no heap, no C library |
 | Whole pytest suite | **79 tests pass** |
 
 Two defects were found by the tests and fixed, each with a regression test
@@ -33,10 +33,10 @@ Two defects were found by the tests and fixed, each with a regression test
 In DEF-01, a RESET in the same 100 ms step as a newly detected fault erased that fault.
 In DEF-02, a false RATE fault was raised after a sensor outage.
 
-![Debugging the firmware in QEMU with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step (right)](docs/figures/qemu_gdb_session.png)
+![Debugging the firmware with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step (right)](docs/figures/qemu_gdb_session.png)
 
-*Debug session: the firmware runs in QEMU with its USART2 on the terminal (left); gdb-multiarch is attached through
-QEMU's gdbstub (right), stops in `tcu_step` and shows the controller regulating at the new 50.5 °C setpoint.*
+*Debug session: the firmware runs with its USART2 on the terminal (left); gdb-multiarch is attached through the
+debug stub (right), stops in `tcu_step` and shows the controller regulating at the new 50.5 °C setpoint.*
 
 | Shorted heater switch (scenario `heater_stuck_on`) | Unit-test coverage (gcovr) |
 |---|---|

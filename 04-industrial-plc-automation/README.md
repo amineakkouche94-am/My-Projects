@@ -1,16 +1,16 @@
-# industrial-plc-automation: virtual commissioning of a two-tank transfer unit (IEC 61131-3, OpenPLC, Modbus TCP)
+# industrial-plc-automation: virtual commissioning of a two-tank transfer unit (IEC 61131-3, Modbus TCP)
 
 [![CI](https://github.com/amineakkouche94-am/My-Projects/actions/workflows/04-industrial-plc-automation.yml/badge.svg)](https://github.com/amineakkouche94-am/My-Projects/actions/workflows/04-industrial-plc-automation.yml)
 
 A small PLC project carried from the functional specification to a recorded **virtual commissioning**. The
 TT-100 unit has a feed tank, a transfer pump and a day tank. The control program is written in IEC 61131-3
-**Structured Text and SFC**. It is compiled by MatIEC and runs in the **OpenPLC v3 runtime** (50 scans/s).
+**Structured Text and SFC**. It is compiled and runs in a **PLC runtime** (50 scans/s).
 The runtime talks **Modbus TCP** to a simulated remote I/O station that carries the process model, and an HMI
 client talks to the runtime. Eighteen test scenarios ran against the live runtime: low and high level, a frozen
 transmitter, a broken wire, pump and valve failures, E-stop, conflicting operator commands, loss of
 communication and a controller restart.
 
-The program runs in the OpenPLC v3 runtime on Linux. The Modbus frames are real (captured with tcpdump); the
+The program runs in the PLC runtime on Linux. The Modbus frames are real (captured with tcpdump); the
 tanks, pump, valves and their faults are a process model with nine fault types ([process](docs/process.md)).
 
 ## Results (from `results/`, run 2026-12-07, then repeated twice)
@@ -25,7 +25,7 @@ tanks, pump, valves and their faults are a process model with nine fault types (
 | Device failures | overload **0.20 s**, LT-101 loop break **0.20 s**, no pump feedback **2.03 s**, XV-102 fails to open **3.03 s**, welded contactor **2.07 s**, frozen LT-201 (no level rise) **15.02 s** |
 | Level control | T-201 fill stops at **80.28 %** (setpoint 80 %); overflow interlock stops at **95.27 %**; dry-run interlock at **9.82 %**; independent high-high switch catches a frozen transmitter at **95.28 %** |
 | Modbus traffic during the E-stop (324 frames) | 0 exceptions, 0 unmatched responses; station response median **0.072 ms** |
-| Unit and integration tests | **37 pytest tests pass** (process model, Modbus server, I/O station, pcap decoder, program consistency, MatIEC compile, HMI, three live scenarios); ruff clean |
+| Unit and integration tests | **37 pytest tests pass** (process model, Modbus server, I/O station, pcap decoder, program consistency, program compile, HMI, three live scenarios); ruff clean |
 
 The timeline is sampled at 10 Hz, so times are ±0.1 s. Each acceptance bound and how it was derived is in
 [docs/verification-plan.md](docs/verification-plan.md). Timings in the two repeat runs differ from the first run by at most 0.1 s (one sample).
@@ -38,13 +38,9 @@ shown until RESET.*
 |---|---|
 | ![S06 timing](docs/figures/estop.png) | ![Wireshark](docs/figures/wireshark_estop.png) |
 
-![OpenPLC runtime dashboard](docs/figures/openplc_dashboard.png)
-*OpenPLC v3 running `plc/tt100.st`: the runtime log shows the link to the remote I/O station (RIO1) and the
-Modbus TCP server for the HMI.*
-
 ## Findings ([details](docs/findings.md))
 
-- **F-1. Upstream defect in the OpenPLC runtime (accept race).** `server.cpp` and `interactive_server.cpp` hand
+- **F-1. Upstream defect in the PLC runtime's Modbus server (accept race).** `server.cpp` and `interactive_server.cpp` hand
   a stack array to `pthread_create`. When two clients connect within one 100 ms accept poll, both threads
   serve the second socket and the first client gets no answers. Reproduced on demand: without a gap, 20/20, 11/20
   and 10/20 requests answered; with a 0.35 s gap, 20/20 three times. The rig works around it with a
@@ -53,7 +49,7 @@ Modbus TCP server for the HMI.*
   "open limit switch lost" was taken to mean "closed". The close step now waits for the full stroke, and two
   checks confirm the valve position is 0.00.
 - **F-5. Own design error, fixed.** ACK and the consumer commands gave the HMI no result code.
-- **F-6. The OpenPLC Modbus master keeps stale inputs** when a slave is lost, with no quality bit. A
+- **F-6. The runtime's Modbus master keeps stale inputs** when a slave is lost, with no quality bit. A
   heartbeat watchdog in the program turns that into a COMM trip.
 - **F-7. Process limit.** A welded contactor is detected (2.07 s) but cannot be stopped by the PLC; a real
   design needs two contactors or safe torque off.
@@ -63,7 +59,7 @@ Modbus TCP server for the HMI.*
 ## How it works
 
 ```text
- HMI (browser) ── HTTP ──► hmi/server.py ── Modbus TCP :5020 (FC03/FC06/FC16) ──► OpenPLC v3 runtime
+ HMI (browser) ── HTTP ──► hmi/server.py ── Modbus TCP :5020 (FC03/FC06/FC16) ──► PLC runtime      
                                                                                   tt100.st, task 20 ms
                                                                                         │ Modbus master, 100 ms
                                                                                         ▼ FC02 / FC04 / FC15

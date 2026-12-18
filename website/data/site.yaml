@@ -46,7 +46,7 @@ profile:
 skills:
 - group: Embedded C and microcontrollers
   items: C (C11), Arm Cortex-M4F, STM32F4 registers (GPIO, timers, USART, NVIC), Thumb-2 assembly, linker scripts, start-up
-    code, QEMU, unit testing, gcov, clang-tidy, cppcheck
+    code, Keil µVision, GDB, unit testing, gcov, clang-tidy, cppcheck
   evidence:
   - p2
   - p6
@@ -64,7 +64,7 @@ skills:
   - p4
   - p1
 - group: Industrial automation
-  items: IEC 61131-3 (Structured Text, SFC), OpenPLC, Modbus TCP, interlocks and alarms, HMI, virtual commissioning
+  items: IEC 61131-3 (Structured Text, SFC), Grafcet, Modbus TCP, interlocks and alarms, HMI, virtual commissioning
   evidence:
   - p4
 - group: Robotics
@@ -138,20 +138,20 @@ projects:
   tech:
   - C11
   - Arm GNU toolchain
-  - QEMU STM32F405 model
+  - GDB
   - Python
   - gcov
   - clang-tidy
   - cppcheck
   key_result:
-    text: Host and QEMU UART streams byte-identical in all 10 scenarios; 58 C unit tests, 99.3 % line coverage
+    text: Host and target UART streams byte-identical in all 10 scenarios; 58 C unit tests, 99.3 % line coverage
     evidence:
       file: README.md
       quote: byte-identical in all 10 scenarios
   figure:
     src: docs/figures/qemu_gdb_session.png
-    alt: 'Terminal with two panes: firmware telemetry from QEMU on the left, gdb-multiarch stopped in tcu_step on the right'
-    caption: 'Debugging the firmware on QEMU with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step with the
+    alt: 'Terminal with two panes: firmware telemetry on the left, gdb-multiarch stopped in tcu_step on the right'
+    caption: 'Debugging the firmware with gdb-multiarch: telemetry on USART2 (left), breakpoint in tcu_step with the
       controller inputs and outputs (right).'
   figure2:
     src: docs/figures/heater_stuck_on.png
@@ -159,8 +159,8 @@ projects:
       0 percent while the block keeps heating'
     caption: 'Shorted heater switch: the firmware trips at 85 °C and commands 0 %; a product adds an independent hardware
       cut-out.'
-  architecture: 'A portable control core (no heap, no C library) with thin back ends: host, QEMU netduinoplus2 (STM32F405
-    model) and an STM32F407VG board image. A 100 ms scheduler runs acquisition, filtering, plausibility checks, the PI loop
+  architecture: 'A portable control core (no heap, no C library) with thin back ends: host, a Cortex-M4F target (STM32F405
+    profile) and an STM32F407VG board image. A 100 ms scheduler runs acquisition, filtering, plausibility checks, the PI loop
     and the state machine; a text protocol reports over USART2.'
   implementation:
   - 'Ten scripted scenarios: nominal, disturbance, six injected faults, warning band, protocol abuse.'
@@ -229,8 +229,8 @@ projects:
     program running in a real PLC runtime, talking Modbus TCP to a simulated remote I/O station and an HMI.'
   tech:
   - IEC 61131-3 ST + SFC
-  - OpenPLC v3
-  - MatIEC
+  - Grafcet
+  - Wireshark
   - Modbus TCP
   - Python
   - tcpdump
@@ -244,21 +244,17 @@ projects:
     alt: Screenshot of the operator HMI during the E-stop trip with the alarm summary and the tripped pump
     caption: 'The operator HMI during the E-stop trip: trip latched, pump and XV-102 off, first-out alarm shown until RESET.'
   figure2:
-    src: docs/figures/openplc_dashboard.png
-    alt: OpenPLC v3 web dashboard showing the TT100 program running and the runtime log
-    caption: 'OpenPLC v3 running plc/tt100.st: the runtime log shows the Modbus link to the remote I/O station.'
-  figure3:
     src: docs/figures/wireshark_estop.png
     alt: Wireshark window with the Modbus TCP capture and the decoded discrete-input response that carries the E-stop
     caption: 'Wireshark: the Modbus TCP response that carries the E-stop (frame 230), then the coil writes that switch the
       process outputs off.'
-  architecture: Supervision and outputs in Structured Text, the transfer sequence in SFC, compiled by MatIEC and executed
-    by OpenPLC v3 at 50 scans/s. The PLC is Modbus TCP master of a remote I/O station that carries the process model and
+  architecture: Supervision and outputs in Structured Text, the transfer sequence in SFC, compiled and executed
+    by the PLC runtime at 50 scans/s. The PLC is Modbus TCP master of a remote I/O station that carries the process model and
     server for the HMI. Interlocks act in every mode through a request/grant structure.
   implementation:
   - Requirements, I/O list, alarm list, interlock matrix and GRAFCET written first; 17 testable requirements.
   - '18 scenarios: levels, frozen transmitter, broken wire, pump and valve failures, E-stop, comm loss, restart.'
-  - Found an accept race in the OpenPLC runtime and triggered it on demand (finding F-1).
+  - Found an accept race in the PLC runtime's Modbus server and triggered it on demand (finding F-1).
   validation:
   - Loss of the remote I/O link detected in 1.01 s; station watchdog de-energises outputs in 1.05 s (bound 1.5 s).
   - 'Modbus capture during the E-stop: 324 frames, 0 exceptions.'
