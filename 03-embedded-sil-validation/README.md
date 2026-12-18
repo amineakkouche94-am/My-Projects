@@ -23,7 +23,7 @@ resistance ([model](docs/model.md)); the sensitivity studies vary every paramete
 | Cross-check with P2 | with P2's single-node model in float32, the harness reproduces P2's host truth logs **row for row** (4800 + 5000 rows) |
 | Monte Carlo, 200 plants | **73 %** meet the P2 closed-loop limits; every miss but one is on settling time (max 185 s); sensor calibration error up to **1.9 K**, which no tuning can remove |
 | Noise vs theory | mean time to a false rate trip at 10 mV RMS: theory **246 s**, simulation **259 ± 46 s** (20 seeds); agreement at 12, 15, 20 mV |
-| Tests and static analysis | **90 pytest tests pass**; ruff, cppcheck, `gcc -Werror -Wconversion …`: 0 findings |
+| Tests and static analysis | **91 pytest tests pass**; ruff, cppcheck, `gcc -Werror -Wconversion …`: 0 findings |
 
 ![Setpoint profile: slow approach after the cooling step (F-1)](docs/figures/tracking.png)
 
@@ -99,7 +99,7 @@ python3 -m sil sensitivity --mc 200
 vendor/tcu_core/   P2 control core at tag tcu-core-v1.0.0 (unchanged) + SHA256SUMS
 shim/              sil_layout.c: struct layout table for the ctypes check
 sil/               tcu_ffi, plant, io_models, harness, metrics, scenarios, sensitivity, CLI (__main__)
-tests/             90 tests; data/ holds the P2 host truth logs used for the replay test
+tests/             91 tests; data/ holds the P2 host truth logs used for the replay test
 results/           traces (csv.gz), logs, check tables, sensitivity tables, headline.json, MANIFEST.json/.md
 docs/              requirements, architecture, model, metrics, findings, design decisions, verification plan, design limits
 report/            LaTeX report (main.pdf)

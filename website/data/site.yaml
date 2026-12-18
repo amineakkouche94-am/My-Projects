@@ -213,7 +213,7 @@ projects:
   validation:
   - 'Monte Carlo: 73 % of plants meet the closed-loop limits; settling time is the binding constraint.'
   - 'Mean time to a false rate trip at 10 mV RMS noise: theory 246 s, simulation 259 ± 46 s (20 seeds).'
-  - 90 pytest tests pass; static analysis 0 findings.
+  - 91 pytest tests pass; static analysis 0 findings.
   next_steps:
   - Processor-in-the-loop on the STM32, then hardware-in-the-loop with a real-time plant.
   - Feed-forward and a bumpless start in a new core version to fix findings F-1 and F-2.

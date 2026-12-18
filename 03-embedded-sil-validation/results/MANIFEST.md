@@ -1,6 +1,6 @@
 # Results manifest — 03-embedded-sil-validation
 
-Generated (UTC): 2026-12-18T03:14:44Z  
+Generated (UTC): 2026-12-18T03:17:58Z  
 Host: Linux 6.18.44-fc-v2836 x86_64
 
 ## Tools
@@ -15,9 +15,9 @@ Host: Linux 6.18.44-fc-v2836 x86_64
 | file | bytes | sha256 (first 16) |
 |---|---:|---|
 | `results/campaign.txt` | 1594 | `0e978d84698fb401` |
-| `results/headline.json` | 1061 | `7526277a9341df02` |
+| `results/headline.json` | 1061 | `b75df5f4c6e1770d` |
 | `results/lint.txt` | 167 | `c844449a6b384da2` |
-| `results/pytest.txt` | 8025 | `ef225ad2031a0bf6` |
+| `results/pytest.txt` | 8114 | `b2e3dec10a5b28d8` |
 | `results/scenario_checks.csv` | 4886 | `f7e0f5af20beb41a` |
 | `results/scenario_checks.md` | 7218 | `20b08532be1df1f6` |
 | `results/scenario_stats.json` | 337 | `d696b098cb0036d0` |

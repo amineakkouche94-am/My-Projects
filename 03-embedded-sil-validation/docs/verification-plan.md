@@ -12,7 +12,7 @@
 | L5 robustness | numerical method, OAT, gain scan, ADC bits, noise vs theory, Monte Carlo | `python3 -m sil sensitivity`, `tests/test_sensitivity.py` |
 | static | ruff (Python); cppcheck and `gcc -Wall -Wextra -Wpedantic -Wconversion -Werror` (C) | `make lint` → `results/lint.txt` |
 
-90 pytest tests in total. `tests/test_scenarios.py` re-runs every scenario and asserts that the failing checks
+91 pytest tests in total. `tests/test_scenarios.py` re-runs every scenario and asserts that the failing checks
 are exactly the listed known deviations: a new failure fails the suite, and so does a known deviation that
 stops failing. It also checks that the duty is 0 after every latched fault and that the duty stays within
 [0, 1] in every scenario.
